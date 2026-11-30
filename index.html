@@ -2216,17 +2216,21 @@ function eduCards(){
 
 function contactCard(){
   const rows = $all('.profile-summary dl > div').map(d => {
-    const k = T($1('dt', d)), v = T($1('dd', d)).replace('●', '').trim();
-    return `<div class="row"><span>${esc(k)}</span><b${/availab/i.test(k) ? ' class="ok"' : ''}>${esc(v)}</b></div>`;
+    const k = T($1('dt', d));
+    const a = $1('dd a', d);
+    const val = a
+      ? `<a href="${esc(a.getAttribute('href'))}"${a.target ? ' target="_blank" rel="noopener"' : ''}>${esc(T(a))}</a>`
+      : esc(T($1('dd', d)).replace('●', '').trim());
+    return `<div class="row"><span>${esc(k)}</span><b${/availab/i.test(k) ? ' class="ok"' : ''}>${val}</b></div>`;
   }).join('');
   return `<div class="ccard">
     <div class="ic" aria-hidden="true">JL</div>
     <h4>Connect with Josh</h4>
     ${rows}
     <div class="acts">
-      <a class="act" href="mailto:jlloyd91@pm.me">Email Josh</a>
+      <a class="act" href="#contact" data-close>Contact form</a>
       <a class="act ghost" href="cv/Josh_Lloyd_ATS_CV.html" target="_blank" rel="noopener">Plain ATS CV ↗</a>
-      <a class="act ghost" href="#contact" data-close>Contact form</a>
+      <button type="button" class="act ghost" data-copy-email>Copy email</button>
     </div>
   </div>`;
 }
@@ -2236,7 +2240,10 @@ function noneCard(msg){
     <div class="ic" aria-hidden="true">?</div>
     <p>${msg}</p>
     <p class="sub2">This twin only answers from verified facts on this page, so it won't guess or make anything up.</p>
-    <div class="acts"><a class="act" href="mailto:jlloyd91@pm.me">Ask Josh directly</a></div>
+    <div class="acts">
+      <a class="act" href="#contact" data-close>Ask Josh directly</a>
+      <button type="button" class="act ghost" data-copy-email>Copy email</button>
+    </div>
   </div>`;
 }
 
@@ -2414,6 +2421,13 @@ document.addEventListener('keydown', e => {
 msgs.addEventListener('click', e => {
   if (e.target.closest('[data-close]')) closeTwin();
   if (e.target.closest('[data-open-demo]')) { closeTwin(); openDemo(); return; }
+  const cp = e.target.closest('[data-copy-email]');
+  if (cp) {
+    if (navigator.clipboard) navigator.clipboard.writeText('jlloyd91@pm.me').catch(() => {});
+    cp.textContent = 'Copied jlloyd91@pm.me ✓';
+    setTimeout(() => { cp.textContent = 'Copy email'; }, 2400);
+    return;
+  }
   const nb = e.target.closest('.next button');
   if (nb) ask(nb.textContent);
 });
