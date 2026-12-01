@@ -1088,7 +1088,7 @@ function animate(){
 
   const w = stageViewport.clientWidth, h = stageViewport.clientHeight;
   const isNarrow = w < 520;
-  let step3Idx = 0;
+  let staggerIdx = 0;
   WLABELS.forEach(item => {
     const show = item.step === cur;
     item.el.classList.toggle('hidden', !show);
@@ -1097,11 +1097,11 @@ function animate(){
     let px = (proj.x * 0.5 + 0.5) * w;
     let py = (-proj.y * 0.5 + 0.5) * h;
     if (isNarrow) {
-      const half = Math.min(w * 0.42, (item.el.offsetWidth || 90) / 2 + 6);
+      const half = Math.min(w * 0.44, (item.el.offsetWidth || 90) / 2 + 6);
       px = Math.max(half, Math.min(w - half, px));
-      if (item.step === 2) {
-        py += (step3Idx % 2 === 0 ? -15 : 15);
-        step3Idx++;
+      if (item.step === 2 || item.step === 4) {
+        py += (staggerIdx % 2 === 0 ? -16 : 16);
+        staggerIdx++;
       }
       py = Math.max(20, Math.min(h - 20, py));
     }
