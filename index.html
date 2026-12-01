@@ -151,23 +151,12 @@ section.band-alt{background:var(--paper-2);border-top:1px solid var(--line);bord
   font-family:var(--mono);font-size:12.5px;font-weight:600;
   letter-spacing:.06em;text-transform:uppercase;color:var(--cobalt);margin-bottom:12px;
 }
-.hero-top{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end}
-.hero-sub{margin-top:18px;font-size:clamp(17.5px,2vw,21.5px);line-height:1.48;color:var(--ink-2);max-width:670px;font-weight:400}
+.hero-top{display:block}
+.hero-sub{margin-top:18px;font-size:clamp(17.5px,2vw,21.5px);line-height:1.48;color:var(--ink-2);max-width:720px;font-weight:400}
 .hero-sub strong{color:var(--ink);font-weight:600}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:26px}
 
-.hero-avatar-card{
-  display:flex;align-items:center;gap:14px;
-  background:var(--surface);border:1px solid var(--line);
-  border-radius:var(--radius);padding:12px 16px 12px 12px;box-shadow:var(--shadow-sm);
-}
-.hero-avatar-card img{width:64px;height:64px;border-radius:14px;object-fit:cover;object-position:50% 22%;border:1px solid var(--line);display:block}
-.hero-avatar-card b{display:block;font-size:15px;font-weight:700;color:var(--ink)}
-.hero-avatar-card span{display:block;font-size:12.5px;color:var(--muted);margin-top:1px}
-.hero-avatar-card small{display:inline-block;margin-top:4px;font-family:var(--mono);font-size:11px;color:var(--emerald-dark);font-weight:600}
-
-/* Hero Bento */
-.hero-bento{display:grid;grid-template-columns:repeat(3,minmax(0,1.05fr)) minmax(0,2fr);gap:16px;margin-top:40px}
+/* Hero Bento - 4 Equal Cards */
+.hero-bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
 .kpi-card{
   background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
   padding:24px 20px 22px;display:flex;flex-direction:column;justify-content:space-between;
@@ -180,42 +169,10 @@ section.band-alt{background:var(--paper-2);border-top:1px solid var(--line);bord
 .kpi-co{display:inline-block;margin-top:4px;font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--cobalt);text-transform:uppercase;letter-spacing:.04em}
 .kpi-note{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.4}
 
-.hero-pipeline{
-  background:var(--ink);color:#fff;border-radius:var(--radius);padding:24px 24px 22px;
-  display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;box-shadow:var(--shadow-md);
-}
-.hero-pipeline::after{
-  content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;
-  border-radius:50%;background:radial-gradient(circle,rgba(37,99,235,.32),transparent 70%);pointer-events:none;
-}
-.hp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:relative;z-index:1}
-.hp-head h2{font-family:var(--sans);font-size:18px;font-weight:700;letter-spacing:-.015em;color:#fff}
-.hp-head .eyebrow{color:#9CA3AF;font-size:10.5px;margin-bottom:4px}
-.hp-demo-btn{
-  background:rgba(37,99,235,.22);color:#93C5FD;border:1px solid rgba(96,165,250,.35);
-  border-radius:980px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;transition:.18s;
-}
-.hp-demo-btn:hover{background:var(--cobalt);color:#fff;border-color:var(--cobalt)}
-
-.mini-pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:24px;position:relative;z-index:1}
-.mini-pipe::before{content:"";position:absolute;left:12%;right:12%;top:15px;height:1.5px;background:linear-gradient(90deg,var(--cobalt),rgba(147,197,253,.35));z-index:0}
-.mp-step{text-align:center;position:relative;z-index:1;display:block;transition:transform .18s ease}
-.mp-step:hover{transform:translateY(-2px)}
-.mp-dot{
-  width:30px;height:30px;border-radius:50%;background:var(--cobalt);color:#fff;margin:0 auto 10px;
-  display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:600;
-  box-shadow:0 0 0 5px #131417,0 0 18px rgba(37,99,235,.45);
-  animation:pipeNode 4.8s ease-in-out infinite;
-}
-.mp-step:nth-child(2) .mp-dot{animation-delay:1.2s}
-.mp-step:nth-child(3) .mp-dot{animation-delay:2.4s}
-.mp-step:nth-child(4) .mp-dot{animation-delay:3.6s}
-@keyframes pipeNode{
-  0%,70%,100%{box-shadow:0 0 0 5px #131417,0 0 18px rgba(37,99,235,.45)}
-  20%{box-shadow:0 0 0 5px #131417,0 0 0 9px rgba(96,165,250,.22),0 0 24px rgba(37,99,235,.75)}
-}
-.mp-step b{display:block;font-size:12px;font-weight:600;color:#F3F4F6;line-height:1.25}
-.mp-step span{display:block;font-size:11px;color:#9CA3AF;margin-top:2px;line-height:1.25}
+.kpi-profile-top{display:flex;align-items:center;gap:12px}
+.kpi-profile-top img{width:56px;height:56px;border-radius:14px;object-fit:cover;object-position:50% 22%;border:1px solid var(--line);display:block;flex:none}
+.kpi-profile-top b{font-family:var(--serif);font-size:21px;font-weight:700;letter-spacing:-.02em;line-height:1.1;color:var(--ink)}
+.kpi-loc{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--emerald-dark);margin-top:6px;line-height:1.4}
 
 /* SECTION HEADER */
 .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
@@ -761,8 +718,7 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
 
 /* Responsive */
 @media(max-width:1080px){
-  .hero-bento{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .hero-pipeline{grid-column:1/-1}
+  .hero-bento{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:980px){
   .fb-top,.builds-grid,.contact-grid,.proto-card{grid-template-columns:1fr}
@@ -851,29 +807,14 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
   <header class="hero">
     <div class="wrap">
       <div class="hero-top">
-        <div>
-          <p class="hero-name-eyebrow rv in">Josh Lloyd · AI Transformation &amp; Insight Lead</p>
-          <h1 class="h-display rv in">Turning big jobs into<br>small jobs with AI.</h1>
-          <p class="hero-sub rv in">
-            <strong>14 years in UK customer operations</strong>, turning slow manual work into practical AI tools and proving whether they work. Day to day, I ship multi-agent workflows, stress-test NLU models, and run reporting suites that product teams rely on.
-          </p>
-          <div class="hero-ctas rv in">
-            <a href="#builds" class="btn">Explore AI Builds</a>
-            <button type="button" class="btn dark" data-open-demo>Launch Scout Agent Demo ↗</button>
-          </div>
-        </div>
-
-        <div class="hero-avatar-card rv in">
-          <img src="assets/avatar.jpg" width="64" height="64" alt="Portrait photo of Josh Lloyd">
-          <div>
-            <b>Josh Lloyd</b>
-            <span>Voice of Customer Insight Lead · VMO2</span>
-            <small>● Birmingham · Open to London, Manchester &amp; Remote</small>
-          </div>
-        </div>
+        <p class="hero-name-eyebrow rv in">Josh Lloyd · AI Transformation &amp; Insight Lead</p>
+        <h1 class="h-display rv in">Turning big jobs into<br>small jobs with AI.</h1>
+        <p class="hero-sub rv in">
+          <strong>14 years in UK customer operations</strong>, turning slow manual work into practical AI tools and proving whether they work. Day to day, I ship multi-agent workflows, stress-test NLU models, and run reporting suites that product teams rely on.
+        </p>
       </div>
 
-      <!-- Asymmetric Editorial Bento -->
+      <!-- 4-Card Editorial Bento -->
       <div class="hero-bento rv in">
         <article class="kpi-card">
           <div class="kpi-num">£1M+<small>/yr</small></div>
@@ -902,36 +843,15 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
           </div>
         </article>
 
-        <article class="hero-pipeline">
-          <div class="hp-head">
-            <div>
-              <div class="eyebrow">Signature Build · 14-Step Gemini Enterprise Workflow</div>
-              <h2>Multi-Agent Journey Audit</h2>
-            </div>
-            <button type="button" class="hp-demo-btn" data-open-demo>Live Demo ↗</button>
+        <article class="kpi-card">
+          <div class="kpi-profile-top">
+            <img src="assets/avatar.jpg" width="56" height="56" alt="Portrait photo of Josh Lloyd">
+            <b>Josh Lloyd</b>
           </div>
-
-          <div class="mini-pipe" aria-label="4-stage multi-agent workflow">
-            <a href="#builds" class="mp-step" data-jump-step="0">
-              <div class="mp-dot">01</div>
-              <b>Scope &amp; Fetch</b>
-              <span>Read-only JSON</span>
-            </a>
-            <a href="#builds" class="mp-step" data-jump-step="1">
-              <div class="mp-dot">02</div>
-              <b>4 Audits</b>
-              <span>4 Specialist Checks</span>
-            </a>
-            <a href="#builds" class="mp-step" data-jump-step="2">
-              <div class="mp-dot">03</div>
-              <b>Red-Team QA</b>
-              <span>Evidence &amp; Math</span>
-            </a>
-            <a href="#builds" class="mp-step" data-jump-step="3">
-              <div class="mp-dot">04</div>
-              <b>HTML → Dev</b>
-              <span>PO Gate &amp; Spec</span>
-            </a>
+          <div>
+            <div class="kpi-label">Voice of Customer Insight Lead</div>
+            <span class="kpi-co">Virgin Media O2</span>
+            <div class="kpi-loc">● Birmingham · Open to London, Manchester &amp; Remote</div>
           </div>
         </article>
       </div>
@@ -1667,17 +1587,7 @@ const syncScrolled = () => document.body.classList.toggle('scrolled', window.scr
 window.addEventListener('scroll', syncScrolled, { passive: true });
 syncScrolled();
 
-/* ===== Flagship 3D Scout Agent Bridge ===== */
-const scout3dFrame = document.getElementById('scout3dFrame');
-const HERO_TO_3D = [1, 2, 4, 5];
-document.querySelectorAll('[data-jump-step]').forEach(a => {
-  a.addEventListener('click', () => {
-    const targetStep = HERO_TO_3D[+a.dataset.jumpStep] ?? 0;
-    if (scout3dFrame && scout3dFrame.contentWindow) {
-      scout3dFrame.contentWindow.postMessage({ type: 'jump-scout-step', step: targetStep }, '*');
-    }
-  });
-});
+/* ===== Flagship 3D Scout Agent Demo Bridge ===== */
 window.addEventListener('message', e => {
   if (e.data && e.data.type === 'open-scout-demo') openDemo();
 });
