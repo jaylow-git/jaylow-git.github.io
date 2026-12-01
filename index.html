@@ -243,7 +243,11 @@ section.band-alt{background:var(--paper-2);border-top:1px solid var(--line);bord
 .fb-m span{display:block;font-size:12px;color:#A1A6B2;margin-top:4px;line-height:1.35}
 .fb-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;position:relative;z-index:1}
 
-.stepper-wrap{margin-top:28px;padding-top:24px;border-top:1px solid var(--line-dark);position:relative;z-index:1}
+.stepper-wrap{margin-top:26px;padding-top:22px;border-top:1px solid var(--line-dark);position:relative;z-index:1}
+.scout-3d-frame{
+  width:100%;height:540px;border:1px solid rgba(148,163,184,.22);border-radius:18px;
+  background:#05070D;display:block;box-shadow:0 20px 50px rgba(0,0,0,.45);
+}
 .stepper-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .step-tab{
   text-align:left;cursor:pointer;background:rgba(255,255,255,.04);
@@ -780,6 +784,7 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
   .srow{gap:12px}
   .builder-aside{flex-direction:column;align-items:flex-start;gap:14px}
   .ba-left{flex:none;width:100%}
+  .scout-3d-frame{height:470px}
   section{padding:62px 0}
 }
 @media(max-width:520px){
@@ -968,24 +973,7 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
         </div>
 
         <div class="stepper-wrap">
-          <div class="stepper-tabs" role="tablist" aria-label="Scout Agent workflow stages">
-            <button type="button" class="step-tab active" data-step="0" role="tab" aria-selected="true" aria-controls="stepDetail">
-              <small>STAGE 01</small><b>Scope &amp; JSON Ingest</b>
-            </button>
-            <button type="button" class="step-tab" data-step="1" role="tab" aria-selected="false" aria-controls="stepDetail">
-              <small>STAGE 02</small><b>4 Specialist Audits</b>
-            </button>
-            <button type="button" class="step-tab" data-step="2" role="tab" aria-selected="false" aria-controls="stepDetail">
-              <small>STAGE 03</small><b>Red-Team &amp; Math QA</b>
-            </button>
-            <button type="button" class="step-tab" data-step="3" role="tab" aria-selected="false" aria-controls="stepDetail">
-              <small>STAGE 04</small><b>HTML → PO → Dev Spec</b>
-            </button>
-          </div>
-          <div class="step-detail" id="stepDetail" role="tabpanel" aria-live="polite">
-            <p>Given an area name (such as <strong>Billing</strong> or <strong>Broadband Faults</strong>), the workflow identifies the highest-volume customer-facing flows and pulls live <strong>.json files in batches via read-only SharePoint connectors</strong>, with zero manual uploads.</p>
-            <code>Input: Read-only SharePoint JSON</code>
-          </div>
+          <iframe id="scout3dFrame" class="scout-3d-frame" src="demos/scout-3d-stage.html" title="Scout Agent 3D Interactive Workflow" loading="lazy"></iframe>
         </div>
       </article>
 
@@ -1679,39 +1667,19 @@ const syncScrolled = () => document.body.classList.toggle('scrolled', window.scr
 window.addEventListener('scroll', syncScrolled, { passive: true });
 syncScrolled();
 
-/* ===== Flagship Scout Agent Stepper + Hero Pipeline Bridge ===== */
-const STEPS = [
-  { text: 'Given an area name (such as <strong>Billing</strong> or <strong>Broadband Faults</strong>), the workflow identifies the highest-volume customer-facing flows and pulls live <strong>.json files in batches via read-only SharePoint connectors</strong>, with zero manual uploads.', tag: 'Input: Read-only SharePoint JSON' },
-  { text: '<strong>Four specialist AI agents</strong> inspect every flow: CX &amp; containment guidelines, live website pricing and regulatory fact-checking (via Enterprise Web Search), AWS Connect technical debt, and WCAG accessibility.', tag: 'Audit: 4 Specialist Agents' },
-  { text: 'An independent <strong>Recommendation Review Agent</strong> checks every claim against raw flow evidence, prevents double-counting across overlapping flows, and assigns Confidence &amp; Effort ratings. A dedicated <strong>Math &amp; QA Verifier</strong> then reconciles all operating cost (OPEX) calculations.', tag: 'QA: Red-Team & Math Verification' },
-  { text: 'Outputs a plain-English, print-safe <strong>Executive HTML dashboard</strong>, then <strong>pauses for Product Owner review</strong>. When the PO selects item numbers to progress (or "None" to exit), a conditional branch generates a <strong>developer-ready AWS Connect spec</strong> with exact blocks, attributes, prompt IDs, and QA test cases.', tag: 'Output: Dashboard + Dev Spec' }
-];
-const stepTabs = [...document.querySelectorAll('.step-tab')];
-function selectStep(i){
-  stepTabs.forEach((b, idx) => {
-    const on = idx === i;
-    b.classList.toggle('active', on);
-    b.setAttribute('aria-selected', on);
-  });
-  const d = document.getElementById('stepDetail');
-  d.classList.remove('anim');
-  void d.offsetWidth;
-  d.innerHTML = `<p>${STEPS[i].text}</p><code>${STEPS[i].tag}</code>`;
-  d.classList.add('anim');
-}
-stepTabs.forEach((btn, idx) => {
-  btn.addEventListener('click', () => selectStep(idx));
-  btn.addEventListener('keydown', e => {
-    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-      e.preventDefault();
-      const next = (idx + (e.key === 'ArrowRight' ? 1 : -1) + stepTabs.length) % stepTabs.length;
-      stepTabs[next].focus();
-      selectStep(next);
+/* ===== Flagship 3D Scout Agent Bridge ===== */
+const scout3dFrame = document.getElementById('scout3dFrame');
+const HERO_TO_3D = [1, 2, 4, 5];
+document.querySelectorAll('[data-jump-step]').forEach(a => {
+  a.addEventListener('click', () => {
+    const targetStep = HERO_TO_3D[+a.dataset.jumpStep] ?? 0;
+    if (scout3dFrame && scout3dFrame.contentWindow) {
+      scout3dFrame.contentWindow.postMessage({ type: 'jump-scout-step', step: targetStep }, '*');
     }
   });
 });
-document.querySelectorAll('[data-jump-step]').forEach(a => {
-  a.addEventListener('click', () => selectStep(+a.dataset.jumpStep));
+window.addEventListener('message', e => {
+  if (e.data && e.data.type === 'open-scout-demo') openDemo();
 });
 
 /* ===== Interactive NLU F1 Heatmap (Illustrative Sample Data) ===== */
