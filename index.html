@@ -417,69 +417,71 @@ section.scout-band::before{
 .imp-foot{margin-top:12px;padding-top:11px;border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;color:var(--muted)}
 .imp-card.ink .imp-foot{border-top-color:var(--line-dark);color:#9CA3AF}
 
-/* HOW I WORK */
-.quote-big{
-  font-family:var(--serif);font-size:clamp(28px,3.9vw,46px);font-weight:600;
-  line-height:1.14;letter-spacing:-.028em;max-width:860px;margin-top:12px;
-}
-.quote-big em{font-style:italic;color:var(--cobalt)}
-.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
-.pillar{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px;box-shadow:var(--shadow-sm)}
-.pillar .p-num{font-family:var(--mono);font-size:12px;color:var(--cobalt);font-weight:600;margin-bottom:12px;display:block}
-.pillar b{display:block;font-size:16px;font-weight:700;letter-spacing:-.01em}
-.pillar span{display:block;font-size:13.5px;color:var(--ink-2);margin-top:7px;line-height:1.52}
-
-/* EXPERIENCE */
-.exp-list{display:flex;flex-direction:column;gap:18px}
-.exp-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:30px 30px 26px;box-shadow:var(--shadow-sm)}
+/* EXPERIENCE (COMPACT EXPANDABLE CARDS) */
+.exp-list{display:flex;flex-direction:column;gap:14px}
+.exp-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px 20px;box-shadow:var(--shadow-sm)}
 .exp-card.featured{background:var(--ink);color:#fff;border-color:transparent;box-shadow:var(--shadow-md)}
-.exp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
-.exp-co{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--cobalt);font-weight:600}
+.exp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.exp-co{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--cobalt);font-weight:600}
 .exp-card.featured .exp-co{color:#93C5FD}
-.exp-card h3{font-family:var(--serif);font-size:27px;font-weight:600;letter-spacing:-.02em;margin-top:4px;line-height:1.15}
-.exp-meta{font-size:13.5px;color:var(--muted);margin-top:4px}
+.exp-card h3{font-family:var(--serif);font-size:23px;font-weight:600;letter-spacing:-.02em;margin-top:3px;line-height:1.15}
+.exp-meta{font-size:13px;color:var(--muted);margin-top:3px}
 .exp-card.featured .exp-meta{color:#A1A6B2}
-.exp-badge{font-family:var(--mono);font-size:11px;font-weight:600;padding:6px 12px;border-radius:980px;background:var(--paper-2);color:var(--ink)}
+.exp-badge{font-family:var(--mono);font-size:11px;font-weight:600;padding:5px 11px;border-radius:980px;background:var(--paper-2);color:var(--ink)}
 .exp-card.featured .exp-badge{background:rgba(37,99,235,.22);color:#BFDBFE;border:1px solid rgba(96,165,250,.35)}
-.exp-lead{font-size:15.5px;color:var(--ink-2);margin-top:15px;max-width:800px;line-height:1.58}
+.exp-lead{font-size:14.5px;color:var(--ink-2);margin-top:11px;max-width:820px;line-height:1.52}
 .exp-card.featured .exp-lead{color:#D1D5DB}
 
-.exp-card ul.exp-top-list{list-style:none;margin-top:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px 20px}
-.exp-card ul.exp-more-list{list-style:none;margin-top:14px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px 24px}
-.exp-card li{font-size:13.8px;color:var(--ink-2);line-height:1.54;padding-left:15px;position:relative}
+.exp-card ul.exp-more-list{list-style:none;margin-top:14px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px 22px}
+.exp-card li{font-size:13.5px;color:var(--ink-2);line-height:1.5;padding-left:14px;position:relative}
 .exp-card.featured li{color:#D1D5DB}
-.exp-card li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:var(--cobalt)}
+.exp-card li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--cobalt)}
 .exp-card.featured li::before{background:#60A5FA}
 .exp-card li strong{color:var(--ink)}
 .exp-card.featured li strong{color:#fff}
 
-.exp-card details{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.exp-card details{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .exp-card.featured details{border-top-color:var(--line-dark)}
-.exp-card summary{cursor:pointer;list-style:none;font-size:13.5px;font-weight:600;color:var(--cobalt);display:inline-flex;align-items:center;gap:6px}
+.exp-card summary{cursor:pointer;list-style:none;font-size:13px;font-weight:600;color:var(--cobalt);display:inline-flex;align-items:center;gap:6px}
 .exp-card.featured summary{color:#93C5FD}
 .exp-card summary::-webkit-details-marker{display:none}
 .exp-card summary::after{content:" +"}
 .exp-card details[open] summary::after{content:" -"}
 
-.earlier-strip{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.earlier-item{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 22px}
-.earlier-item small{font-family:var(--mono);font-size:11px;color:var(--muted)}
-.earlier-item b{display:block;font-size:15.5px;margin-top:3px}
-.earlier-item span{display:block;font-size:13.5px;color:var(--ink-2);margin-top:4px}
+.earlier-strip{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.earlier-item{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:15px 18px}
+.earlier-item small{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.earlier-item b{display:block;font-size:14.5px;margin-top:2px}
+.earlier-item span{display:block;font-size:13px;color:var(--ink-2);margin-top:3px}
 
-/* CAPABILITIES & EDUCATION */
-.spec-table{border-top:1px solid var(--line-strong)}
-.srow{display:grid;grid-template-columns:270px 1fr;gap:24px;padding:24px 0;border-bottom:1px solid var(--line);align-items:start}
-.srow h3{font-family:var(--serif);font-size:21px;font-weight:600;letter-spacing:-.02em}
-.srow .s-sub{font-size:13px;color:var(--muted);margin-top:4px}
-.tag-list{display:flex;flex-wrap:wrap;gap:9px}
-.tag-list span{background:var(--surface);border:1px solid var(--line-strong);border-radius:980px;padding:7px 14px;font-size:13.5px;font-weight:500;color:var(--ink)}
+/* CAPABILITIES (ACCORDION ROWS) & EDUCATION */
+.spec-table{display:flex;flex-direction:column;gap:10px}
+details.srow{
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  padding:0;box-shadow:var(--shadow-sm);overflow:hidden;transition:border-color .2s;
+}
+details.srow[open]{border-color:var(--line-strong)}
+details.srow > summary{
+  list-style:none;cursor:pointer;padding:18px 22px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+details.srow > summary::-webkit-details-marker{display:none}
+.srow h3{font-family:var(--serif);font-size:19.5px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.srow .s-sub{font-size:13px;color:var(--muted);margin-top:2px}
+.s-cnt{
+  flex:none;font-family:var(--mono);font-size:11px;font-weight:600;
+  color:var(--cobalt);background:var(--cobalt-soft);border-radius:980px;padding:5px 12px;
+}
+details.srow > summary .s-cnt::after{content:" +"}
+details.srow[open] > summary .s-cnt::after{content:" -"}
+details.srow .tag-list{display:flex;flex-wrap:wrap;gap:9px;padding:0 22px 20px;border-top:1px solid var(--line);padding-top:16px}
+.tag-list span{background:var(--paper);border:1px solid var(--line-strong);border-radius:980px;padding:6px 13px;font-size:13px;font-weight:500;color:var(--ink)}
 .tag-list span em{font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--cobalt);margin-left:6px;font-weight:600}
 
-.edu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:34px}
-.edu-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;box-shadow:var(--shadow-sm)}
-.edu-card h3{font-family:var(--serif);font-size:21px;font-weight:600;margin-top:6px}
-.edu-card p{font-size:14px;color:var(--muted);margin-top:4px}
+.edu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:22px}
+.edu-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow-sm)}
+.edu-card h3{font-family:var(--serif);font-size:19px;font-weight:600;margin-top:4px}
+.edu-card p{font-size:13.5px;color:var(--muted);margin-top:3px}
 
 /* CONTACT */
 .contact-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:22px;align-items:start}
@@ -780,9 +782,8 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
     <div class="nav-links">
       <a href="#builds">AI Builds</a>
       <a href="#impact">Impact</a>
-      <a href="#approach">Approach</a>
       <a href="#experience">Experience</a>
-      <a href="#capabilities">Capabilities</a>
+      <a href="#capabilities">Tools</a>
       <a href="#contact">Contact</a>
       <a href="cv/Josh_Lloyd_ATS_CV.html" target="_blank" rel="noopener">Plain CV ↗</a>
     </div>
@@ -794,9 +795,8 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
   <div class="nav-strip" aria-label="Mobile section shortcuts">
     <a href="#builds">AI Builds</a>
     <a href="#impact">Impact</a>
-    <a href="#approach">Approach</a>
     <a href="#experience">Experience</a>
-    <a href="#capabilities">Stack</a>
+    <a href="#capabilities">Tools</a>
     <a href="#contact">Contact</a>
     <a href="cv/Josh_Lloyd_ATS_CV.html" target="_blank" rel="noopener">Plain CV ↗</a>
   </div>
@@ -888,7 +888,7 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
         <div>
           <p class="eyebrow">More AI &amp; CX Work</p>
           <h2 class="h-section" style="margin-top:8px">What else I've built.</h2>
-          <p class="h-sub">The NLU upgrades, testing tools, reporting suites, and prototypes I built at Virgin Media O2 and easyfundraising.</p>
+          <p class="h-sub">The chat triage upgrades, testing agents, reporting tools, and webchat prototypes I've shipped at Virgin Media O2.</p>
         </div>
       </div>
 
@@ -1210,47 +1210,14 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
     </div>
   </section>
 
-  <!-- HOW I WORK -->
-  <section id="approach" class="band-alt">
-    <div class="wrap">
-      <p class="eyebrow rv">How I work</p>
-      <h2 class="quote-big rv">
-        Start with the <em>process and the people</em>, not the tool. Find the bottleneck, build something working, and prove whether it actually works.
-      </h2>
-
-      <div class="pillars">
-        <div class="pillar rv">
-          <span class="p-num">01 · DISCOVER</span>
-          <b>Map the real problem</b>
-          <span>Look at live logs and talk to the team doing the work before picking a tool or writing a business case.</span>
-        </div>
-        <div class="pillar rv">
-          <span class="p-num">02 · BUILD</span>
-          <b>Ship a working version fast</b>
-          <span>Build multi-agent workflows, prototypes, or data tools in hours to prove value before heavy engineering spend.</span>
-        </div>
-        <div class="pillar rv">
-          <span class="p-num">03 · ADOPT</span>
-          <b>Coach the people using it</b>
-          <span>Onboard Product Owners, run practical prompting sessions, and set clear human-only rules where AI shouldn't guess.</span>
-        </div>
-        <div class="pillar rv">
-          <span class="p-num">04 · MEASURE</span>
-          <b>Prove whether it worked</b>
-          <span>Track containment, customer effort, operating cost savings, and F1 accuracy against a clean baseline so teams know what to scale or stop.</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- EXPERIENCE -->
-  <section id="experience">
+  <!-- EXPERIENCE (COMPACT EXPANDABLE TIMELINE) -->
+  <section id="experience" class="band-alt">
     <div class="wrap">
       <div class="sec-head rv">
         <div>
           <p class="eyebrow">Career History</p>
           <h2 class="h-section" style="margin-top:8px">14 years from frontline to enterprise AI.</h2>
-          <p class="h-sub">Hands-on customer operations leadership paired with practical AI tooling and measurement.</p>
+          <p class="h-sub">Expand any role for the full breakdown.</p>
         </div>
       </div>
 
@@ -1266,19 +1233,17 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
             <span class="exp-badge">Current Role</span>
           </div>
           <p class="exp-lead">
-            Own VoC measurement, NLU testing, and internal AI tooling across Virgin Media O2's webchat AI estate (<strong>12M+ chats a year</strong>). Built the dual-brand reporting suite from scratch, led VoC analysis and validation for VM's broad-to-specific (L1 to L3) triage upgrade (~6M chats/yr), and built Scout Agent forecasting <strong>£1M+/yr</strong> (not yet realised) in prioritised operating cost (OPEX) savings.
+            Own VoC measurement, virtual assistant testing, and internal AI tooling across <strong>12M+ annual chats</strong>, including Scout Agent (<strong>£1M+/yr</strong> forecast savings, not yet realised) and Virgin Media's opening triage upgrade.
           </p>
-          <ul class="exp-top-list">
-            <li><strong>VM Triage NLU (Broad L1 to Specific L3, ~6M chats/yr):</strong> Led VoC analysis, utterance design, and F1 validation, cutting effort by 20%, dropping abandonment by ~5pp, slashing customers stuck at the start by ~85%, and lifting key payment routing 4×+ vs. O2 control. Now leading O2's L2 to L3 upgrade.</li>
-            <li><strong>Multi-Agent Journey Audit ("Scout Agent"):</strong> Built and deployed a 14-step (12-agent) Gemini Enterprise workflow across 22 areas (~£50k average forecast opportunity/area, <strong>£1M+/yr forecast, not yet realised</strong>), combining read-only SharePoint JSON audits, red-team evidence and operating cost math QA, executive HTML dashboards, and a human-in-the-loop PO gate that outputs ticket-ready AWS Connect developer specs.</li>
-            <li><strong>Dual-Brand Reporting Suite:</strong> Built VMO2's reporting suite across <strong>12M+ annual interactions</strong>, saving days of ad-hoc PO and leadership effort every month across broad-to-specific (L1-L3) containment, FAQs, NLU fallbacks, out-of-hours splits, and Qualtrics trust/CSAT.</li>
-          </ul>
           <details>
-            <summary>See 3 more highlights from VMO2</summary>
+            <summary>See highlights from VMO2 (6)</summary>
             <ul class="exp-more-list">
-              <li><strong>5-Persona Utterance Agent &amp; NLU Evaluation:</strong> Built a multi-agent workflow trained on 100,000s of PII-stripped chats across 5 personas for AWS Lex Workbench testing alongside Claude Code F1 heatmaps, lifting O2 intent matching by 20% and hitting 87% avg F1 on a new O2 Priority FAQ NLU.</li>
-              <li><strong>Root Cause, Velocity &amp; Executive Infographics:</strong> Found a faults-journey breakdown affecting tens of thousands of customers/month (~20% containment drop), analysed Velocity to Resolution outliers, and built director-level HTML infographics showcasing PO work.</li>
-              <li><strong>Prototyping &amp; User Research:</strong> Build working webchat prototypes in Google AI Studio and run parallel A/B think-aloud studies in UserZoom; findings shaped a new webchat interface now in build and supported the business case.</li>
+              <li><strong>Scout Agent (14-Step / 12-Agent Workflow):</strong> Built and deployed a Gemini Enterprise workflow across 22 areas (~£50k forecast/area, <strong>£1M+/yr forecast, not yet realised</strong>) from SharePoint JSON audits to PO-approved AWS Connect developer tickets.</li>
+              <li><strong>VM Triage NLU (~6M chats/yr):</strong> Upgraded opening triage from broad categories to specific issues, cutting customer effort 20%, dropping abandonment ~5pp, slashing customers stuck at the start ~85%, and lifting key payment routing 4×+ vs. O2 control. Now leading O2's upgrade.</li>
+              <li><strong>Dual-Brand Reporting Suite:</strong> Built a query-writing agent covering <strong>12M+ annual chats</strong>, feeding day-to-day Excel dashboards and interactive HTML presentations for monthly data reviews.</li>
+              <li><strong>5-Persona NLU &amp; F1 Heatmap:</strong> Built two Gemini agents (5 personas mapped from 100k+ chats + AWS Workbench F1 clash heatmap), lifting O2 triage matching <strong>+20%</strong> and hitting <strong>87% F1</strong> on O2 Priority FAQs.</li>
+              <li><strong>Root Cause &amp; Executive Infographics:</strong> Found a faults breakdown affecting tens of thousands/month (~20% containment drop) and built director-level HTML infographics showcasing Product Owner work.</li>
+              <li><strong>Working A/B Webchat Prototypes:</strong> Build working prototypes in Google AI Studio and A/B test them in UserZoom; the winning design backed the business case and is now in build.</li>
             </ul>
           </details>
         </article>
@@ -1293,18 +1258,16 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
             <span class="exp-badge">80% Containment · £100k+/yr Saved</span>
           </div>
           <p class="exp-lead">
-            Led customer service and outbound charity acquisition sales while acting as de facto AI product manager, taking easyfundraising's generative AI agent from zero to <strong>80% containment</strong> and delivering <strong>£100k+/yr</strong> in FTE cost savings.
+            Led customer service and outbound charity sales while building easyfundraising's generative AI support agent from scratch to <strong>80% containment</strong>, saving <strong>£100k+/yr</strong> (25% FTE cut) and tripling team output.
           </p>
-          <ul class="exp-top-list">
-            <li><strong>GenAI Agent Rollout (easyfundraising):</strong> Built and launched a generative AI customer service agent (Zendesk Advanced AI Gen3 early access) reaching 80% containment, keeping authentication and password resets strictly human-only and checking live quality daily.</li>
-            <li><strong>Cost &amp; Process Impact:</strong> Cut customer service FTE costs by 25% (<strong>£100k+/yr saved</strong>), tripled team output, and redesigned good cause registration workflows, lifting throughput 5× (~200 to ~1,000/day).</li>
-            <li><strong>Coaching, Knowledge Base &amp; QA:</strong> Trained staff on AI ticket drafting, ran cross-functional prompting workshops, created the entire public knowledge base from scratch, and built the Zendesk voice/chat QA scorecard.</li>
-          </ul>
           <details>
-            <summary>See additional leadership details</summary>
+            <summary>See highlights from easyfundraising (5)</summary>
             <ul class="exp-more-list">
-              <li><strong>VoC Programme:</strong> Pulled together surveys, complaints, tickets, reviews, and social feedback into clear recommendations for senior leadership.</li>
-              <li><strong>Dual Team Leadership &amp; Dev Work:</strong> Managed both customer service and outbound charity acquisition sales while writing user stories for developers.</li>
+              <li><strong>GenAI Agent Rollout:</strong> Built and launched Zendesk Advanced AI (Gen3 early access) reaching 80% containment, keeping authentication and password resets strictly human-only.</li>
+              <li><strong>Cost &amp; Output Impact:</strong> Cut FTE costs by 25% (<strong>£100k+/yr saved</strong>) and tripled team output by offloading tier-one queries to AI.</li>
+              <li><strong>Process Redesign (5× Throughput):</strong> Redesigned good cause registration and approval workflows from ~200 to ~1,000 registrations/day.</li>
+              <li><strong>Knowledge Base &amp; Adoption:</strong> Created the entire public knowledge base from scratch, trained staff on AI ticket drafting, ran prompting workshops, and built the voice/chat QA scorecard.</li>
+              <li><strong>VoC &amp; Leadership:</strong> Managed both support and outbound sales teams, consolidated multi-channel VoC insights for leadership, and wrote user stories for developers.</li>
             </ul>
           </details>
         </article>
@@ -1319,18 +1282,15 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
             <span class="exp-badge">Scaled 1 → 12 Team</span>
           </div>
           <p class="exp-lead">
-            Joined as one of the first support hires and promoted to Head of Customer Service, scaling the team to 12, automating CRM workflows, and introducing VoC reporting for one of the UK's largest SaaS eCommerce platforms.
+            Joined as one of the first support hires and promoted to Head of Customer Service, scaling the team from <strong>1 to 12</strong>, automating CRM workflows, and introducing VoC reporting.
           </p>
-          <ul class="exp-top-list">
-            <li><strong>Scaling the Team (1 → 12):</strong> Grew support from 1 person to a 12-person team handling enterprise merchants and technical SaaS queries.</li>
-            <li><strong>CRM &amp; Contact Automation:</strong> Automated CRM and contact centre workflows to cut manual ticket handling as merchant volume grew.</li>
-            <li><strong>VoC &amp; Storefront Analytics:</strong> Introduced CSAT, NPS, and CES tracking and used Google Analytics with merchants to fix storefront drop-offs.</li>
-          </ul>
           <details>
-            <summary>See client delivery &amp; dev liaison details</summary>
+            <summary>See highlights from ShopWired (4)</summary>
             <ul class="exp-more-list">
-              <li><strong>Bespoke Client Website Delivery:</strong> Project managed custom eCommerce builds from brief to launch alongside designers and developers.</li>
-              <li><strong>Product Feedback &amp; User Stories:</strong> Translated recurring merchant pain points into clear user stories and bug specs for engineering.</li>
+              <li><strong>Scaling the Team (1 → 12):</strong> Grew support from 1 person to a 12-person team handling enterprise merchants and technical SaaS queries.</li>
+              <li><strong>CRM &amp; Contact Automation:</strong> Automated CRM and contact centre workflows to cut manual ticket handling as volume grew.</li>
+              <li><strong>VoC &amp; Storefront Analytics:</strong> Introduced CSAT, NPS, and CES tracking and used Google Analytics with merchants to fix drop-offs.</li>
+              <li><strong>Client Delivery &amp; Dev Liaison:</strong> Project managed custom eCommerce website builds and translated merchant pain points into developer user stories.</li>
             </ul>
           </details>
         </article>
@@ -1352,23 +1312,26 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
     </div>
   </section>
 
-  <!-- CAPABILITIES & EDUCATION -->
-  <section id="capabilities" class="band-alt">
+  <!-- CAPABILITIES (ACCORDIONS) & EDUCATION -->
+  <section id="capabilities">
     <div class="wrap">
       <div class="sec-head rv">
         <div>
           <p class="eyebrow">Capabilities &amp; Stack</p>
           <h2 class="h-section" style="margin-top:8px">Tools and skills I use day to day.</h2>
-          <p class="h-sub">The platforms, AI tooling, research methods, and leadership skills behind the builds above.</p>
+          <p class="h-sub">Click any category to expand the full stack.</p>
         </div>
       </div>
 
       <div class="spec-table">
-        <div class="srow rv">
-          <div>
-            <h3>AI Building &amp; Prototyping</h3>
-            <p class="s-sub">Multi-agent workflows &amp; working UIs</p>
-          </div>
+        <details class="srow rv">
+          <summary>
+            <div>
+              <h3>AI Building &amp; Prototyping</h3>
+              <p class="s-sub">Multi-agent workflows &amp; working UIs</p>
+            </div>
+            <span class="s-cnt">9 tools</span>
+          </summary>
           <div class="tag-list">
             <span>Gemini Enterprise<em>Multi-Agent</em></span>
             <span>Google Antigravity<em>Multi-Agent Workflows</em></span>
@@ -1380,13 +1343,16 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
             <span>Prompt Engineering</span>
             <span>Python &amp; SQL<em>LLM-assisted</em></span>
           </div>
-        </div>
+        </details>
 
-        <div class="srow rv">
-          <div>
-            <h3>AI in Production &amp; CX</h3>
-            <p class="s-sub">Conversational platforms &amp; NLU testing</p>
-          </div>
+        <details class="srow rv">
+          <summary>
+            <div>
+              <h3>AI in Production &amp; CX</h3>
+              <p class="s-sub">Conversational platforms &amp; NLU testing</p>
+            </div>
+            <span class="s-cnt">7 tools</span>
+          </summary>
           <div class="tag-list">
             <span>Amazon Connect</span>
             <span>Amazon Lex &amp; Test Workbench</span>
@@ -1396,13 +1362,16 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
             <span>Human-in-the-Loop Guardrails</span>
             <span>Intent &amp; Taxonomy Review</span>
           </div>
-        </div>
+        </details>
 
-        <div class="srow rv">
-          <div>
-            <h3>Research, Process &amp; Measurement</h3>
-            <p class="s-sub">Root cause diagnosis &amp; commercial ROI</p>
-          </div>
+        <details class="srow rv">
+          <summary>
+            <div>
+              <h3>Research, Process &amp; Measurement</h3>
+              <p class="s-sub">Root cause diagnosis &amp; commercial ROI</p>
+            </div>
+            <span class="s-cnt">9 tools</span>
+          </summary>
           <div class="tag-list">
             <span>KPI Framework Design</span>
             <span>Operating Cost (OPEX) &amp; Containment Forecasting</span>
@@ -1414,13 +1383,16 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
             <span>Google Analytics</span>
             <span>Jira &amp; User Stories</span>
           </div>
-        </div>
+        </details>
 
-        <div class="srow rv">
-          <div>
-            <h3>Leadership &amp; Adoption</h3>
-            <p class="s-sub">Getting teams confident with new tools</p>
-          </div>
+        <details class="srow rv">
+          <summary>
+            <div>
+              <h3>Leadership &amp; Adoption</h3>
+              <p class="s-sub">Getting teams confident with new tools</p>
+            </div>
+            <span class="s-cnt">6 skills</span>
+          </summary>
           <div class="tag-list">
             <span>AI Adoption &amp; Team Training</span>
             <span>Cross-Functional AI Workshops</span>
@@ -1429,7 +1401,7 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
             <span>Executive Business Cases</span>
             <span>Team Scaling &amp; QA Frameworks</span>
           </div>
-        </div>
+        </details>
       </div>
 
       <div class="edu-grid">
@@ -1448,7 +1420,7 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
   </section>
 
   <!-- CONTACT -->
-  <section id="contact">
+  <section id="contact" class="band-alt">
     <div class="wrap">
       <div class="sec-head rv">
         <div>
@@ -2170,9 +2142,6 @@ function respond(q){
   if (/\b(calculat\w*|method\w*|real data|data real|confidential|fictional|dummy|apex|how (are|were) .*(figure|number|metric))\b/i.test(q) || /\bis\b.*\b(real|fake|dummy|sample|fictional)\b/i.test(q)) {
     const notes = $all('footer .fineprint span').slice(0, 3).map(s => T(s));
     return { rich: true, html: lead("Here's how the figures and demo data work, from the page footnotes.") + `<div class="notecard">${notes.map(n => `<p>${linkify(n)}</p>`).join('')}</div>` + `<span class="rsrc">From this page: Footnotes</span>` + follow(FOLLOW.Footnotes) };
-  }
-  if (/\b(approach|philosophy|how does he (work|lead)|why hire|strengths?)\b/i.test(q)) {
-    return { rich: true, html: lead(LEAD['How I Work']) + approachCards() + `<span class="rsrc">From this page: How I Work</span>` + follow(FOLLOW['How I Work']) };
   }
 
   const r = retrieve(q);
