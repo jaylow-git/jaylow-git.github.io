@@ -865,10 +865,10 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
       <article class="flagship-build scout-band-inner rv" data-build="scout">
         <div class="sb-head">
           <div>
-            <span class="fb-badge" style="display:inline-flex;align-items:center;gap:7px;background:rgba(37,99,235,.18);color:#93C5FD;border:1px solid rgba(96,165,250,.3);border-radius:980px;padding:5px 12px;font-family:var(--mono);font-size:11px;font-weight:500;margin-bottom:12px">FLAGSHIP WORKFLOW · 14 STEPS · 12 AGENTS · GEMINI ENTERPRISE</span>
-            <h2>Scout Agent: Multi-Agent Journey Audit</h2>
+            <span class="fb-badge" style="display:inline-flex;align-items:center;gap:7px;background:rgba(37,99,235,.18);color:#93C5FD;border:1px solid rgba(96,165,250,.3);border-radius:980px;padding:5px 12px;font-family:var(--mono);font-size:11px;font-weight:500;margin-bottom:12px">INTERACTIVE 3D WALKTHROUGH · GEMINI ENTERPRISE</span>
+            <h2>My latest project: Scout Agent</h2>
             <p class="fb-desc">
-              Follow a single request from plain-English question to checked Top 10 business case and ready-to-build AWS Connect developer ticket.
+              I built a Gemini Enterprise workflow used by Virgin Media Product Owners to automatically generate an interactive business case from a single-sentence prompt. Click <strong>Start Workflow</strong> below to see how it works.
             </p>
           </div>
           <button type="button" class="btn" data-open-demo>See Example Output ↗</button>
@@ -1582,10 +1582,22 @@ const syncScrolled = () => document.body.classList.toggle('scrolled', window.scr
 window.addEventListener('scroll', syncScrolled, { passive: true });
 syncScrolled();
 
-/* ===== Flagship 3D Scout Agent Demo Bridge ===== */
+/* ===== Flagship 3D Scout Agent Demo Bridge + Scroll Trigger ===== */
 window.addEventListener('message', e => {
   if (e.data && e.data.type === 'open-scout-demo') openDemo();
 });
+const scout3dEl = document.getElementById('scout3dFrame');
+if (scout3dEl) {
+  let scoutStarted = false;
+  const sObs = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting && !scoutStarted) {
+      scoutStarted = true;
+      if (scout3dEl.contentWindow) scout3dEl.contentWindow.postMessage({ type: 'start-typing' }, '*');
+      sObs.disconnect();
+    }
+  }, { threshold: 0.35 });
+  sObs.observe(scout3dEl);
+}
 
 /* ===== Interactive NLU F1 Heatmap (Illustrative Sample Data) ===== */
 const HM_DATA = [
