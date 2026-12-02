@@ -410,6 +410,14 @@ section.scout-band::before{
 .play-card.dark .play-points li::before{background:#60A5FA}
 .play-points li strong{color:var(--ink)}
 .play-card.dark .play-points li strong{color:#fff}
+.play-details{margin-top:4px;padding-top:10px;border-top:1px solid var(--line)}
+.play-card.dark .play-details{border-top-color:rgba(255,255,255,.12)}
+.play-details summary{cursor:pointer;list-style:none;font-size:13px;font-weight:600;color:var(--cobalt);display:inline-flex;align-items:center;gap:6px}
+.play-card.dark .play-details summary{color:#93C5FD}
+.play-details summary::-webkit-details-marker{display:none}
+.play-details summary::after{content:" +"}
+.play-details[open] summary::after{content:" -"}
+.play-details .play-points{margin-top:12px}
 .play-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
 .play-card.dark .play-pills{border-top-color:rgba(255,255,255,.12)}
 .play-pills span{
@@ -1148,11 +1156,14 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
           <p>
             I built this entire portfolio from scratch through AI-assisted development and multi-agent review, without manually writing a single line of code. My focus was system architecture, clear evidence framing, and QA.
           </p>
-          <ul class="play-points">
-            <li><strong>Interactive 3D &amp; UI direction:</strong> Directed the Three.js Scout Agent fly-through (condensing the 14-step pipeline into 8 visual scenes, including a dedicated mobile 3-zone portrait refactor), custom NLU heatmap, and grounded portfolio Q&amp;A.</li>
-            <li><strong>Multi-agent QA loop:</strong> Ran specialist reviewer agents across copy clarity, recruiter scanning, mobile responsiveness, privacy hygiene, and Q&amp;A grounding before publishing.</li>
-            <li><strong>Product judgement over syntax:</strong> Focused on visual hierarchy, honest evidence framing, and stripping away anything that felt like generic AI hype.</li>
-          </ul>
+          <details class="play-details">
+            <summary>How it was built</summary>
+            <ul class="play-points">
+              <li><strong>Interactive 3D &amp; UI direction:</strong> Directed the Three.js Scout Agent fly-through (condensing the 14-step pipeline into 8 visual scenes, including a dedicated mobile 3-zone portrait refactor), custom NLU heatmap, and grounded portfolio Q&amp;A.</li>
+              <li><strong>Multi-agent QA loop:</strong> Ran specialist reviewer agents across copy clarity, recruiter scanning, mobile responsiveness, privacy hygiene, and Q&amp;A grounding before publishing.</li>
+              <li><strong>Product judgement over syntax:</strong> Focused on visual hierarchy, honest evidence framing, and stripping away anything that felt like generic AI hype.</li>
+            </ul>
+          </details>
           <div class="play-pills">
             <span>Google Antigravity</span>
             <span>Three.js 3D Stage</span>
@@ -1167,11 +1178,14 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
           <p>
             A practical personal build that warns me on the morning of any Villa Park event so I can move my car before roads close, plus a small GitHub Pages site listing the next five events at the ground.
           </p>
-          <ul class="play-points">
-            <li><strong>Dual-API merge &amp; deduplication:</strong> Standard-library Python script merges Aston Villa home fixtures (football-data.org, 180-day window) with Ticketmaster concerts/events, skipping postponed or cancelled listings and dropping duplicate match entries.</li>
-            <li><strong>Resilient scheduling:</strong> Handles unreliable GitHub cron and BST/GMT shifts via four scheduled UTC attempts (05:50 to 08:50) plus an idempotent date-gate in <code>events.json</code>, with manual and external triggers available.</li>
-            <li><strong>Fail-loud notifications &amp; secret hygiene:</strong> Sends daily mobile push alerts via <code>ntfy</code>. If one API fails, the other still warns; if both fail, a high-priority failure alert fires so silence never masks a miss. API keys stay strictly in GitHub Actions secrets.</li>
-          </ul>
+          <details class="play-details">
+            <summary>How it works</summary>
+            <ul class="play-points">
+              <li><strong>Dual-API merge &amp; deduplication:</strong> Standard-library Python script merges Aston Villa home fixtures (football-data.org, 180-day window) with Ticketmaster concerts/events, skipping postponed or cancelled listings and dropping duplicate match entries.</li>
+              <li><strong>Resilient scheduling:</strong> Handles unreliable GitHub cron and BST/GMT shifts via four scheduled UTC attempts (05:50 to 08:50) plus an idempotent date-gate in <code>events.json</code>, with manual and external triggers available.</li>
+              <li><strong>Fail-loud notifications &amp; secret hygiene:</strong> Sends daily mobile push alerts via <code>ntfy</code>. If one API fails, the other still warns; if both fail, a high-priority failure alert fires so silence never masks a miss. API keys stay strictly in GitHub Actions secrets.</li>
+            </ul>
+          </details>
           <div class="play-pills">
             <span>Claude Code</span>
             <span>GitHub Actions</span>
@@ -1563,6 +1577,16 @@ document.querySelectorAll('.rv').forEach(el => io.observe(el));
 const syncScrolled = () => document.body.classList.toggle('scrolled', window.scrollY > 360);
 window.addEventListener('scroll', syncScrolled, { passive: true });
 syncScrolled();
+
+/* ===== Synchronised Accordions in AI-Assisted Systems & Prototyping ===== */
+const playDetails = [...document.querySelectorAll('.play-details')];
+let syncingPlay = false;
+playDetails.forEach(d => d.addEventListener('toggle', () => {
+  if (syncingPlay) return;
+  syncingPlay = true;
+  playDetails.forEach(other => { if (other !== d) other.open = d.open; });
+  syncingPlay = false;
+}));
 
 /* ===== Flagship 3D Scout Agent Demo Bridge + Scroll Trigger ===== */
 window.addEventListener('message', e => {
