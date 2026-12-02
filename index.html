@@ -418,6 +418,7 @@ section.scout-band::before{
 .play-details summary::after{content:" +"}
 .play-details[open] summary::after{content:" -"}
 .play-details .play-points{margin-top:12px}
+.play-details .play-pills{margin-top:14px}
 .play-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
 .play-card.dark .play-pills{border-top-color:rgba(255,255,255,.12)}
 .play-pills span{
@@ -1163,13 +1164,13 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
               <li><strong>Multi-agent QA loop:</strong> Ran specialist reviewer agents across copy clarity, recruiter scanning, mobile responsiveness, privacy hygiene, and Q&amp;A grounding before publishing.</li>
               <li><strong>Product judgement over syntax:</strong> Focused on visual hierarchy, honest evidence framing, and stripping away anything that felt like generic AI hype.</li>
             </ul>
+            <div class="play-pills">
+              <span>Google Antigravity</span>
+              <span>Three.js 3D Stage</span>
+              <span>Multi-Agent Audits</span>
+              <span>AI-Assisted Dev</span>
+            </div>
           </details>
-          <div class="play-pills">
-            <span>Google Antigravity</span>
-            <span>Three.js 3D Stage</span>
-            <span>Multi-Agent Audits</span>
-            <span>AI-Assisted Dev</span>
-          </div>
         </article>
 
         <article class="play-card rv" data-build="parking-alert">
@@ -1185,14 +1186,14 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
               <li><strong>Resilient scheduling:</strong> Handles unreliable GitHub cron and BST/GMT shifts via four scheduled UTC attempts (05:50 to 08:50) plus an idempotent date-gate in <code>events.json</code>, with manual and external triggers available.</li>
               <li><strong>Fail-loud notifications &amp; secret hygiene:</strong> Sends daily mobile push alerts via <code>ntfy</code>. If one API fails, the other still warns; if both fail, a high-priority failure alert fires so silence never masks a miss. API keys stay strictly in GitHub Actions secrets.</li>
             </ul>
+            <div class="play-pills">
+              <span>Claude Code</span>
+              <span>GitHub Actions</span>
+              <span>Python Stdlib</span>
+              <span>ntfy Push Alerts</span>
+              <span>GitHub Pages</span>
+            </div>
           </details>
-          <div class="play-pills">
-            <span>Claude Code</span>
-            <span>GitHub Actions</span>
-            <span>Python Stdlib</span>
-            <span>ntfy Push Alerts</span>
-            <span>GitHub Pages</span>
-          </div>
         </article>
       </div>
     </div>
