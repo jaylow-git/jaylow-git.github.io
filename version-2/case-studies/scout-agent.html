@@ -208,12 +208,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <div class="arch-item">
           <span>Steps 04 - 07 · 4 Specialist Audits</span>
           <b>CX, Live Web, Tech Debt &amp; WCAG</b>
-          <p>Four independent auditors inspect customer friction, verify claims against the live website, flag structural tech debt, and check accessibility compliance.</p>
+          <p>Four independent auditors inspect customer friction, verify claims against the live website, flag structural tech debt, and flag potential WCAG accessibility issues.</p>
         </div>
         <div class="arch-item">
           <span>Steps 08 - 10 · Synthesis &amp; QA</span>
           <b>Red-Team &amp; Commercial Maths Checks</b>
-          <p>Consolidates findings into a Top 10 priority list, then runs dedicated Red-Team QA (catching unsupported claims and double-counting) and a Maths Verifier before anything reaches a human.</p>
+          <p>Consolidates findings into a Top 10 priority list, then runs dedicated Red-Team QA (catching unsupported claims and double-counting) and an AI maths sanity check before anything reaches a human.</p>
         </div>
         <div class="arch-item">
           <span>Steps 11 - 14 · Output &amp; PO Gate</span>
@@ -230,7 +230,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       </p>
       <ul>
         <li><strong>Built-in QA before human review:</strong> Once the Top 10 ranking and forecasting were working, I added dedicated Red-Team and Maths QA agents before generating the HTML report. That caught unsupported claims and prevented the same customer volume from being double-counted across two recommendations before PO review.</li>
-        <li><strong>Read-only by design:</strong> The workflow only reads exported flow JSON and performance files from SharePoint. It never modifies live configuration or writes back to production systems, keeping the blast radius zero.</li>
+        <li><strong>Read-only by design:</strong> The workflow only reads exported flow JSON and performance files from SharePoint. It never modifies live configuration or writes back to production systems, avoiding any risk of unintended production changes.</li>
         <li><strong>Step 14 came directly from PO feedback:</strong> During testing, when a PO asked <em>"what attribute do we need to change for point 3?"</em>, the HTML-generating agent did not know because it only saw the summarised QA output. I added a final Dev Spec Builder agent that pulls from earlier technical steps and mapping files so POs get exact, ticket-ready detail without re-running the audit.</li>
       </ul>
       <div class="callout warn">

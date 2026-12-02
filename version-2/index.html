@@ -30,7 +30,7 @@
     "name": "Josh Lloyd",
     "url": "https://joshlloyd.work/",
     "jobTitle": "Voice of Customer Insight Lead (AI & Strategy)",
-    "description": "Applied AI & Transformation Lead with 14 years in UK operations. Builds multi-agent AI workflows, synthetic NLU testing tools, and dual-brand reporting suites across 12M+ annual interactions.",
+    "description": "Applied AI & Transformation Lead with 15 years across UK tech support, operations, and leadership. Builds multi-agent AI workflows, synthetic NLU testing tools, and dual-brand reporting suites across 12M+ annual interactions.",
     "worksFor": { "@type": "Organization", "name": "Virgin Media O2" },
     "email": "mailto:jlloyd91@pm.me",
     "address": { "@type": "PostalAddress", "addressLocality": "Birmingham", "addressCountry": "GB" },
@@ -380,6 +380,18 @@ section.scout-band::before{
   font-size:13.5px;font-weight:700;color:var(--cobalt);transition:.15s;
 }
 .cs-link:hover{color:var(--cobalt-h);text-decoration:underline}
+
+.ef-feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.ef-feat-box{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.ef-feat-box small{display:block;font-family:var(--mono);font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--cobalt);margin-bottom:5px}
+.ef-feat-box b{display:block;font-size:15px;color:var(--ink);margin-bottom:5px}
+.ef-feat-box p{font-size:13.5px;color:var(--ink-2);line-height:1.5;margin:0}
+.think-story{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:20px}
+.think-story p{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 22px;font-size:14.5px;color:var(--ink-2);line-height:1.62;box-shadow:var(--shadow-sm);
+}
+.think-story p strong{color:var(--ink)}
 
 /* AI PLAYGROUND & EXPERIMENTS */
 .exp-play-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
@@ -767,7 +779,7 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
   .hero-bento{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:980px){
-  .fb-top,.builds-grid,.contact-grid,.proto-card,.exp-play-grid,.think-grid{grid-template-columns:1fr}
+  .fb-top,.builds-grid,.contact-grid,.proto-card,.exp-play-grid,.think-grid,.ef-feat-grid,.think-story{grid-template-columns:1fr}
   .cb-stats,.pillars{grid-template-columns:repeat(2,1fr)}
   .exp-card ul.exp-top-list{grid-template-columns:1fr}
   .profile-summary{position:static}
@@ -856,7 +868,7 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
         <p class="hero-name-eyebrow rv in">Josh Lloyd · Applied AI &amp; Transformation Lead</p>
         <h1 class="h-display rv in">Turning big jobs into<br>small jobs with AI.</h1>
         <p class="hero-sub rv in">
-          I am an <strong>AI-native builder</strong> who designs, evaluates, and deploys multi-agent workflows, testing systems, and operational analytics across business functions, backed by 14 years of knowing how real organisations run from the frontline up.
+          Fifteen years from the frontline to operational leadership, now focused on building AI tools that actually get used. I design workflows, measure whether they work, and help organisations turn AI from a talking point into everyday output.
         </p>
       </div>
 
@@ -882,19 +894,19 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
           <div>
             <div class="kpi-label">80% AI Containment · 3× Output</div>
             <span class="kpi-co">easyfundraising</span>
-            <div class="kpi-note">Built easyfundraising's GenAI agent from scratch, cutting FTE costs by 25% and lifting registration throughput 5×.</div>
+            <div class="kpi-note">Built easyfundraising's GenAI agent from scratch (25% FTE reduction via natural attrition), alongside a separate 5× verification redesign.</div>
           </div>
         </article>
 
         <article class="kpi-card">
           <div>
-            <span class="ev-pill live">Live Scale &amp; Controlled</span>
+            <span class="ev-pill live">Live Scale &amp; Baseline</span>
             <div class="kpi-num">12M+<small>/yr</small></div>
           </div>
           <div>
             <div class="kpi-label">Interactions Measured</div>
             <span class="kpi-co">Virgin Media O2</span>
-            <div class="kpi-note">Dual-brand reporting suite plus −20% customer effort and ~85% fewer stuck starts across ~6M VM chats/yr.</div>
+            <div class="kpi-note">Dual-brand reporting suite plus 20% fewer questions per chat and ~85% fewer stuck starts across ~6M VM chats/yr.</div>
           </div>
         </article>
 
@@ -952,18 +964,18 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
       <!-- Controlled Case Study: VM Triage NLU L1 -> L3 (Moved directly under Scout Agent!) -->
       <article class="case-banner rv" data-build="l3-nlu">
         <div class="cb-head">
-          <span class="eyebrow" style="color:var(--cobalt)">Controlled Case Study · Virgin Media (~6M Chats / Year)</span>
+          <span class="eyebrow" style="color:var(--cobalt)">Live Baseline Case Study · Virgin Media (~6M Chats / Year)</span>
           <h3>Smarter opening chat triage for Virgin Media</h3>
           <p class="cb-desc">
-            I analysed customer chats, wrote new training phrases, and tested accuracy to move Virgin Media's opening triage (~6M chats a year) from broad buckets like <strong>faults</strong> straight to specific journeys like <strong>TV Error Codes</strong>. O2 stayed unchanged as a control, and I'm now leading the same upgrade there.
+            I analysed customer chats, wrote new training phrases, and tested Natural Language Understanding (NLU) accuracy to move Virgin Media's opening triage (~6M chats a year) from broad buckets like <strong>faults</strong> straight to specific journeys like <strong>TV Error Codes</strong>. O2 stayed unchanged as a same-platform baseline, and I'm now leading the equivalent upgrade there.
           </p>
         </div>
 
         <div class="cb-stats">
           <div class="cb-stat">
             <b>−20%</b>
-            <span>Customer effort</span>
-            <small>20% fewer questions answered per chat across ~6M VM chats/yr; O2 unchanged</small>
+            <span>Questions per chat</span>
+            <small>20% fewer questions answered per chat across ~6M VM chats/yr (cutting customer effort); O2 baseline unchanged</small>
           </div>
           <div class="cb-stat">
             <b>−5pp</b>
@@ -996,7 +1008,7 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
           <span class="b-tag accent">NLU Testing · Multi-Agent Persona Workflow</span>
           <h3>5-Persona NLU Stress-Testing &amp; F1 Heatmap</h3>
           <p class="b-copy">
-            I built two agents to stress-test our bots in AWS Workbench: one writes realistic test messages across <strong>5 customer personas</strong> (mapped from 100k+ chats), and the second turns the results into F1 scores and a clash heatmap. Result: <strong>+20%</strong> better O2 triage matching and <strong>87% F1</strong> on O2 Priority FAQs.
+            I built two agents to stress-test our bots in AWS Workbench: one writes realistic test messages across <strong>5 customer personas</strong> (mapped from 100k+ chats), and the second turns the results into F1 accuracy scores and a clash heatmap. Result: <strong>+20%</strong> better O2 triage matching and <strong>87% F1</strong> on O2 Priority FAQs.
           </p>
           <div class="hm-box" aria-label="Interactive illustrative NLU F1 heatmap">
             <div class="hm-grid" id="hmGrid">
@@ -1016,7 +1028,7 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
 
         <!-- Build 3: Dual-Brand Reporting Suite + 4-Step Process Visual -->
         <article class="build-card rv" data-build="cloudwatch">
-          <span class="b-tag accent">VoC Analytics · AWS CloudWatch &amp; Qualtrics</span>
+          <span class="b-tag accent">Voice of Customer Analytics · AWS CloudWatch &amp; Qualtrics</span>
           <h3>Dual-Brand Webchat Reporting Suite</h3>
           <p class="b-copy">
             Product Owners used to pull CloudWatch data by hand. I built a query-writing agent that generated one monthly query covering <strong>12M+ annual chats</strong>, feeding day-to-day Excel dashboards and interactive HTML presentations for my monthly data reviews. Product Owners and the Head of Department now use it to evaluate releases and prioritise roadmap work, saving <strong>days every month</strong>.
@@ -1026,7 +1038,7 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
               <span class="proc-num">01</span>
               <div>
                 <b>Custom CloudWatch Query Agent</b>
-                <span>Writes AWS Logs Insights queries from plain-English requests, with no manual SQL needed.</span>
+                <span>Writes AWS Logs Insights queries from plain-English requests, with no manual Logs Insights query syntax needed.</span>
               </div>
             </div>
             <div class="proc-step">
@@ -1061,7 +1073,7 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
           <span class="b-tag">User Research · Google AI Studio + UserZoom</span>
           <h3>Working A/B Webchat Prototypes</h3>
           <p>
-            I build working webchat prototypes in Google AI Studio and A/B test them with Virgin Media broadband customers in UserZoom. Across a <strong>102-customer quantitative study</strong> and <strong>25 think-aloud sessions</strong>, the full-screen interactive UI beat traditional chat bubbles <strong>63% vs. 27%</strong> (<strong>~80%</strong> in qual), scored <strong>88% ease of use</strong>, and won <strong>76% preference among 55-64 year olds</strong>. Findings shaped the pre-build fixes (confirmation step, date highlight, clear human route), backed the business case, and the design is now in build.
+            I build working webchat prototypes in Google AI Studio and A/B test them with Virgin Media broadband customers in UserZoom across both quantitative surveys and order-balanced think-aloud interviews. The full-screen interactive UI beat traditional chat bubbles by a clear majority (with a small share choosing neither), scored higher on ease of use and visual appeal, and even won strong preference among older age groups. Findings shaped pre-build fixes (confirmation step, date highlight, clear human route), backed the business case, and the design is now in build.
           </p>
         </div>
 
@@ -1094,6 +1106,30 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
         </div>
       </article>
 
+      <!-- Elevated Realised Case Study: easyfundraising GenAI + Separate 5x Ops Redesign -->
+      <article class="case-banner rv" style="margin-top:22px" data-build="easyfundraising-feat">
+        <div class="cb-head">
+          <span class="eyebrow" style="color:var(--emerald)">Realised Production Impact · easyfundraising</span>
+          <h3>GenAI support launch &amp; separate 5× verification redesign</h3>
+          <p class="cb-desc">
+            While leading customer service and outbound charity sales at easyfundraising, I delivered two distinct transformations during rapid post-investment growth, alongside staff AI training and cross-functional prompting workshops.
+          </p>
+        </div>
+        <div class="ef-feat-grid">
+          <div class="ef-feat-box">
+            <small>Workstream A · Production GenAI</small>
+            <b>80% containment · £100k+/yr realised</b>
+            <p>Built the public knowledge base from scratch and launched Zendesk Advanced AI (Gen3 early access) with human-only authentication guardrails, cutting FTE costs 25% via natural attrition and tripling team output.</p>
+          </div>
+          <div class="ef-feat-box">
+            <small>Workstream B · Separate Ops Redesign</small>
+            <b>5× good cause verification (~200 → ~1,000/day)</b>
+            <p>Partnered with data and engineering teams to replace one-by-one ticket checks with a bulk human-in-the-loop verification workflow, eliminating Q4 paid overtime and putting verification under a single owner year-round.</p>
+          </div>
+        </div>
+        <a href="case-studies/easyfundraising.html" class="cs-link">Read the full easyfundraising case study →</a>
+      </article>
+
     </div>
   </section>
 
@@ -1111,9 +1147,9 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
       <div class="exp-play-grid">
         <article class="play-card dark rv" data-build="meta-site">
           <span class="b-tag" style="background:rgba(37,99,235,.22);color:#93C5FD">Meta Build · Google Antigravity</span>
-          <h3>Building joshlloyd.work end to end</h3>
+          <h3>Building joshlloyd.work from scratch with AI</h3>
           <p>
-            I designed, directed, and shipped this entire portfolio through AI-assisted development and multi-agent review, focusing on system architecture, clear evidence framing, and QA.
+            I built this entire portfolio from scratch through AI-assisted development and multi-agent review, without manually writing a single line of code. My focus was system architecture, clear evidence framing, and QA.
           </p>
           <ul class="play-points">
             <li><strong>Interactive 3D &amp; UI direction:</strong> Directed the Three.js Scout Agent fly-through (condensing the 14-step pipeline into 8 visual scenes, including a dedicated mobile 3-zone portrait refactor), custom NLU heatmap, and grounded portfolio Q&amp;A.</li>
@@ -1158,7 +1194,7 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
         <div>
           <p class="eyebrow">Measurable Impact</p>
           <h2 class="h-section" style="margin-top:8px">Numbers that earned trust.</h2>
-          <p class="h-sub">What actually changed in production across Virgin Media O2, easyfundraising, and ShopWired.</p>
+          <p class="h-sub">Production results and clearly labelled forecast opportunities across Virgin Media O2, easyfundraising, and ShopWired.</p>
         </div>
         <div class="strip-ctrl">
           <span class="strip-count" id="stripCount" aria-live="polite">01 / 08</span>
@@ -1200,12 +1236,12 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
           <div class="imp-foot">easyfundraising · Operational Transformation</div>
         </article>
 
-        <!-- 3. Controlled Live · VMO2: -20% Customer Effort (~6M chats/yr) -->
+        <!-- 3. Live Baseline · VMO2: -20% Questions per Chat (~6M chats/yr) -->
         <article class="imp-card ink">
-          <p class="eyebrow">Controlled Live · Virgin Media O2</p>
+          <p class="eyebrow">Live Baseline · Virgin Media O2</p>
           <h3>−20%</h3>
-          <div class="imp-title">Customer effort &amp; ~85% fewer stuck at start</div>
-          <p class="imp-desc">Upgraded VM opening triage from broad categories (L1) to specific issues (L3) across ~6M chats/yr: 20% fewer questions, ~5pp less abandonment, and 4×+ key routing vs. O2 control.</p>
+          <div class="imp-title">Questions per chat &amp; ~85% fewer stuck</div>
+          <p class="imp-desc">Upgraded VM opening triage from broad categories (L1) to specific issues (L3) across ~6M chats/yr: 20% fewer questions, ~5pp less abandonment, and 4×+ key routing vs. O2 baseline.</p>
           <svg class="imp-gfx" viewBox="0 0 280 120" aria-hidden="true">
             <text x="12" y="34" font-family="JetBrains Mono,monospace" font-size="10" fill="#9CA3AF">BEFORE</text>
             <rect x="74" y="20" width="194" height="20" rx="10" fill="#2A2F3D"/>
@@ -1318,8 +1354,12 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
         <div>
           <p class="eyebrow">AI Point of View</p>
           <h2 class="h-section" style="margin-top:8px">Far more than a chat window.</h2>
-          <p class="h-sub">I believe AI is the biggest technological advancement in human history, from breakthroughs like AlphaFold in medicine to what one curious person can now design, test, and ship.</p>
         </div>
+      </div>
+
+      <div class="think-story rv">
+        <p><strong>How I got hooked:</strong> It started with an MKBHD video on DALL-E in 2022. Six months later ChatGPT arrived, and after growing up messing around with SmarterChild on MSN Messenger, watching a computer hold a real conversation blew my mind. I started using it to build better Excel dashboards for the ops teams I managed, and as thinking models, Claude Code, and agentic workflows arrived, I folded each one straight into my work and side projects.</p>
+        <p><strong>Why I think ahead:</strong> I follow frontier AI closely (from <em>Machine Gods</em> to Kevin Roose's <em>The AGI Chronicles</em>), switch daily between Gemini, Claude, and ChatGPT depending on the job, and take Demis Hassabis's view seriously: we are in the <em>foothills of the singularity</em>. I want to be building alongside frontier AI, not trying to outrun it.</p>
       </div>
 
       <div class="think-grid">
@@ -1329,12 +1369,12 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
           <p>Too many organisations announce AI targets from the top without thinking through how work actually moves through data, tools, and teams. Useful AI starts with the real operational bottleneck, clear guardrails, and honest measurement.</p>
         </article>
         <article class="think-card rv">
-          <span class="think-num">02 · Beyond Prompting</span>
-          <h3>Stop treating AI like a smarter search bar.</h3>
-          <p>Most people still stop at a chat box. Instead of screensharing raw CloudWatch Excel tables in monthly reviews, I build interactive HTML briefings, self-checking multi-agent pipelines, and working UI prototypes teams can test directly.</p>
+          <span class="think-num">02 · Beyond Chat</span>
+          <h3>It's not just a chatbot anymore.</h3>
+          <p>Most people still stop at a chat box. Whether running prompting workshops for colleagues or replacing raw CloudWatch tables with interactive HTML briefings and working prototypes, I help teams see what AI can actually build.</p>
         </article>
         <article class="think-card rv">
-          <span class="think-num">03 · Multiplication</span>
+          <span class="think-num">03 · Leverage</span>
           <h3>Build a team of specialists that didn't exist before.</h3>
           <p>AI is not just for shaving minutes off an existing job. With clear boundaries, red-team checks, and human approval gates, one builder can orchestrate auditors, evaluators, and spec writers that a team simply did not have before.</p>
         </article>
@@ -1353,7 +1393,7 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
       <div class="sec-head rv">
         <div>
           <p class="eyebrow">Career History</p>
-          <h2 class="h-section" style="margin-top:8px">14 years from frontline to enterprise AI.</h2>
+          <h2 class="h-section" style="margin-top:8px">15 years from frontline to enterprise AI.</h2>
           <p class="h-sub">Expand any role for the full breakdown.</p>
         </div>
       </div>
@@ -1395,7 +1435,7 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
             <span class="exp-badge">80% Containment · £100k+/yr Saved</span>
           </div>
           <p class="exp-lead">
-            Led customer service and outbound charity sales while building easyfundraising's generative AI support agent from scratch to <strong>80% containment</strong>, saving <strong>£100k+/yr</strong> (25% FTE cut) and tripling team output.
+            Managed customer service and outbound charity sales during rapid post-investment growth, leading both the GenAI support launch (<strong>80% containment</strong>, <strong>£100k+/yr realised</strong>) and a separate <strong>5×</strong> verification redesign.
           </p>
           <details>
             <summary>See highlights from easyfundraising (5)</summary>
@@ -1665,7 +1705,7 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
     <img src="assets/avatar.jpg" width="42" height="42" alt="Josh Lloyd">
     <div>
       <b>Ask My Portfolio</b>
-      <small>● Online · answers strictly from this page</small>
+      <small>● Online · answers only from this page</small>
     </div>
     <button type="button" class="expand" aria-label="Expand chat" aria-pressed="false">⤢</button>
     <button type="button" class="pclose" aria-label="Close chat">✕</button>
@@ -1676,7 +1716,7 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
     <input id="q" placeholder="Ask about Josh's builds, ROI, or experience…" autocomplete="off" aria-label="Your question">
     <button type="submit" aria-label="Send question">↑</button>
   </form>
-  <p class="grounded">Grounded portfolio Q&amp;A · answers strictly from this page.</p>
+  <p class="grounded">Grounded portfolio Q&amp;A · answers only from the content on this page.</p>
 </aside>
 
 <script>
@@ -2118,7 +2158,8 @@ const BUILD_ONE_LINE = {
   'l3-nlu': 'Upgraded VM opening triage (~6M chats/yr) from broad categories (L1) to specific issues (L3), validated against O2 as a same-platform baseline.',
   heatmap: 'Two Gemini agents: 5 customer personas mapped from 100k+ PII-stripped chats + AWS Lex Workbench F1 clash heatmaps.',
   cloudwatch: 'Custom CloudWatch query agent feeding an automated Excel model and monthly PO dashboards.',
-  prototypes: 'Working webchat prototypes (dynamic bill hero UI) tested side by side in UserZoom (63% vs. 27% quant preference).',
+  prototypes: 'Working webchat prototypes (dynamic bill hero UI) tested side by side in UserZoom, winning a clear majority preference and now in build.',
+  'easyfundraising-feat': 'Launched easyfundraising GenAI agent (80% containment, £100k+/yr realised via natural attrition) plus a separate 5× cause verification redesign.',
   'meta-site': 'Designed, directed, and audited this portfolio end to end with Google Antigravity multi-agent workflows.',
   'parking-alert': 'Daily GitHub Actions + Python stdlib script merging Aston Villa fixtures and Ticketmaster events with deduplication, idempotent BST/GMT scheduling, and fail-loud ntfy push alerts.'
 };
