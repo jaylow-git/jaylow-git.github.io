@@ -140,14 +140,14 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;min-heig
 .h-section{font-family:var(--serif);font-weight:600;font-size:clamp(31px,4.1vw,48px);line-height:1.08;letter-spacing:-.03em;color:var(--ink)}
 .h-sub{font-size:clamp(16px,1.75vw,19.5px);color:var(--ink-2);line-height:1.5;max-width:650px}
 
-section{padding:84px 0;position:relative}
+section{padding:64px 0;position:relative}
 section.band-alt{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 
 .rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 
 /* HERO */
-.hero{padding:64px 0 72px}
+.hero{padding:52px 0 58px}
 .hero-name-eyebrow{
   font-family:var(--mono);font-size:12.5px;font-weight:600;
   letter-spacing:.06em;text-transform:uppercase;color:var(--cobalt);margin-bottom:12px;
@@ -799,7 +799,7 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
   .builder-aside{flex-direction:column;align-items:flex-start;gap:14px}
   .ba-left{flex:none;width:100%}
   .scout-3d-frame{height:550px}
-  section{padding:62px 0}
+  section{padding:48px 0}
 }
 @media(max-width:520px){
   form.cform,.topic-opts,.pillars,.proto-stage,.fgrid,.cb-stats{grid-template-columns:1fr}
@@ -837,7 +837,6 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
     <div class="nav-links">
       <a href="#builds">AI Builds</a>
       <a href="#experiments">Experiments</a>
-      <a href="#impact">Impact</a>
       <a href="#thinking">AI View</a>
       <a href="#experience">Experience</a>
       <a href="#capabilities">Tools</a>
@@ -851,7 +850,6 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
   <div class="nav-strip" aria-label="Mobile section shortcuts">
     <a href="#builds">AI Builds</a>
     <a href="#experiments">Experiments</a>
-    <a href="#impact">Impact</a>
     <a href="#thinking">AI View</a>
     <a href="#experience">Experience</a>
     <a href="#capabilities">Tools</a>
@@ -1187,168 +1185,8 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
     </div>
   </section>
 
-  <!-- MEASURABLE IMPACT (Aligned cleanly inside .wrap, Realised First!) -->
-  <section id="impact" class="band-alt">
-    <div class="wrap">
-      <div class="sec-head rv">
-        <div>
-          <p class="eyebrow">Measurable Impact</p>
-          <h2 class="h-section" style="margin-top:8px">Numbers that earned trust.</h2>
-          <p class="h-sub">Production results and clearly labelled forecast opportunities across Virgin Media O2, easyfundraising, and ShopWired.</p>
-        </div>
-        <div class="strip-ctrl">
-          <span class="strip-count" id="stripCount" aria-live="polite">01 / 08</span>
-          <button type="button" aria-label="Previous impact card" data-dir="-1" disabled>‹</button>
-          <button type="button" aria-label="Next impact card" data-dir="1">›</button>
-        </div>
-      </div>
-
-      <div class="impact-strip" id="impactStrip">
-        <!-- 1. Realised · easyfundraising: 80% Containment -->
-        <article class="imp-card ink">
-          <p class="eyebrow">Realised · easyfundraising</p>
-          <h3>80%</h3>
-          <div class="imp-title">AI containment at easyfundraising</div>
-          <p class="imp-desc">Built and launched easyfundraising's generative AI support agent from scratch, keeping authentication and password resets human-only.</p>
-          <svg class="imp-gfx" viewBox="0 0 280 120" aria-hidden="true">
-            <circle cx="140" cy="60" r="46" fill="none" stroke="#252936" stroke-width="14"/>
-            <circle cx="140" cy="60" r="46" fill="none" stroke="#34D399" stroke-width="14" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="58" transform="rotate(-90 140 60)"/>
-            <text x="140" y="67" text-anchor="middle" font-family="Fraunces,serif" font-weight="700" font-size="24" fill="#fff">80%</text>
-          </svg>
-          <div class="imp-foot">easyfundraising · Zendesk Advanced AI Gen3</div>
-        </article>
-
-        <!-- 2. Realised · easyfundraising: £100k+/yr FTE Saved -->
-        <article class="imp-card">
-          <p class="eyebrow">Realised · easyfundraising</p>
-          <h3>£100k+/yr</h3>
-          <div class="imp-title">25% FTE cut &amp; 3× team output</div>
-          <p class="imp-desc">Offloaded tier-one queries to easyfundraising's AI agent, saving £100k+/yr in FTE costs while tripling team output on retention work.*</p>
-          <svg class="imp-gfx" viewBox="0 0 280 120" aria-hidden="true">
-            <rect x="16" y="74" width="56" height="42" rx="10" fill="#E4DFD3"/>
-            <text x="44" y="100" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="13" fill="#555963">1×</text>
-            <rect x="92" y="46" width="56" height="70" rx="10" fill="#93C5FD"/>
-            <text x="120" y="86" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="13" fill="#1E3A8A">2×</text>
-            <rect x="168" y="12" width="96" height="104" rx="12" fill="#2563EB"/>
-            <text x="216" y="57" text-anchor="middle" font-family="Fraunces,serif" font-weight="700" font-size="18" fill="#fff">3× output</text>
-            <text x="216" y="80" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="600" font-size="11" fill="#BFDBFE">−25% FTE</text>
-          </svg>
-          <div class="imp-foot">easyfundraising · Operational Transformation</div>
-        </article>
-
-        <!-- 3. Live Baseline · VMO2: -20% Questions per Chat (~6M chats/yr) -->
-        <article class="imp-card ink">
-          <p class="eyebrow">Live Baseline · Virgin Media O2</p>
-          <h3>−20%</h3>
-          <div class="imp-title">Questions per chat &amp; ~85% fewer stuck</div>
-          <p class="imp-desc">Upgraded VM opening triage from broad categories (L1) to specific issues (L3) across ~6M chats/yr: 20% fewer questions, ~5pp less abandonment, and 4×+ key routing vs. O2 baseline.</p>
-          <svg class="imp-gfx" viewBox="0 0 280 120" aria-hidden="true">
-            <text x="12" y="34" font-family="JetBrains Mono,monospace" font-size="10" fill="#9CA3AF">BEFORE</text>
-            <rect x="74" y="20" width="194" height="20" rx="10" fill="#2A2F3D"/>
-            <text x="12" y="74" font-family="JetBrains Mono,monospace" font-size="10" fill="#93C5FD">AFTER</text>
-            <rect x="74" y="60" width="152" height="20" rx="10" fill="#2563EB"/>
-            <text x="236" y="74" font-family="JetBrains Mono,monospace" font-weight="700" font-size="12" fill="#34D399">−20%</text>
-            <text x="12" y="106" font-family="JetBrains Mono,monospace" font-size="10" fill="#6EE7B7">STUCK</text>
-            <rect x="74" y="94" width="32" height="16" rx="8" fill="#34D399"/>
-            <text x="116" y="106" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11" fill="#6EE7B7">−85% stuck at start</text>
-          </svg>
-          <div class="imp-foot">Virgin Media O2 · Live Baseline NLU Impact</div>
-        </article>
-
-        <!-- 4. Evaluation · VMO2: +20% NLU Matching -->
-        <article class="imp-card">
-          <p class="eyebrow">Evaluation · Virgin Media O2</p>
-          <h3>+20%</h3>
-          <div class="imp-title">O2 intent matching &amp; 87% avg F1</div>
-          <p class="imp-desc">Two Gemini agents (5 personas mapped from 100k+ PII-stripped chats + AWS Workbench clash heatmap) lifted O2 matching 20% and hit 87% avg F1 on Priority FAQs.</p>
-          <svg class="imp-gfx" viewBox="0 0 280 120" aria-hidden="true">
-            <rect x="10" y="14" width="46" height="26" rx="6" fill="#DCFCE7"/><rect x="64" y="14" width="46" height="26" rx="6" fill="#DCFCE7"/><rect x="118" y="14" width="46" height="26" rx="6" fill="#FEF3C7"/><rect x="172" y="14" width="46" height="26" rx="6" fill="#DCFCE7"/><rect x="226" y="14" width="46" height="26" rx="6" fill="#2563EB"/>
-            <rect x="10" y="48" width="46" height="26" rx="6" fill="#FEF3C7"/><rect x="64" y="48" width="46" height="26" rx="6" fill="#FEE2E2"/><rect x="118" y="48" width="46" height="26" rx="6" fill="#DCFCE7"/><rect x="172" y="48" width="46" height="26" rx="6" fill="#DCFCE7"/><rect x="226" y="48" width="46" height="26" rx="6" fill="#10B981"/>
-            <rect x="10" y="82" width="46" height="26" rx="6" fill="#DCFCE7"/><rect x="64" y="82" width="46" height="26" rx="6" fill="#DCFCE7"/><rect x="118" y="82" width="46" height="26" rx="6" fill="#DCFCE7"/><rect x="172" y="82" width="46" height="26" rx="6" fill="#FEF3C7"/><rect x="226" y="82" width="46" height="26" rx="6" fill="#10B981"/>
-          </svg>
-          <div class="imp-foot">Virgin Media O2 · AWS Lex Workbench</div>
-        </article>
-
-        <!-- 5. Realised · easyfundraising: 5x Throughput -->
-        <article class="imp-card ink">
-          <p class="eyebrow">Realised · easyfundraising</p>
-          <h3>5×</h3>
-          <div class="imp-title">Registration throughput</div>
-          <p class="imp-desc">Redesigned end-to-end good cause registration and approval workflows at easyfundraising from ~200 to ~1,000 registrations/day.</p>
-          <svg class="imp-gfx" viewBox="0 0 280 120" aria-hidden="true">
-            <rect x="20" y="84" width="68" height="28" rx="8" fill="#252936"/>
-            <text x="54" y="102" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11" fill="#D1D5DB">~200/d</text>
-            <path d="M98 96 C126 96, 132 42, 162 40" fill="none" stroke="#60A5FA" stroke-width="2.5" stroke-dasharray="5 4"/>
-            <polygon points="169,39 159,34 160,45" fill="#60A5FA"/>
-            <rect x="176" y="12" width="86" height="100" rx="10" fill="#059669"/>
-            <text x="219" y="62" text-anchor="middle" font-family="Fraunces,serif" font-weight="700" font-size="22" fill="#fff">1,000</text>
-            <text x="219" y="82" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#D1FAE5">per day</text>
-          </svg>
-          <div class="imp-foot">easyfundraising · Process Automation</div>
-        </article>
-
-        <!-- 6. Live Scale · VMO2: 12M+/yr Interactions -->
-        <article class="imp-card">
-          <p class="eyebrow">Live Scale · Virgin Media O2</p>
-          <h3>12M+/yr</h3>
-          <div class="imp-title">Interactions measured</div>
-          <p class="imp-desc">Built VMO2's dual-brand reporting suite from scratch (~1M chats/mo), saving days/mo in ad-hoc work &amp; spotting a faults issue affecting tens of thousands/mo.</p>
-          <svg class="imp-gfx" viewBox="0 0 280 120" aria-hidden="true">
-            <line x1="10" y1="106" x2="270" y2="106" stroke="#DAD5C8" stroke-width="1.5"/>
-            <rect x="16" y="52" width="14" height="54" rx="4" fill="#E10A0A" opacity=".85"/><rect x="33" y="44" width="14" height="62" rx="4" fill="#0050FF" opacity=".88"/>
-            <rect x="60" y="46" width="14" height="60" rx="4" fill="#E10A0A" opacity=".85"/><rect x="77" y="40" width="14" height="66" rx="4" fill="#0050FF" opacity=".88"/>
-            <rect x="104" y="38" width="14" height="68" rx="4" fill="#E10A0A" opacity=".85"/><rect x="121" y="34" width="14" height="72" rx="4" fill="#0050FF" opacity=".88"/>
-            <rect x="148" y="34" width="14" height="72" rx="4" fill="#E10A0A" opacity=".85"/><rect x="165" y="28" width="14" height="78" rx="4" fill="#0050FF" opacity=".88"/>
-            <rect x="192" y="28" width="14" height="78" rx="4" fill="#E10A0A" opacity=".85"/><rect x="209" y="22" width="14" height="84" rx="4" fill="#0050FF" opacity=".88"/>
-            <rect x="236" y="22" width="14" height="84" rx="4" fill="#E10A0A"/><rect x="253" y="16" width="14" height="90" rx="4" fill="#0050FF"/>
-            <rect x="14" y="8" width="38" height="16" rx="8" fill="#FEE2E2"/><text x="33" y="19" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="9" fill="#B91C1C">VM</text>
-            <rect x="58" y="8" width="38" height="16" rx="8" fill="#DBEAFE"/><text x="77" y="19" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="9" fill="#1D4ED8">O2</text>
-          </svg>
-          <div class="imp-foot">Virgin Media O2 · AWS Connect &amp; Qualtrics</div>
-        </article>
-
-        <!-- 7. Forecast · VMO2: £1M+/yr Forecast OPEX -->
-        <article class="imp-card ink">
-          <p class="eyebrow">Forecast · Not Yet Realised · VMO2</p>
-          <h3>£1M+/yr</h3>
-          <div class="imp-title">Forecast operating cost opportunity</div>
-          <p class="imp-desc">Scout Agent covers 22 areas across Virgin Media, forecasting ~£50k operating cost (OPEX) savings per area and ranking fixes by impact &amp; risk.*</p>
-          <svg class="imp-gfx" viewBox="0 0 280 120" aria-hidden="true">
-            <rect x="8" y="88" width="32" height="28" rx="6" fill="#232734"/>
-            <rect x="48" y="72" width="32" height="44" rx="6" fill="#2A3144"/>
-            <rect x="88" y="56" width="32" height="60" rx="6" fill="#1E3A8A"/>
-            <rect x="128" y="40" width="32" height="76" rx="6" fill="#2563EB"/>
-            <rect x="168" y="24" width="32" height="92" rx="6" fill="#0EA5E9"/>
-            <rect x="208" y="8" width="32" height="108" rx="6" fill="#34D399"/>
-            <text x="260" y="28" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="20" fill="#34D399">£</text>
-          </svg>
-          <div class="imp-foot">Virgin Media O2 · Multi-Agent Audit Workflow</div>
-        </article>
-
-        <!-- 8. Realised · ShopWired: 1 -> 12 -->
-        <article class="imp-card">
-          <p class="eyebrow">Realised · ShopWired</p>
-          <h3>1 → 12</h3>
-          <div class="imp-title">Support function scaled</div>
-          <p class="imp-desc">Joined ShopWired as one of the first support hires and scaled the team to 12, adding CRM automation and VoC tracking.</p>
-          <svg class="imp-gfx" viewBox="0 0 280 120" aria-hidden="true">
-            <circle cx="34" cy="56" r="15" fill="#2563EB"/>
-            <text x="34" y="61" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="13" fill="#fff">1</text>
-            <text x="34" y="90" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#555963">HIRE #1</text>
-            <line x1="60" y1="56" x2="94" y2="56" stroke="#2563EB" stroke-width="2.5"/>
-            <polygon points="102,56 92,50 92,62" fill="#2563EB"/>
-            <circle cx="128" cy="28" r="9.5" fill="#2563EB"/><circle cx="164" cy="28" r="9.5" fill="#131417"/><circle cx="200" cy="28" r="9.5" fill="#131417"/><circle cx="236" cy="28" r="9.5" fill="#131417"/>
-            <circle cx="128" cy="60" r="9.5" fill="#131417"/><circle cx="164" cy="60" r="9.5" fill="#131417"/><circle cx="200" cy="60" r="9.5" fill="#131417"/><circle cx="236" cy="60" r="9.5" fill="#131417"/>
-            <circle cx="128" cy="92" r="9.5" fill="#059669"/><circle cx="164" cy="92" r="9.5" fill="#059669"/><circle cx="200" cy="92" r="9.5" fill="#059669"/><circle cx="236" cy="92" r="9.5" fill="#059669"/>
-          </svg>
-          <div class="imp-foot">ShopWired · SaaS eCommerce</div>
-        </article>
-      </div>
-    </div>
-  </section>
-
   <!-- HOW I THINK ABOUT AI -->
-  <section id="thinking" aria-label="How I think about AI">
+  <section id="thinking" class="band-alt" aria-label="How I think about AI">
     <div class="wrap">
       <div class="sec-head rv">
         <div>
@@ -1379,16 +1217,11 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
           <p>AI is not just for shaving minutes off an existing job. With clear boundaries, red-team checks, and human approval gates, one builder can orchestrate auditors, evaluators, and spec writers that a team simply did not have before.</p>
         </article>
       </div>
-
-      <div class="think-quote rv">
-        <blockquote>"You don't just automate your job: you can build an entire team of specialists that didn't exist before."</blockquote>
-        <span>Applied AI Philosophy</span>
-      </div>
     </div>
   </section>
 
   <!-- EXPERIENCE (COMPACT EXPANDABLE TIMELINE) -->
-  <section id="experience" class="band-alt">
+  <section id="experience">
     <div class="wrap">
       <div class="sec-head rv">
         <div>
@@ -1412,7 +1245,7 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
           <p class="exp-lead">
             Own VoC measurement, virtual assistant testing, and internal AI tooling across <strong>12M+ annual chats</strong>, including Scout Agent (<strong>£1M+/yr</strong> forecast savings, not yet realised) and Virgin Media's opening triage upgrade.
           </p>
-          <details open>
+          <details>
             <summary>See highlights from VMO2 (6)</summary>
             <ul class="exp-more-list">
               <li><strong>Scout Agent (14-Step / 12-Agent Workflow):</strong> Built and deployed a Gemini Enterprise workflow across 22 areas (~£50k forecast/area, <strong>£1M+/yr forecast, not yet realised</strong>) from SharePoint JSON audits to PO-approved AWS Connect developer tickets.</li>
@@ -1491,7 +1324,7 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
   </section>
 
   <!-- CAPABILITIES (ACCORDIONS) & EDUCATION -->
-  <section id="capabilities">
+  <section id="capabilities" class="band-alt">
     <div class="wrap">
       <div class="sec-head rv">
         <div>
@@ -1598,7 +1431,7 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
   </section>
 
   <!-- CONTACT -->
-  <section id="contact" class="band-alt">
+  <section id="contact">
     <div class="wrap">
       <div class="sec-head rv">
         <div>
@@ -1785,28 +1618,6 @@ const HM_DATA = [
   if (defaultBtn) defaultBtn();
 })();
 
-/* ===== Impact Strip Scroll Controls + Progress Counter ===== */
-const strip = document.getElementById('impactStrip');
-const stripCards = [...strip.querySelectorAll('.imp-card')];
-const stripBtns = [...document.querySelectorAll('.strip-ctrl button')];
-const stripCount = document.getElementById('stripCount');
-function syncStrip(){
-  const maxScroll = Math.max(1, strip.scrollWidth - strip.clientWidth);
-  const idx = strip.scrollLeft <= 6 ? 0 : Math.min(stripCards.length - 1, Math.round((strip.scrollLeft / maxScroll) * (stripCards.length - 1)));
-  stripCount.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(stripCards.length).padStart(2, '0')}`;
-  stripBtns[0].disabled = strip.scrollLeft <= 6;
-  stripBtns[1].disabled = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 8;
-}
-stripBtns.forEach(b => b.addEventListener('click', () => {
-  const c0 = stripCards[0];
-  const step = c0 ? c0.getBoundingClientRect().width + 18 : 350;
-  strip.scrollBy({ left: +b.dataset.dir * step, behavior: REDUCED() ? 'auto' : 'smooth' });
-}));
-strip.addEventListener('scroll', () => requestAnimationFrame(syncStrip), { passive: true });
-window.addEventListener('resize', syncStrip);
-strip.scrollLeft = 0;
-requestAnimationFrame(() => { strip.scrollLeft = 0; syncStrip(); });
-
 /* ===== Accessible Dialog Focus Trap ===== */
 function trapFocus(container, e){
   if (e.key !== 'Tab') return;
@@ -1894,10 +1705,9 @@ function corpus(){
   const pc = $1('.proto-card');
   if (pc) add(`${T($1('.b-tag', pc))} - ${T($1('h3', pc))}: ${T($1('.proto-copy p', pc))}`, 'AI Builds', pc);
   $all('.play-card').forEach(p => add(`${T($1('.b-tag', p))} - ${T($1('h3', p))}: ${T($1('p', p))} ${$all('li', p).map(li => T(li)).join(' ')}`, 'AI Builds', p));
-  $all('#impactStrip .imp-card').forEach(c => add(`${T($1('.eyebrow', c))}: ${T($1('h3', c))} ${T($1('.imp-title', c))}. ${T($1('.imp-desc', c))} (${T($1('.imp-foot', c))})`, 'Impact', c));
+  $all('.hero-bento .kpi-card').slice(1).forEach(c => add(`${T($1('.ev-pill', c))} (${T($1('.kpi-co', c))}): ${T($1('.kpi-num', c))} ${T($1('.kpi-label', c))}. ${T($1('.kpi-note', c))}`, 'Impact', c));
+  $all('.think-story p').forEach(p => add(T(p), 'AI Point of View', p));
   $all('.think-card').forEach(tc => add(`${T($1('h3', tc))}: ${T($1('p', tc))}`, 'AI Point of View', tc));
-  const tq = $1('.think-quote blockquote');
-  if (tq) add(T(tq), 'AI Point of View', $1('#thinking'));
   $all('.exp-card').forEach(g => {
     const co = T($1('.exp-co', g)), ti = T($1('h3', g)), meta = T($1('.exp-meta', g));
     add(`${ti} at ${co} (${meta}). ${T($1('.exp-lead', g))}`, 'Experience', g);
@@ -2195,13 +2005,20 @@ function buildsCards(units, q){
 }
 
 function impactCarousel(){
-  const cards = $all('#impactStrip .imp-card').map(c => c.outerHTML);
-  return `<div class="rc" role="region" aria-label="Headline impact">${cards.join('')}</div>
-    <div class="rc-nav">
-      <button type="button" class="rc-btn" data-rc="-1" aria-label="Previous result" disabled>‹</button>
-      <div class="rdots">${cards.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</div>
-      <button type="button" class="rc-btn" data-rc="1" aria-label="Next result">›</button>
-    </div>`;
+  const kpis = $all('.hero-bento .kpi-card').slice(1);
+  return `<div class="bcard">
+    <small>Headline Outcomes · Realised First</small>
+    <b class="rt">Commercial &amp; Operational Impact</b>
+    <div class="tg-stats">
+      ${kpis.map(k => `<div class="tg-tile"><b${$1('.ev-pill.real', k) ? ' class="grn"' : ''}>${esc(T($1('.kpi-num', k)))}</b><span>${esc(T($1('.kpi-label', k)))} (${esc(T($1('.kpi-co', k)))})</span></div>`).join('')}
+      <div class="tg-tile"><b class="grn">5×</b><span>Cause verification throughput (easyfundraising)</span></div>
+    </div>
+    <p class="rl">Realised £100k+/yr &amp; 80% containment at easyfundraising, 20% fewer questions per chat across ~6M VM chats/yr, and £1M+/yr forecast opportunity (not yet realised) from Scout Agent at VMO2.</p>
+    <div class="acts">
+      <a class="act" href="case-studies/easyfundraising.html">easyfundraising Case Study →</a>
+      <a class="act ghost" href="#builds" data-close>See projects</a>
+    </div>
+  </div>`;
 }
 
 function roleCards(units){
@@ -2315,7 +2132,7 @@ const FOLLOW = {
 };
 const LEAD = {
   'AI Builds': "Here's the build straight from the page.",
-  Impact: 'Here are the headline results, realised outcomes first (use the arrows to browse).',
+  Impact: 'Here are the headline results, realised outcomes first.',
   Experience: "Here's the relevant role summary.",
   Capabilities: "Here's the matching part of Josh's stack.",
   'AI Point of View': "Here's how Josh thinks about AI.",
