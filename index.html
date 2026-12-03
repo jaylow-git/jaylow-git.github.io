@@ -114,7 +114,8 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;min-heig
 .nav-links{display:flex;gap:20px;align-items:center}
 .nav-links a{font-size:14px;font-weight:500;color:var(--ink-2);transition:color .2s}
 .nav-links a:hover{color:var(--ink)}
-.nav-actions{display:flex;align-items:center;gap:10px}
+.nav-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.nav-actions .btn{white-space:nowrap}
 .nav-strip{display:none}
 
 /* Buttons */
@@ -604,8 +605,8 @@ section.scout-band::before{
 .exp-card.featured .exp-arrow{color:#93C5FD}
 .exp-card:hover .exp-arrow{color:var(--ink);background:var(--paper)}
 .exp-card.featured:hover .exp-arrow{color:#fff;background:rgba(255,255,255,.1)}
-.exp-card details[open] .exp-arrow{transform:rotate(90deg);color:var(--cobalt)}
-.exp-card.featured details[open] .exp-arrow{color:#93C5FD}
+.exp-card details[open] .exp-arrow{transform:rotate(90deg);color:var(--cobalt);background:var(--cobalt-soft)}
+.exp-card.featured details[open] .exp-arrow{color:#fff;background:rgba(37,99,235,.32)}
 
 .exp-body{
   padding:0 22px 20px;border-top:1px solid var(--line);margin:0;
@@ -954,17 +955,28 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
   .nav-links{display:none}
   .nav-strip{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:8px 24px 10px;border-top:1px solid var(--line)}
   .nav-strip::-webkit-scrollbar{display:none}
-  .nav-strip a{flex:none;font-size:12.5px;font-weight:600;color:var(--ink-2);background:var(--surface);border:1px solid var(--line-strong);border-radius:980px;padding:5px 12px}
+  .nav-strip a{flex:none;font-size:12.5px;font-weight:600;color:var(--ink-2);background:var(--surface);border:1px solid var(--line-strong);border-radius:980px;padding:7px 13px}
   .hero-top{grid-template-columns:1fr}
   .hero-avatar-card{width:fit-content}
   .hero-bento{grid-template-columns:1fr}
   .stepper-tabs{grid-template-columns:1fr 1fr}
+  .exp-card summary.exp-bar{display:flex;flex-direction:column;align-items:stretch;gap:8px;position:relative;padding-right:46px}
+  .exp-col-l{flex-direction:column;gap:2px}
+  .exp-col-m{width:100%}
+  .exp-col-r{position:static;justify-content:flex-start}
+  .exp-arrow{position:absolute;top:14px;right:14px}
   .exp-card ul.exp-more-list,.earlier-strip,.edu-grid,.srow{grid-template-columns:1fr}
   .srow{gap:12px}
   .builder-aside{flex-direction:column;align-items:flex-start;gap:14px}
   .ba-left{flex:none;width:100%}
   .scout-3d-frame{height:550px}
   section{padding:48px 0}
+}
+@media(max-width:440px){
+  nav .wrap{gap:8px;padding-left:16px;padding-right:16px}
+  .nav-strip{padding:8px 16px 10px}
+  .nav-actions{gap:6px}
+  .nav-actions .btn.sm{padding:7px 11px;font-size:12px}
 }
 @media(max-width:520px){
   form.cform,.topic-opts,.pillars,.proto-stage,.fgrid,.cb-stats,.tools-bar,.fp-card .proto-stage{grid-template-columns:1fr}
@@ -1704,7 +1716,7 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
   <div class="msgs" id="msgs" aria-live="polite"></div>
   <div class="chips" id="chips"></div>
   <form class="pform" id="pform">
-    <input id="q" placeholder="Ask about Josh's builds, ROI, or experience…" autocomplete="off" aria-label="Your question">
+    <input id="q" placeholder="Ask about Josh's builds or ROI…" autocomplete="off" aria-label="Your question">
     <button type="submit" aria-label="Send question">↑</button>
   </form>
   <p class="grounded">Grounded portfolio Q&amp;A · answers only from the content on this page.</p>
