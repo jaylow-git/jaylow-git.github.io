@@ -845,7 +845,6 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
     <div class="nav-links">
       <a href="#builds">AI Builds</a>
       <a href="#experiments">Experiments</a>
-      <a href="#thinking">AI View</a>
       <a href="#experience">Experience</a>
       <a href="#capabilities">Tools</a>
       <a href="cv/Josh_Lloyd_CV.pdf" target="_blank" rel="noopener">CV (PDF) ↓</a>
@@ -858,7 +857,6 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
   <div class="nav-strip" aria-label="Mobile section shortcuts">
     <a href="#builds">AI Builds</a>
     <a href="#experiments">Experiments</a>
-    <a href="#thinking">AI View</a>
     <a href="#experience">Experience</a>
     <a href="#capabilities">Tools</a>
     <a href="cv/Josh_Lloyd_CV.pdf" target="_blank" rel="noopener">CV (PDF) ↓</a>
@@ -1199,43 +1197,8 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
     </div>
   </section>
 
-  <!-- HOW I THINK ABOUT AI -->
-  <section id="thinking" class="band-alt" aria-label="How I think about AI">
-    <div class="wrap">
-      <div class="sec-head rv">
-        <div>
-          <p class="eyebrow">AI Point of View</p>
-          <h2 class="h-section" style="margin-top:8px">Far more than a chat window.</h2>
-        </div>
-      </div>
-
-      <div class="think-story rv">
-        <p><strong>How I got hooked:</strong> It started with an MKBHD video on DALL-E in 2022. Six months later ChatGPT arrived, and after growing up messing around with SmarterChild on MSN Messenger, watching a computer hold a real conversation blew my mind. I started using it to build better Excel dashboards for the ops teams I managed, and as thinking models, Claude Code, and agentic workflows arrived, I folded each one straight into my work and side projects.</p>
-        <p><strong>Why I think ahead:</strong> I follow frontier AI closely (from <em>Machine Gods</em> to Kevin Roose's <em>The AGI Chronicles</em>), switch daily between Gemini, Claude, and ChatGPT depending on the job, and take Demis Hassabis's view seriously: we are in the <em>foothills of the singularity</em>. I want to work as close to the frontier of AI as I can, helping turn rapid capability leaps into systems people actually trust and use.</p>
-      </div>
-
-      <div class="think-grid">
-        <article class="think-card rv">
-          <span class="think-num">01 · Strategy vs. Reality</span>
-          <h3>"AI will do it" is not a plan.</h3>
-          <p>Too many organisations announce AI targets from the top without thinking through how work actually moves through data, tools, and teams. Useful AI starts with the real operational bottleneck, clear guardrails, and honest measurement.</p>
-        </article>
-        <article class="think-card rv">
-          <span class="think-num">02 · Beyond Chat</span>
-          <h3>It's not just a chatbot anymore.</h3>
-          <p>Most people still stop at a chat box. Whether running prompting workshops for colleagues or replacing raw CloudWatch tables with interactive HTML briefings and working prototypes, I help teams see what AI can actually build.</p>
-        </article>
-        <article class="think-card rv">
-          <span class="think-num">03 · Leverage</span>
-          <h3>Build a team of specialists that didn't exist before.</h3>
-          <p>AI is not just for shaving minutes off an existing job. With clear boundaries, red-team checks, and human approval gates, one builder can orchestrate auditors, evaluators, and spec writers that a team simply did not have before.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
   <!-- EXPERIENCE (COMPACT EXPANDABLE TIMELINE) -->
-  <section id="experience">
+  <section id="experience" class="band-alt">
     <div class="wrap">
       <div class="sec-head rv">
         <div>
@@ -1338,7 +1301,7 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
   </section>
 
   <!-- CAPABILITIES (ACCORDIONS) & EDUCATION -->
-  <section id="capabilities" class="band-alt">
+  <section id="capabilities">
     <div class="wrap">
       <div class="sec-head rv">
         <div>
@@ -1445,7 +1408,7 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
   </section>
 
   <!-- CONTACT -->
-  <section id="contact">
+  <section id="contact" class="band-alt">
     <div class="wrap">
       <div class="sec-head rv">
         <div>
@@ -1730,8 +1693,6 @@ function corpus(){
   if (pc) add(`${T($1('.b-tag', pc))} - ${T($1('h3', pc))}: ${T($1('.proto-copy p', pc))}`, 'AI Builds', pc);
   $all('.play-card').forEach(p => add(`${T($1('.b-tag', p))} - ${T($1('h3', p))}: ${T($1('p', p))} ${$all('li', p).map(li => T(li)).join(' ')}`, 'AI Builds', p));
   $all('.hero-bento .kpi-card').slice(1).forEach(c => add(`${T($1('.ev-pill', c))} (${T($1('.kpi-co', c))}): ${T($1('.kpi-num', c))} ${T($1('.kpi-label', c))}. ${T($1('.kpi-note', c))}`, 'Impact', c));
-  $all('.think-story p').forEach(p => add(T(p), 'AI Point of View', p));
-  $all('.think-card').forEach(tc => add(`${T($1('h3', tc))}: ${T($1('p', tc))}`, 'AI Point of View', tc));
   $all('.exp-card').forEach(g => {
     const co = T($1('.exp-co', g)), ti = T($1('h3', g)), meta = T($1('.exp-meta', g));
     add(`${ti} at ${co} (${meta}). ${T($1('.exp-lead', g))}`, 'Experience', g);
@@ -2210,7 +2171,6 @@ function respond(q){
     Impact: () => impactCarousel(),
     Experience: u => roleCards(u),
     Capabilities: u => skillsBlock(u),
-    'AI Point of View': () => approachCards(),
     Education: () => eduCards(),
     Contact: () => contactCard()
   };
