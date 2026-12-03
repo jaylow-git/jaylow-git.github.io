@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>NLU Evaluation &amp; Triage Case Study · Josh Lloyd</title>
+<meta name="description" content="How Josh Lloyd built a 5-persona synthetic NLU evaluation pipeline and led Virgin Media's L1-to-L3 opening triage upgrade across ~6M chats a year.">
+<link rel="canonical" href="https://joshlloyd.work/case-studies/nlu-evaluation.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23131417'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='30' fill='%23F6F4EE'%3EJL%3Ctspan fill='%232563EB'%3E.%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F6F4EE;--surface:#FFFFFF;--ink:#131417;--ink-2:#3C3F47;--muted:#676B75;
+  --line:rgba(19,20,23,.09);--line-strong:rgba(19,20,23,.16);
+  --cobalt:#2563EB;--emerald:#059669;--amber:#B45309;
+  --serif:'Fraunces',Georgia,serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+  --r-md:16px;--r-sm:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:16px;line-height:1.65}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px;border-radius:4px}
+.wrap{max-width:920px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:40;background:rgba(246,244,238,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .nav-in{max-width:920px;margin:0 auto;padding:0 24px;height:66px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.back-link{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.back-link:hover{color:var(--cobalt)}
+.nav-r{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:13.5px;font-weight:600;padding:9px 16px;border-radius:980px;background:var(--ink);color:#fff;border:1px solid var(--ink);transition:.15s;white-space:nowrap}
+.btn:hover{background:var(--cobalt);border-color:var(--cobalt)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+.btn.ghost:hover{border-color:var(--ink);background:var(--surface)}
+
+header.cs-hero{padding:52px 0 36px;border-bottom:1px solid var(--line)}
+.eyebrow-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--cobalt)}
+.ev-pill{display:inline-flex;align-items:center;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:980px;background:rgba(37,99,235,.10);color:#1D4ED8;border:1px solid rgba(37,99,235,.24)}
+h1{font-family:var(--serif);font-size:clamp(34px,5vw,50px);font-weight:600;line-height:1.06;letter-spacing:-.025em;color:var(--ink)}
+.lede{font-size:18px;line-height:1.58;color:var(--ink-2);margin-top:16px;max-width:68ch}
+
+.kpi-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:32px}
+.kpi{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r-md);padding:18px}
+.kpi b{display:block;font-family:var(--serif);font-size:28px;font-weight:700;line-height:1.1;color:var(--ink)}
+.kpi span{display:block;font-size:12.5px;font-weight:600;color:var(--ink-2);margin-top:6px}
+.kpi small{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+
+main{padding:44px 0 72px}
+section.cs-sec{margin-bottom:44px}
+section.cs-sec h2{font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:-.015em;margin-bottom:14px;color:var(--ink)}
+section.cs-sec p{color:var(--ink-2);margin-bottom:14px;max-width:72ch}
+section.cs-sec ul{margin:12px 0 14px 20px;color:var(--ink-2);display:flex;flex-direction:column;gap:8px;max-width:72ch}
+section.cs-sec li strong{color:var(--ink)}
+
+.pipe-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
+.pipe-step{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r-md);padding:16px}
+.pipe-step span{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--cobalt);display:block;margin-bottom:6px}
+.pipe-step b{display:block;font-size:14.5px;color:var(--ink);margin-bottom:5px;line-height:1.3}
+.pipe-step p{font-size:12.5px;color:var(--muted);margin:0;line-height:1.45}
+
+.callout{background:var(--ink);color:#F3F4F6;border-radius:var(--r-md);padding:24px 26px;margin:24px 0}
+.callout .tag{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#93C5FD;display:block;margin-bottom:8px}
+.callout h3{font-family:var(--serif);font-size:22px;font-weight:600;color:#fff;margin-bottom:10px}
+section.cs-sec .callout p{color:#E5E7EB;margin-bottom:10px;font-size:14.5px;max-width:none}
+section.cs-sec .callout p strong{color:#FFFFFF}
+section.cs-sec .callout p:last-child{margin-bottom:0}
+
+.next-strip{border-top:1px solid var(--line);padding-top:34px;margin-top:48px}
+.next-strip h3{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:14px}
+.next-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.next-card{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r-md);padding:18px 20px;transition:.15s}
+.next-card:hover{border-color:var(--cobalt);transform:translateY(-2px)}
+.next-card small{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;color:var(--cobalt);display:block;margin-bottom:4px}
+.next-card b{font-family:var(--serif);font-size:18px;display:block;color:var(--ink)}
+.next-card span{font-size:13px;color:var(--muted);display:block;margin-top:4px}
+
+footer{border-top:1px solid var(--line);padding:26px 0 44px;font-size:12.5px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media(max-width:780px){
+  .kpi-bar,.pipe-grid,.next-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .wrap{padding:0 18px}
+  nav .nav-in{padding:0 18px;height:58px;gap:8px}
+  .back-link{font-size:13px;gap:5px}
+  .back-full{display:none}
+  .nav-r{gap:6px}
+  .nav-r .btn{font-size:12px;padding:7px 12px}
+  header.cs-hero{padding:36px 0 28px}
+  .ev-pill{border-radius:10px;line-height:1.35}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Case study navigation">
+  <div class="nav-in">
+    <a href="../index.html#builds" class="back-link">← Back<span class="back-full"> to Portfolio</span></a>
+    <div class="nav-r">
+      <a href="../cv/Josh_Lloyd_CV.pdf" target="_blank" rel="noopener" class="btn ghost">CV (PDF) ↓</a>
+      <a href="../index.html#contact" class="btn">Get in touch</a>
+    </div>
+  </div>
+</nav>
+
+<header class="cs-hero">
+  <div class="wrap">
+    <div class="eyebrow-row">
+      <span class="eyebrow">Case Study 02 · Virgin Media O2</span>
+      <span class="ev-pill">Live Baseline Rollout &amp; Evaluation</span>
+    </div>
+    <h1>5-Persona NLU Evaluation &amp; Virgin Media's Opening Triage Upgrade.</h1>
+    <p class="lede">
+      How I built a two-agent synthetic evaluation pipeline grounded in 100,000+ real customer utterances, measured a 20% drop in questions per chat across ~6M chats a year against an unchanged O2 baseline, and prevented leadership from misreading the Containment Paradox.
+    </p>
+
+    <div class="kpi-bar">
+      <div class="kpi">
+        <b>−20%</b>
+        <span>Questions per chat</span>
+        <small>20% fewer questions answered across ~6M VM chats/yr; O2 baseline unchanged.</small>
+      </div>
+      <div class="kpi">
+        <b>~85%</b>
+        <span>Fewer stuck at start</span>
+        <small>Sharp drop in customers who described an issue but never got past triage.</small>
+      </div>
+      <div class="kpi">
+        <b>+20%</b>
+        <span>O2 intent matching</span>
+        <small>Driven by 5-persona synthetic testing and F1 clash diagnostics.</small>
+      </div>
+      <div class="kpi">
+        <b>87% F1</b>
+        <span>O2 Priority FAQs</span>
+        <small>Average F1 score validated in AWS Lex Test Workbench before launch.</small>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <section class="cs-sec">
+      <h2>1. The Problem</h2>
+      <p>
+        Virgin Media's opening webchat triage (~6M chats/year) routed customers into broad Level 1 buckets like <em>Faults</em> or <em>Billing</em>, forcing them through extra disambiguation questions before reaching the journey that actually solved their issue. Many customers gave up before getting past the opening step.
+      </p>
+      <p>
+        At the same time, testing NLU intent models before release was slow and biased. Writing test phrases by hand produced clean, polite sentences that did not reflect how real customers actually type when their broadband is down or their bill looks wrong.
+      </p>
+    </section>
+
+    <section class="cs-sec">
+      <h2>2. My Role</h2>
+      <p>
+        I led the Voice of Customer analysis, utterance design, synthetic evaluation pipeline, and post-launch baseline measurement for Virgin Media's move from broad L1 triage to specific L3 journeys (for example, straight into <em>TV Error Codes</em> or specific payment flows). Following the Virgin Media results, I am now leading the equivalent upgrade on O2.
+      </p>
+    </section>
+
+    <section class="cs-sec">
+      <h2>3. Solution: Two-Agent 5-Persona NLU Testing Pipeline</h2>
+      <p>
+        Rather than hand-writing a handful of tidy test phrases, I built a repeatable two-agent evaluation loop around AWS Lex Test Workbench:
+      </p>
+      <div class="pipe-grid">
+        <div class="pipe-step">
+          <span>Step 01 · Persona Mapping</span>
+          <b>100k+ Real Chats → 5 Personas</b>
+          <p>Fed over 100,000 PII-stripped real customer utterances into a Gemini agent to map five distinct customer writing styles and personas.</p>
+        </div>
+        <div class="pipe-step">
+          <span>Step 02 · Synthetic Generation</span>
+          <b>Targeted Test Sets on Demand</b>
+          <p>I tell the generator agent which intents I am working on, and it produces realistic test utterances across all five personas.</p>
+        </div>
+        <div class="pipe-step">
+          <span>Step 03 · AWS Workbench</span>
+          <b>Real Model Stress-Test</b>
+          <p>Test utterances are run through AWS Lex Test Workbench to see which intents match cleanly, which clash, and which fail outright.</p>
+        </div>
+        <div class="pipe-step">
+          <span>Step 04 · Diagnostic Agent</span>
+          <b>F1 Report &amp; Clash Heatmap</b>
+          <p>A second agent analyses Workbench output to produce Precision, Recall, and F1 scores plus an intent-by-intent clash heatmap.</p>
+        </div>
+      </div>
+      <p>
+        Plotting every intent down both axes of the clash heatmap made overlapping intents immediately obvious. Instead of guessing why recall was low, we could see exactly which two topics were stealing traffic from each other and fix the training phrases surgically.
+      </p>
+    </section>
+
+    <section class="cs-sec">
+      <h2>4. Live Results vs. Unchanged O2 Baseline</h2>
+      <p>
+        Because O2 remained unchanged on the same platform during Virgin Media's L1-to-L3 opening triage rollout, it served as an unchanged same-platform comparison baseline over the same period:
+      </p>
+      <ul>
+        <li><strong>20% fewer questions per chat:</strong> Customers answered 20% fewer questions per chat across ~6M Virgin Media chats/year, while the unchanged O2 baseline remained flat.</li>
+        <li><strong>−5 percentage point drop in abandonment:</strong> Thousands fewer customers abandoned chat every week, while O2 abandonment rose slightly over the same window.</li>
+        <li><strong>~85% fewer customers stuck at the start:</strong> A dramatic reduction in customers who explained their problem in their own words but never progressed past the opening step.</li>
+        <li><strong>4×+ growth in specific journey routing:</strong> Key payment journeys grew more than fourfold daily as customers reached the right flow immediately.</li>
+      </ul>
+
+      <div class="callout">
+        <span class="tag">Analytical Insight · Metric Interpretation</span>
+        <h3>The Containment Paradox: why a headline dip meant a better outcome</h3>
+        <p>
+          After the L1-to-L3 upgrade went live, raw bot containment dipped slightly because more customers were reaching a live adviser. On paper, a lower containment rate can look like a regression.
+        </p>
+        <p>
+          Digging into the funnel alongside the unchanged O2 baseline pointed to the opposite: the extra adviser transfers were not previously self-served customers leaking out. They were customers who previously <strong>abandoned unhelped</strong> at the opening triage step and were now finally getting routed to the help they needed. Surfacing that mechanism clearly stopped leadership from misreading the headline KPI and rolling back a major CX improvement.
+        </p>
+      </div>
+    </section>
+
+    <section class="cs-sec">
+      <h2>5. Lessons Learned</h2>
+      <ul>
+        <li><strong>Evaluation is a product, not an afterthought:</strong> Building a reusable persona-driven test suite turned NLU tuning from guesswork into a fast, measurable feedback loop (+20% O2 matching, 87% avg F1 on Priority FAQs).</li>
+        <li><strong>Never read a single AI KPI in isolation:</strong> Containment without abandonment, effort, and downstream resolution can reward a broken bot that simply frustrates users into leaving.</li>
+        <li><strong>Same-platform baselines win executive trust:</strong> Comparing Virgin Media directly against an unchanged O2 baseline provided a practical same-platform reference point alongside the rollout and made the business case for the O2 upgrade straightforward.</li>
+      </ul>
+    </section>
+
+    <div class="next-strip">
+      <h3>Explore the other case studies</h3>
+      <div class="next-grid">
+        <a href="scout-agent.html" class="next-card">
+          <small>Case Study 01 · Multi-Agent Workflow</small>
+          <b>Scout Agent (V1 → V2 → V3)</b>
+          <span>14-step Gemini Enterprise workflow, Red-Team &amp; Maths QA, and PO-driven Dev Spec generation.</span>
+        </a>
+        <a href="easyfundraising.html" class="next-card">
+          <small>Case Study 03 · Realised Production ROI</small>
+          <b>easyfundraising GenAI Agent &amp; 5× Ops Redesign</b>
+          <span>80% AI containment, £100k+/yr realised FTE savings, 3× team output, and 5× registration throughput.</span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Josh Lloyd · Figures rounded or expressed directionally for commercial confidentiality.</span>
+    <a href="../index.html">joshlloyd.work</a>
+  </div>
+</footer>
+
+</body>
+</html>
