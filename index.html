@@ -218,7 +218,7 @@ section.scout-band::before{
   font-family:var(--serif);font-size:clamp(28px,3.6vw,42px);font-weight:600;
   line-height:1.08;letter-spacing:-.028em;color:#fff;
 }
-.sb-head .fb-desc{color:#B8BCC6;font-size:15.5px;margin-top:8px;max-width:780px;line-height:1.52}
+.sb-head .fb-desc{color:#B8BCC6;font-size:15.5px;margin-top:8px;max-width:920px;line-height:1.52}
 .sb-stage-wrap{margin-top:0;padding-top:0;border:none;position:relative;z-index:1}
 .scout-3d-frame{
   width:100%;height:550px;border:1px solid rgba(148,163,184,.22);border-radius:20px;
@@ -429,7 +429,7 @@ section.scout-band::before{
 }
 .mp-input-b i{font-style:normal;width:18px;height:18px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-size:9px}
 
-.sb-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sb-actions{display:flex;flex-direction:column;align-items:stretch;gap:9px;flex-shrink:0}
 .cs-link{
   display:inline-flex;align-items:center;gap:6px;margin-top:14px;
   font-size:13.5px;font-weight:700;color:var(--cobalt);transition:.15s;
@@ -1125,8 +1125,8 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
             </p>
           </div>
           <div class="sb-actions">
-            <a href="case-studies/scout-agent.html" class="btn ghost-dark">Read Case Study →</a>
             <button type="button" class="btn" data-open-demo>See Example Output ↗</button>
+            <a href="case-studies/scout-agent.html" class="btn ghost-dark">Read Case Study →</a>
           </div>
         </div>
 
