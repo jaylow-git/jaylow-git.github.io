@@ -99,20 +99,27 @@ button{font-family:inherit}
 /* Navigation */
 nav{
   position:sticky;top:0;z-index:50;
-  background:rgba(255,255,255,.92);
-  backdrop-filter:saturate(160%) blur(14px);
-  -webkit-backdrop-filter:saturate(160%) blur(14px);
-  border-bottom:1px solid var(--line);
+  background:rgba(255,255,255,.96);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(15,23,42,.06);
 }
-nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;padding-top:10px;padding-bottom:10px;gap:20px}
-.logo{font-family:var(--sans);font-weight:800;font-size:24px;letter-spacing:-.04em;color:var(--ink);display:inline-flex;align-items:baseline}
+.hero-bound{
+  max-width:1380px;margin:0 auto;padding:0 clamp(20px,4.35vw,60px);
+}
+nav .hero-bound{display:flex;align-items:center;justify-content:space-between;height:60px;gap:20px}
+.logo{font-family:var(--sans);font-weight:800;font-size:23px;letter-spacing:-.04em;color:var(--ink);display:inline-flex;align-items:baseline}
 .logo span{color:var(--cobalt)}
-.nav-links{display:flex;gap:20px;align-items:center}
-.nav-links a{font-size:14px;font-weight:500;color:var(--ink-2);transition:color .2s}
+.nav-links{display:flex;gap:26px;align-items:center}
+.nav-links a{font-size:13.5px;font-weight:500;color:var(--ink-2);transition:color .15s}
 .nav-links a:hover{color:var(--ink)}
 .nav-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
 .nav-actions .btn{white-space:nowrap}
-.nav-strip{display:none}
+.btn.cv-outline{
+  background:#fff;color:var(--cobalt);border:1.5px solid rgba(37,99,235,.42);
+  height:36px;padding:0 16px;font-size:13.5px;font-weight:600;
+}
+.btn.cv-outline:hover{background:rgba(37,99,235,.06);border-color:var(--cobalt);color:var(--cobalt-h);transform:none;box-shadow:none}
+.btn.cv-outline svg,.btn.ghost svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 
 /* Buttons */
 .btn{
@@ -142,47 +149,65 @@ section.band-alt{background:var(--paper-2);border-top:1px solid var(--line);bord
 .rv{opacity:1;transform:none;transition:none}
 .rv.in{opacity:1;transform:none}
 
-/* HERO (Editorial Split + Open Stats Strip) */
-.hero{padding:72px 0 64px;background:var(--paper)}
-.hero-split{
-  display:grid;grid-template-columns:1.52fr 0.76fr;gap:48px;align-items:center;
+/* HERO (Container-Anchored 58/42 Desktop & Integrated Mobile Composition) */
+.hero{
+  position:relative;overflow-x:clip;background:#FFFFFF;
+  padding:30px 0 0;
 }
-.hero-intro p{
-  margin-top:22px;font-size:clamp(16px,1.5vw,18px);line-height:1.6;
-  color:var(--ink-2);max-width:58ch;
+.hero .hero-bound{position:relative;padding-bottom:28px}
+.hero-stage{display:contents}
+.hero-copy{position:relative;z-index:2;width:57.5%;min-width:0}
+.hero-intro-wrap{display:contents}
+.mob-shape-excl{display:none}
+.hero-eyebrow{
+  font-size:13.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--cobalt);margin-bottom:12px;display:block;line-height:1.2;
 }
-.hero-id{
-  display:flex;flex-direction:column;align-items:flex-start;gap:14px;
-  padding-left:32px;border-left:1px solid var(--line);
+.hero-copy h1.h-display{
+  font-size:clamp(34px,4.85vw,68px);line-height:1.03;letter-spacing:-.04em;color:var(--ink);
 }
-.hero-id img{
-  width:88px;height:88px;border-radius:50%;object-fit:cover;object-position:50% 20%;
-  border:1px solid var(--line);display:block;
+.hero-copy p{
+  margin-top:20px;font-size:16.5px;line-height:1.55;
+  color:var(--ink-2);max-width:620px;
 }
-.hero-id-name{font-size:23px;font-weight:600;letter-spacing:-.02em;color:var(--ink);line-height:1.2}
-.hero-id-role{font-size:15px;font-weight:600;color:var(--ink-2);margin-top:3px;line-height:1.35}
-.hero-id-co{font-size:14px;color:var(--ink-2);margin-top:2px}
-.hero-id-loc{font-size:13px;color:#475569;margin-top:6px;line-height:1.45}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:16px;margin-top:22px}
+.hero-ctas .btn{height:42px;padding:0 23px;font-size:14px;font-weight:600}
+.hero-ctas .btn.ghost{border-color:#CBD5E1;color:var(--ink)}
+.hero-ctas .btn.ghost:hover{border-color:var(--ink);background:var(--paper-2);transform:none;box-shadow:none}
 
 .hero-stats{
-  margin-top:52px;padding-top:34px;border-top:1px solid var(--line);
+  position:relative;z-index:2;width:57.5%;max-width:720px;margin-top:32px;
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;
 }
-.hstat{padding-right:28px}
-.hstat + .hstat{padding-left:32px;border-left:1px solid var(--line)}
+.hstat{padding-right:18px;display:flex;flex-direction:column;min-width:0}
+.hstat + .hstat{padding-left:20px;border-left:1px solid #E5E7EB}
+.hstat-main{min-width:0}
 .hstat-num{
-  font-size:clamp(32px,3.4vw,42px);font-weight:800;letter-spacing:-.035em;
-  line-height:1.05;color:var(--ink);font-variant-numeric:tabular-nums;
+  font-size:clamp(28px,2.65vw,37px);font-weight:800;letter-spacing:-.035em;
+  line-height:1.04;color:var(--ink);font-variant-numeric:tabular-nums;
 }
-.hstat-label{font-size:15px;font-weight:600;color:var(--ink);margin-top:8px;line-height:1.3}
-.hstat-meta{font-size:13px;color:#475569;margin-top:3px;line-height:1.4}
+.hstat-label{font-size:13.5px;font-weight:500;color:var(--ink-2);margin-top:4px;line-height:1.35}
 .hstat-link{
-  margin-top:10px;display:inline-flex;align-items:center;gap:5px;
-  font-size:13px;font-weight:600;color:var(--cobalt);
+  margin-top:auto;padding-top:7px;display:inline-flex;align-items:center;gap:5px;
+  font-size:13px;font-weight:600;color:var(--cobalt);width:fit-content;white-space:nowrap;
   text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(37,99,235,.32);
   transition:color .15s,text-decoration-color .15s;
 }
 .hstat-link:hover{color:var(--cobalt-h);text-decoration-color:var(--cobalt-h)}
+
+.hero-visual{
+  position:absolute;right:-135px;bottom:0;width:710px;height:94%;
+  padding-right:135px;z-index:1;display:flex;align-items:flex-end;justify-content:center;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 72%,rgba(0,0,0,.94) 79%,rgba(0,0,0,.66) 87%,rgba(0,0,0,.25) 94%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 72%,rgba(0,0,0,.94) 79%,rgba(0,0,0,.66) 87%,rgba(0,0,0,.25) 94%,transparent 100%);
+}
+.hero-blue-svg{
+  position:absolute;left:0;right:0;bottom:0;width:100%;height:96%;
+  z-index:1;display:block;pointer-events:none;
+}
+.hero-visual img{
+  position:relative;z-index:2;height:100%;width:auto;max-width:none;display:block;
+}
 
 /* SECTION HEADER */
 .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
@@ -919,12 +944,63 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
 .next button:hover{border-color:var(--cobalt);color:var(--cobalt)}
 
 /* Responsive */
-@media(max-width:1080px){
-  .hero-bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:1220px){
+  .hero-visual{right:-110px;width:600px;padding-right:110px;height:86%}
 }
 @media(max-width:980px){
-  .hero-split,.fb-top,.builds-grid,.contact-grid,.proto-card,.exp-play-grid,.think-grid,.ef-feat-grid,.think-story,.fp-row-3,.fp-row-2{grid-template-columns:1fr}
-  .hero-id{padding-left:0;border-left:none;padding-top:20px;border-top:1px solid var(--line);flex-direction:row;align-items:center}
+  .fb-top,.builds-grid,.contact-grid,.proto-card,.exp-play-grid,.think-grid,.ef-feat-grid,.think-story,.fp-row-3,.fp-row-2{grid-template-columns:1fr}
+  .hero{padding:20px 0 0}
+  .hero .hero-bound{display:flex;flex-direction:column;padding-bottom:0}
+  .hero-stage{
+    display:block;position:relative;overflow:hidden;
+    margin:0 -20px;padding:0 20px;
+  }
+  .hero-copy{width:100%;position:static}
+  .hero-copy h1.h-display{font-size:clamp(31px,8.8vw,44px);line-height:1.05}
+  .hero-ctas{display:none}
+  .hero-intro-wrap{
+    display:block;position:relative;z-index:2;
+    margin-top:14px;min-height:clamp(285px,82vw,345px);
+  }
+  .mob-shape-excl{
+    display:block;float:right;
+    width:58%;height:clamp(275px,78vw,330px);
+    shape-outside:polygon(100% 0%,100% 24%,28% 28%,20% 50%,4% 66%,0% 100%,100% 100%);
+    shape-margin:12px;
+  }
+  .hero-copy p{
+    margin-top:0;max-width:none;
+    font-size:clamp(14.5px,3.8vw,16px);line-height:1.45;color:var(--ink-2);
+  }
+  .hero-visual{
+    position:absolute;left:0;right:0;bottom:0;top:auto;
+    width:100%;max-width:none;height:clamp(204px,57vw,252px);
+    margin:0;padding:0;z-index:1;
+    display:flex;justify-content:flex-end;align-items:flex-end;
+    -webkit-mask-image:none;mask-image:none;
+  }
+  .hero-blue-svg{
+    left:6px;right:-26px;bottom:-10px;top:auto;
+    width:calc(100% + 20px);height:96%;
+  }
+  .hero-visual img{
+    position:relative;z-index:2;height:102%;width:auto;max-width:none;
+    margin-right:clamp(2px,2vw,16px);
+  }
+  .hero-stats{
+    width:100%;max-width:100%;margin-top:0;padding:4px 0 10px;
+    background:#FFFFFF;position:relative;z-index:3;
+    grid-template-columns:1fr;gap:0;
+  }
+  .hstat{
+    flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;
+    gap:6px 14px;padding:13px 0;border-bottom:1px solid #E5E7EB;
+  }
+  .hstat + .hstat{padding-left:0;border-left:none}
+  .hstat:last-child{border-bottom:none}
+  .hstat-num{font-size:28px}
+  .hstat-label{font-size:13px;margin-top:2px}
+  .hstat-link{margin-top:0;padding-top:0;font-size:13px;margin-left:auto}
   .cb-stats,.pillars,.tools-bar,.proc-horiz{grid-template-columns:repeat(2,1fr)}
   .exp-card summary.exp-bar{grid-template-columns:1fr auto;gap:8px 14px}
   .exp-col-l{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
@@ -933,12 +1009,12 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
 }
 @media(max-width:760px){
   html{scroll-padding-top:76px}
-  .nav-links,.nav-strip{display:none}
-  nav .wrap{min-height:56px;padding-top:8px;padding-bottom:8px}
-  .hero{padding:44px 0 48px}
-  .hero-stats{grid-template-columns:1fr;gap:22px;margin-top:36px;padding-top:28px}
-  .hstat,.hstat + .hstat{padding:0;border-left:none}
-  .hstat + .hstat{padding-top:20px;border-top:1px solid var(--line)}
+  .hero-bound{padding:0 18px}
+  .hero-stage{margin:0 -18px;padding:0 18px}
+  .nav-links{display:none}
+  nav .hero-bound{height:56px}
+  .sb-actions{width:100%;align-items:center}
+  .sb-actions .btn{width:min(320px,100%);justify-content:center}
   .stepper-tabs{grid-template-columns:1fr 1fr}
   .exp-card summary.exp-bar{display:flex;flex-direction:column;align-items:stretch;gap:8px;position:relative;padding-right:46px}
   .exp-col-l{flex-direction:column;gap:2px}
@@ -953,11 +1029,16 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
   .scout-3d-frame{height:550px}
   section{padding:48px 0}
 }
-@media(max-width:440px){
-  nav .wrap{gap:8px;padding-left:16px;padding-right:16px}
-  .nav-strip{padding:8px 16px 10px}
-  .nav-actions{gap:6px}
-  .nav-actions .btn.sm{padding:7px 11px;font-size:12px}
+@media(max-width:360px){
+  .hero-bound{padding:0 16px}
+  .hero-stage{margin:0 -16px;padding:0 16px}
+  .hero-intro-wrap{min-height:295px}
+  .mob-shape-excl{width:54%;height:280px;shape-outside:polygon(100% 0%,100% 34%,26% 38%,18% 60%,0% 76%,0% 100%,100% 100%)}
+  .hero-visual{height:178px}
+  .btn.cv-outline{padding:0 12px;font-size:12.5px}
+  .sb-actions .btn{white-space:normal;text-align:center;max-width:100%;padding:10px 14px;font-size:13px}
+  .hstat{flex-direction:column;align-items:flex-start}
+  .hstat-link{margin-left:0;padding-top:4px}
 }
 @media(max-width:520px){
   form.cform,.topic-opts,.pillars,.proto-stage,.fgrid,.cb-stats,.tools-bar,.fp-card .proto-stage{grid-template-columns:1fr}
@@ -999,72 +1080,84 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
 <body>
 
 <nav aria-label="Main navigation">
-  <div class="wrap">
+  <div class="hero-bound">
     <a href="#top" class="logo">JL<span>.</span></a>
     <div class="nav-links">
-      <a href="#builds">Latest Project</a>
-      <a href="#featured">Featured Projects</a>
+      <a href="#builds">Work</a>
+      <a href="#featured">Projects</a>
       <a href="#experience">Experience</a>
-      <a href="#capabilities">Tools</a>
-      <a href="cv/Josh_Lloyd_CV.pdf" target="_blank" rel="noopener">CV (PDF) ↓</a>
+      <a href="#capabilities">Skills</a>
+      <a href="#contact">Contact</a>
     </div>
     <div class="nav-actions">
-      <button type="button" class="btn ghost sm" data-open-twin>Ask My Portfolio</button>
-      <a href="#contact" class="btn sm">Get in touch</a>
+      <a href="cv/Josh_Lloyd_CV.pdf" target="_blank" rel="noopener" class="btn cv-outline">
+        <span>Download CV</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+      </a>
     </div>
-  </div>
-  <div class="nav-strip" aria-label="Mobile section shortcuts">
-    <a href="#builds">Latest Project</a>
-    <a href="#featured">Featured Projects</a>
-    <a href="#experience">Experience</a>
-    <a href="#capabilities">Tools</a>
-    <a href="cv/Josh_Lloyd_CV.pdf" target="_blank" rel="noopener">CV (PDF) ↓</a>
   </div>
 </nav>
 
 <main id="top">
 
-  <!-- HERO: Editorial Split + Open Statistics Strip -->
+  <!-- HERO: Container-Anchored 58/42 Desktop & Integrated Mobile Composition -->
   <header class="hero">
-    <div class="wrap">
-      <div class="hero-split">
-        <div class="hero-intro">
+    <div class="hero-bound">
+      <div class="hero-stage">
+        <div class="hero-copy">
+          <span class="hero-eyebrow">Josh Lloyd</span>
           <h1 class="h-display">Turning big jobs into<br>small jobs with AI.</h1>
-          <p>
-            Fifteen years from the frontline to operational leadership, now focused on building AI tools that actually get used. I design workflows, measure whether they work, and help organisations turn AI from a talking point into everyday output.
-          </p>
+          <div class="hero-intro-wrap">
+            <span class="mob-shape-excl" aria-hidden="true"></span>
+            <p>
+              Fifteen years from the frontline to operational leadership, now focused on building AI tools that actually get used. I design workflows, measure impact and help organisations turn AI from a talking point into everyday output.
+            </p>
+          </div>
+
+          <div class="hero-ctas">
+            <a href="#builds" class="btn">Explore my work →</a>
+            <a href="cv/Josh_Lloyd_CV.pdf" target="_blank" rel="noopener" class="btn ghost">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+              <span>Download CV</span>
+            </a>
+          </div>
         </div>
 
-        <aside class="hero-id" aria-label="About Josh Lloyd">
-          <img src="assets/avatar.jpg" width="88" height="88" alt="Portrait photo of Josh Lloyd">
-          <div>
-            <div class="hero-id-name">Josh Lloyd</div>
-            <div class="hero-id-role">Applied AI &amp; Transformation Lead</div>
-            <div class="hero-id-co">Virgin Media O2</div>
-            <div class="hero-id-loc">Birmingham · Open to London, Manchester &amp; Remote</div>
-          </div>
-        </aside>
+        <div class="hero-visual">
+          <svg class="hero-blue-svg" viewBox="0 0 740 500" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="heroBlueGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#0B57FF"/>
+                <stop offset="100%" stop-color="#1A5BFF"/>
+              </linearGradient>
+            </defs>
+            <path d="M 48 264 Q 8 282 26 324 L 116 500 L 552 500 L 696 208 Q 714 172 696 134 L 642 22 Q 624 -12 586 6 Z" fill="url(#heroBlueGrad)"/>
+          </svg>
+          <img src="assets/josh-hero-cutout.png" width="1206" height="1160" alt="Josh Lloyd, Applied AI & Transformation Lead">
+        </div>
       </div>
 
-      <!-- Open Statistics Strip -->
       <div class="hero-stats" aria-label="Headline outcomes">
         <div class="hstat">
-          <div class="hstat-num">£100k+</div>
-          <div class="hstat-label">Annual savings delivered</div>
-          <div class="hstat-meta">easyfundraising · 80% AI containment · 3× output</div>
-          <a href="case-studies/easyfundraising.html" class="hstat-link">easyfundraising Case Study →</a>
+          <div class="hstat-main">
+            <div class="hstat-num">£100k+</div>
+            <div class="hstat-label">Annual savings delivered</div>
+          </div>
+          <a href="case-studies/easyfundraising.html" class="hstat-link">easyfundraising →</a>
         </div>
         <div class="hstat">
-          <div class="hstat-num">12M+</div>
-          <div class="hstat-label">Customer interactions analysed annually</div>
-          <div class="hstat-meta">Virgin Media O2 · Annual interactions</div>
-          <a href="case-studies/nlu-evaluation.html" class="hstat-link">NLU Transformation Case Study →</a>
+          <div class="hstat-main">
+            <div class="hstat-num">12M+</div>
+            <div class="hstat-label">Customer interactions analysed</div>
+          </div>
+          <a href="case-studies/nlu-evaluation.html" class="hstat-link">Virgin Media O2 →</a>
         </div>
         <div class="hstat">
-          <div class="hstat-num">£1M+</div>
-          <div class="hstat-label">Potential annual savings</div>
-          <div class="hstat-meta">Scout Agent · Forecast (not yet realised)</div>
-          <a href="case-studies/scout-agent.html" class="hstat-link">Scout Agent Case Study →</a>
+          <div class="hstat-main">
+            <div class="hstat-num">£1M+</div>
+            <div class="hstat-label">Potential annual savings (forecast)</div>
+          </div>
+          <a href="case-studies/scout-agent.html" class="hstat-link">Scout Agent →</a>
         </div>
       </div>
     </div>
@@ -1099,8 +1192,8 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
     <div class="wrap">
       <div class="sec-head rv">
         <div>
-          <h2 class="h-section">Featured projects.</h2>
-          <p class="h-sub">The NLU upgrades, testing agents, reporting suites, webchat prototypes, and production GenAI systems I've shipped at Virgin Media O2 and easyfundraising.</p>
+          <h2 class="h-section">Featured projects</h2>
+          <p class="h-sub">Selected work from Virgin Media O2 and easyfundraising, covering AI development, customer experience and operational transformation.</p>
         </div>
       </div>
 
@@ -1109,18 +1202,15 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
 
         <!-- Card 1: easyfundraising GenAI & 5x Verification -->
         <article class="fp-card dark rv" data-build="easyfundraising-feat">
-          <span class="fp-tag">easyfundraising · Realised Impact</span>
-          <h3>GenAI launch &amp; 5× verification redesign</h3>
+          <span class="fp-tag">easyfundraising</span>
+          <h3>GenAI support launch &amp; 5× verification redesign</h3>
           <div class="fp-stats cols-3">
-            <div class="fp-stat"><b class="grn">80%</b><span>containment</span></div>
-            <div class="fp-stat"><b class="grn">£100k+</b><span>realised/yr</span></div>
-            <div class="fp-stat"><b>5×</b><span>verify pace</span></div>
+            <div class="fp-stat"><b class="grn">£100k+</b><span>annual savings delivered</span></div>
+            <div class="fp-stat"><b class="grn">80%</b><span>AI containment</span></div>
+            <div class="fp-stat"><b>5×</b><span>verification throughput</span></div>
           </div>
           <p class="fp-copy">
-            <strong>GenAI support:</strong> Built the public knowledge base from scratch and launched Zendesk Advanced AI with human-only auth guardrails, cutting FTE costs 25% via natural attrition and tripling team output.
-          </p>
-          <p class="fp-copy">
-            <strong>Separate ops redesign:</strong> Partnered with data and engineering to move good cause verification to a bulk human-in-the-loop workflow (~200 to ~1,000/day), eliminating Q4 paid overtime under one owner year-round.
+            Built the public knowledge base from scratch and launched Zendesk Advanced AI with human-only authentication guardrails, cutting FTE costs 25% via natural attrition and tripling team output. Separately, partnered with data and engineering to move good cause verification to a bulk workflow (~200 to ~1,000/day), eliminating Q4 paid overtime.
           </p>
           <a href="case-studies/easyfundraising.html" class="cs-link">Read Case Study →</a>
         </article>
@@ -1130,26 +1220,26 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
           <span class="fp-tag">Virgin Media · ~6M Chats/Yr</span>
           <h3>Smarter opening chat triage</h3>
           <div class="fp-stats">
-            <div class="fp-stat"><b>−20%</b><span>questions per chat</span></div>
-            <div class="fp-stat"><b>~85%</b><span>fewer stuck at start</span></div>
+            <div class="fp-stat"><b>−20%</b><span>fewer questions answered per chat</span></div>
+            <div class="fp-stat"><b>~85%</b><span>fewer customers stuck at the start</span></div>
           </div>
-          <div class="fp-subline">−5pp drop in abandonment · 4×+ reaching right payment flow</div>
+          <div class="fp-subline">5 percentage point reduction in chat abandonment · Over 4× more customers reaching the correct payment journey</div>
           <p class="fp-copy">
-            Analysed chats, wrote new Natural Language Understanding (NLU) training phrases, and tested accuracy to route customers straight from broad categories like <strong>faults</strong> to specific journeys like <strong>TV Error Codes</strong>. Following the Virgin Media results, I'm now leading the equivalent upgrade on O2.
+            Analysed customer chats, wrote new Natural Language Understanding (NLU) training phrases, and tested accuracy to route customers straight from broad categories like faults to specific journeys like TV Error Codes. Following the Virgin Media results, I am now leading the equivalent upgrade on O2.
           </p>
           <a href="case-studies/nlu-evaluation.html" class="cs-link">Read Case Study →</a>
         </article>
 
         <!-- Card 3: 5-Persona NLU & F1 Heatmap -->
         <article class="fp-card rv" data-build="heatmap">
-          <span class="fp-tag">Virgin Media O2 · NLU Evaluation</span>
+          <span class="fp-tag">Virgin Media O2 · Natural Language Understanding (NLU)</span>
           <h3>5-Persona NLU &amp; F1 Heatmap</h3>
           <div class="fp-stats">
-            <div class="fp-stat"><b>+20%</b><span>O2 intent matching</span></div>
-            <div class="fp-stat"><b>87% F1</b><span>O2 Priority FAQs</span></div>
+            <div class="fp-stat"><b>+20%</b><span>recognising customer intent (O2)</span></div>
+            <div class="fp-stat"><b>87% F1 score</b><span>O2 Priority FAQs average</span></div>
           </div>
           <p class="fp-copy">
-            Built two Gemini agents to stress-test our bots in AWS Workbench before release: one generates realistic test messages across <strong>5 customer personas</strong> mapped from 100k+ chats, and the second plots F1 accuracy scores plus an intent-clash heatmap so weak or overlapping topics stand out immediately.
+            Built two Gemini agents to stress-test our virtual assistant's Natural Language Understanding (NLU) in AWS Workbench before release. One generates realistic test queries across 5 customer personas mapped from 100k+ chats; the second plots F1 accuracy scores and an intent-clash heatmap so weak or overlapping topics stand out immediately.
           </p>
           <div class="hm-mini" aria-label="Interactive illustrative NLU F1 heatmap">
             <div class="hm-mini-row" id="hmGrid"></div>
@@ -1165,25 +1255,25 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
 
         <!-- Card 4: Dual-Brand Webchat Reporting Suite -->
         <article class="fp-card rv" data-build="cloudwatch">
-          <span class="fp-tag">Voice of Customer · 12M+ Chats/Yr</span>
+          <span class="fp-tag">Virgin Media O2 · 12M+ Chats/Yr</span>
           <h3>Dual-Brand Webchat Reporting Suite</h3>
           <p class="fp-copy">
-            Replaced manual AWS CloudWatch pulls with a custom query-writing agent covering <strong>12M+ annual VM and O2 chats</strong> alongside Qualtrics surveys, with no manual Logs Insights query syntax needed. Feeds daily Excel dashboards and interactive HTML monthly reviews used by Product Owners and the Head of Department to evaluate releases and set roadmap priorities, saving <strong>days every sprint</strong>.
+            Replaced manual AWS CloudWatch pulls with a custom query-writing agent covering 12M+ annual VM and O2 chats alongside Qualtrics surveys, with no manual Logs Insights query syntax needed. Feeds daily Excel dashboards and interactive HTML reviews used by Product Owners and leadership, saving days every sprint.
           </p>
           <div class="proc-horiz" aria-label="4-step reporting pipeline">
-            <div class="ph-step"><i>01</i><b>Query AI</b><span>Plain-English AWS Logs queries</span></div>
-            <div class="ph-step"><i>02</i><b>12M+ Logs</b><span>VM, O2 &amp; Qualtrics CSAT</span></div>
-            <div class="ph-step"><i>03</i><b>Excel Model</b><span>Intent drops &amp; fallbacks</span></div>
-            <div class="ph-step out"><i>04</i><b>PO Reviews</b><span>HTML decks &amp; roadmaps</span></div>
+            <div class="ph-step"><i>01</i><b>Query agent</b><span>Plain-English AWS queries</span></div>
+            <div class="ph-step"><i>02</i><b>Customer data</b><span>Virgin Media, O2 &amp; Qualtrics</span></div>
+            <div class="ph-step"><i>03</i><b>Reporting</b><span>Daily Excel &amp; HTML packs</span></div>
+            <div class="ph-step out"><i>04</i><b>Product decisions</b><span>Days saved every sprint</span></div>
           </div>
         </article>
 
         <!-- Card 5: Working A/B Webchat Prototypes -->
         <article class="fp-card rv" data-build="prototypes">
-          <span class="fp-tag">User Research · Google AI Studio + UserZoom</span>
+          <span class="fp-tag">Virgin Media O2 · Google AI Studio &amp; UserZoom</span>
           <h3>Working A/B Webchat Prototypes</h3>
           <p class="fp-copy">
-            Built working webchat prototypes in Google AI Studio and A/B tested them with Virgin Media broadband customers in UserZoom across surveys and order-balanced think-aloud interviews. The full-screen UI won a clear majority over plain chat bubbles (with a small share choosing neither), scored higher on ease of use and visual appeal, shaped pre-build fixes, and backed the business case now <strong>in build</strong>.
+            Built working webchat prototypes in Google AI Studio and A/B tested them with Virgin Media broadband customers in UserZoom across surveys and order-balanced think-aloud interviews. The full-screen UI won a clear majority over plain chat bubbles, shaped pre-build fixes, and backed the business case now in build.
           </p>
           <div class="proto-stage" aria-label="Side-by-side Variant A vs Variant B prototype comparison">
             <div class="mini-phone">
@@ -1871,12 +1961,12 @@ function corpus(){
     text = (text || '').replace(/[●•]/g, '').replace(/\s+/g, ' ').trim();
     if (text.length > 3 && !U.some(u => u.text === text)) U.push({ text, src, el });
   };
-  add(`Josh Lloyd - Applied AI & Transformation Lead. ${END(T($1('.hero h1')))} ${END(T($1('.hero-intro p')))}`, 'Overview', $1('.hero'));
+  add(`Josh Lloyd - Applied AI & Transformation Lead. ${END(T($1('.hero h1')))} ${END(T($1('.hero-copy p')))}`, 'Overview', $1('.hero'));
   const fb = $1('.flagship-build');
   if (fb) add(`${T($1('h2,h3', fb))}: ${T($1('.fb-desc', fb))} 14-step 12-agent workflow: read-only SharePoint JSON ingest, 4 specialist audits, red-team evidence and anti-double-counting QA, AI commercial maths sanity check, executive HTML dashboard, human-in-the-loop PO gate, and ticket-ready AWS Connect developer specs.`, 'AI Builds', fb);
   $all('.fp-card').forEach(b => add(`${T($1('.fp-tag', b))} - ${T($1('h3', b))}: ${$all('.fp-copy', b).map(p => T(p)).join(' ')}`, 'AI Builds', b));
   $all('.play-card').forEach(p => add(`${T($1('.b-tag', p))} - ${T($1('h3', p))}: ${T($1('p', p))} ${$all('li', p).map(li => T(li)).join(' ')}`, 'AI Builds', p));
-  $all('.hero-stats .hstat').forEach(c => add(`${T($1('.hstat-num', c))} ${T($1('.hstat-label', c))} (${T($1('.hstat-meta', c))})`, 'Impact', c));
+  $all('.hero-stats .hstat').forEach(c => add(`${T($1('.hstat-num', c))} ${T($1('.hstat-label', c))}`, 'Impact', c));
   $all('.exp-card').forEach(g => {
     const co = T($1('.exp-co', g)), ti = T($1('h3', g)), meta = T($1('.exp-meta', g));
     add(`${ti} at ${co} (${meta}). ${T($1('.exp-lead', g))}`, 'Experience', g);
@@ -2178,7 +2268,7 @@ function impactCarousel(){
     <small>Headline Outcomes · Realised First</small>
     <b class="rt">Commercial &amp; Operational Impact</b>
     <div class="tg-stats">
-      ${kpis.map((k, idx) => `<div class="tg-tile"><b${idx === 0 ? ' class="grn"' : ''}>${esc(T($1('.hstat-num', k)))}</b><span>${esc(T($1('.hstat-label', k)))} (${esc(T($1('.hstat-meta', k)))})</span></div>`).join('')}
+      ${kpis.map((k, idx) => `<div class="tg-tile"><b${idx === 0 ? ' class="grn"' : ''}>${esc(T($1('.hstat-num', k)))}</b><span>${esc(T($1('.hstat-label', k)))}</span></div>`).join('')}
       <div class="tg-tile"><b class="grn">5×</b><span>Cause verification throughput (easyfundraising)</span></div>
     </div>
     <p class="rl">Realised £100k+/yr &amp; 80% containment at easyfundraising, 20% fewer questions per chat across ~6M VM chats/yr, and £1M+/yr forecast opportunity (not yet realised) from Scout Agent at VMO2.</p>
