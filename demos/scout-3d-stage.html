@@ -206,11 +206,12 @@ html,body{width:100%;height:100%;overflow:hidden;background:#05070D;font-family:
 @media(max-width:640px){
   .theater{display:flex;flex-direction:column}
   .hud-top{
-    position:static;flex:none;pointer-events:auto;flex-wrap:nowrap;
+    position:static;flex:none;pointer-events:auto;flex-wrap:wrap;gap:6px 10px;
     padding:9px 12px;background:#090D18;border-bottom:1px solid rgba(255,255,255,.08);
   }
-  .step-badge{padding:5px 10px;font-size:10px;min-width:0;overflow:hidden}
-  .step-badge span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .step-badge{padding:5px 10px;font-size:10px;min-width:0;max-width:100%;border-radius:12px}
+  .step-badge i{flex:none}
+  .step-badge span{white-space:normal;line-height:1.3}
   .hbtn{padding:5px 10px;font-size:11px;white-space:nowrap;flex:none}
   .stage-viewport{flex:1;min-height:0;height:auto}
   .hud-bot{
@@ -225,7 +226,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#05070D;font-family:
   .gem-badge{font-size:9.5px;padding:4px 10px;margin-bottom:8px}
   .gem-box{padding:13px 14px;border-radius:16px}
   .gem-input-row{padding:10px 12px;min-height:44px}
-  .gem-text{font-size:13.5px}
+  .gem-text{font-size:13.5px;white-space:normal;line-height:1.4}
   .gem-foot{margin-top:10px;justify-content:center}
   .gem-meta{display:none}
   .start-btn{padding:9px 16px;font-size:12.5px}
