@@ -320,72 +320,113 @@ section.scout-band{
 .proc-step > div > span{display:block;font-size:12px;color:var(--muted);margin-top:2px;line-height:1.38}
 .proc-step.out > div > span{color:#B8BCC6}
 
-/* FEATURED PROJECTS: Full-Width easyfundraising Pill + 2x2 Grid */
+/* FEATURED PROJECTS: Full-Width easyfundraising Banner + 2x2 Visual Grid */
 .fp-grid-2x2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
 .fp-card{
-  background:var(--surface);border:1px solid rgba(19,20,23,.10);
-  border-radius:var(--radius-lg);padding:24px 24px 22px;box-shadow:0 4px 16px rgba(15,23,42,.03);
-  display:flex;flex-direction:column;gap:12px;
+  background:var(--surface);border:1px solid rgba(19,20,23,.09);
+  border-radius:18px;padding:26px 26px 24px;box-shadow:0 2px 10px rgba(15,23,42,.03);
+  display:flex;flex-direction:column;gap:14px;
 }
 .fp-card.dark{
   background:#11141C;
   color:#F3F4F6;border-color:rgba(255,255,255,.09);box-shadow:0 12px 30px rgba(7,12,24,.18);
 }
 .fp-card.fp-wide{
-  display:grid;grid-template-columns:1.25fr 0.85fr;gap:36px;align-items:center;
-  padding:30px 32px;
+  position:relative;
+  display:grid;grid-template-columns:1.28fr 0.92fr;gap:36px;align-items:center;
+  padding:28px 32px;
 }
-.fp-wide-l{display:flex;flex-direction:column;gap:10px}
-.fp-card.fp-wide h3{font-size:clamp(23px,2.4vw,28px)}
-.fp-card.fp-wide .fp-copy{font-size:15px;line-height:1.58;max-width:64ch}
-.fp-card.fp-wide .cs-link{margin-top:6px;padding-top:0;border-top:none}
-.fp-card.fp-wide .fp-stats{padding:18px 0}
-.fp-card.fp-wide .fp-stat b{font-size:clamp(26px,2.4vw,32px)}
-.fp-card.fp-wide .fp-stat span{font-size:12.5px;margin-top:5px}
-.fp-card .fp-tag{
-  font-size:12px;font-weight:600;color:var(--cobalt);display:block;
-}
-.fp-card.dark .fp-tag{color:#34D399}
-.fp-card h3{font-family:var(--serif);font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.18;color:var(--ink)}
-.fp-card.dark h3{color:#fff}
-.fp-stats{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;
-  padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-}
-.fp-card.dark .fp-stats{border-color:rgba(255,255,255,.11)}
-.fp-stats.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.fp-stat{padding:0 12px 0 0}
-.fp-stat + .fp-stat{padding-left:12px;border-left:1px solid var(--line)}
-.fp-card.dark .fp-stat + .fp-stat{border-left-color:rgba(255,255,255,.11)}
-.fp-stat b{display:block;font-family:var(--serif);font-size:22px;font-weight:700;letter-spacing:-.03em;line-height:1.08;color:var(--ink)}
-.fp-card.dark .fp-stat b{color:#fff}
-.fp-card.dark .fp-stat b.grn{color:#34D399}
-.fp-stat span{display:block;font-size:11.5px;font-weight:500;color:var(--muted);margin-top:3px;line-height:1.25}
-.fp-card.dark .fp-stat span{color:#A1A6B2}
-.fp-subline{
-  font-size:12px;font-weight:500;color:var(--muted);line-height:1.35;margin-top:-4px;
-}
-.fp-copy{font-size:13.5px;color:var(--ink-2);line-height:1.54}
-.fp-card.dark .fp-copy{color:#CBD5E1}
-.fp-copy strong{color:var(--ink)}
-.fp-card.dark .fp-copy strong{color:#fff}
-.fp-copy + .fp-copy{margin-top:-4px}
-.fp-card .cs-link{margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
-.fp-card.dark .cs-link{color:#93C5FD;border-top-color:rgba(255,255,255,.11)}
-.fp-card.dark .cs-link:hover{color:#BFDBFE}
+.fp-card.fp-wide .fp-co{position:absolute;top:22px;right:32px;color:#34D399}
+.fp-wide-l{display:flex;flex-direction:column;gap:8px}
+.fp-card.fp-wide h3{font-size:clamp(22px,2.3vw,26px);font-weight:700}
+.fp-card.fp-wide .fp-copy{font-size:14.5px;line-height:1.52;max-width:58ch;color:#CBD5E1}
+.fp-card.fp-wide .cs-link{margin-top:4px;padding-top:0;border-top:none;font-size:13.5px}
+.fp-wide-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.fp-wide-stats .fp-stat{padding:0;border:none}
+.fp-wide-stats .fp-stat b{display:block;font-size:clamp(28px,2.7vw,36px);font-weight:800;letter-spacing:-.035em;line-height:1.04;color:#fff}
+.fp-wide-stats .fp-stat b.grn{color:#34D399}
+.fp-wide-stats .fp-stat span{display:block;font-size:12.5px;color:#94A3B8;margin-top:6px;line-height:1.3}
 
-/* Compact Interactive 4-Tile F1 Heatmap Bar */
-.hm-mini{padding-top:10px;border-top:1px solid var(--line)}
-.hm-mini-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.hm-mini-cell{
-  border:none;border-radius:8px;padding:7px 4px;cursor:pointer;text-align:center;
-  font-family:var(--mono);font-size:12px;font-weight:700;transition:transform .12s,box-shadow .12s;
+.fp-card .fp-tag{font-size:12.5px;font-weight:600;color:var(--cobalt);display:block}
+.fp-card.dark .fp-tag{color:#34D399}
+.fp-head-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.fp-co{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap;flex-shrink:0}
+.fp-card h3{font-family:var(--sans);font-size:21px;font-weight:700;letter-spacing:-.02em;line-height:1.2;color:var(--ink);margin:0}
+.fp-card.dark h3{color:#fff}
+
+/* Compact visual box at top of each 2x2 card */
+.fp-viz-box{
+  background:#F6F7F9;border-radius:12px;padding:15px 16px;
+  display:flex;flex-direction:column;justify-content:center;gap:10px;min-height:92px;
 }
-.hm-mini-cell:hover{transform:translateY(-1px)}
-.hm-mini-cell.sel{box-shadow:0 0 0 2px var(--ink)}
-.hm-mini-cell small{display:block;font-size:9px;font-weight:500;opacity:.85;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hm-mini-ro{font-size:11.5px;color:var(--ink-2);margin-top:8px;line-height:1.38;min-height:30px}
-.hm-mini-ro b{color:var(--ink)}
+.fp-viz-lbl{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748B}
+
+/* Triage Before/After bars */
+.tri-row{display:grid;grid-template-columns:46px 1fr;align-items:center;gap:10px;font-size:12px;color:var(--ink-2)}
+.tri-track{display:flex;align-items:center;gap:8px}
+.tri-bar{height:11px;border-radius:980px;display:block}
+.tri-bar.before{width:96%;background:#F59E0B}
+.tri-bar.after{width:16%;background:#2563EB}
+.tri-after-lbl{font-size:12px;font-weight:600;color:var(--cobalt);white-space:nowrap}
+
+/* Open blue metrics under Row 1 visuals */
+.fp-blue-metrics{display:flex;gap:34px;flex-wrap:wrap;padding-top:2px}
+.fp-bm b{display:block;font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1.06;color:var(--cobalt)}
+.fp-bm span{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+
+/* Compact 4-tile F1 Heatmap inside visual box */
+.hm-mini-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.hm-mini-cell{
+  border:1.5px solid transparent;border-radius:8px;padding:8px 6px;cursor:pointer;text-align:center;
+  font-family:var(--mono);font-size:12.5px;font-weight:700;transition:opacity .12s;
+}
+.hm-mini-cell.hm-hi{background:#DCFCE7;color:#14532D}
+.hm-mini-cell.hm-mid{background:#FEF3C7;color:#78350F}
+.hm-mini-cell.hm-lo{background:#FEE2E2;color:#991B1B;border-color:#DC2626}
+.hm-mini-cell.sel{border-color:#DC2626;box-shadow:0 0 0 1px rgba(220,38,38,.2)}
+.hm-mini-cell.hm-hi.sel{border-color:#15803D;box-shadow:0 0 0 1px rgba(21,128,61,.2)}
+.hm-mini-cell.hm-mid.sel{border-color:#B45309;box-shadow:0 0 0 1px rgba(180,83,9,.2)}
+.hm-mini-cell small{display:block;font-family:var(--sans);font-size:11px;font-weight:500;opacity:.9;margin-top:1px}
+.hm-mini-ro{font-size:12px;color:var(--muted);line-height:1.35}
+.hm-mini-ro b{color:var(--ink);font-weight:600}
+
+/* Horizontal 4-box Reporting Flow inside visual box */
+.rep-strip{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:center;gap:6px}
+.rep-box{
+  background:#fff;border:1px solid #E5E7EB;border-radius:8px;padding:9px 10px;
+  font-size:11.5px;line-height:1.3;color:var(--muted);
+}
+.rep-box b{display:block;font-size:11.5px;font-weight:700;color:var(--ink)}
+.rep-box.ai{border-color:var(--cobalt);background:rgba(37,99,235,.06);color:var(--cobalt)}
+.rep-box.ai b{color:var(--cobalt)}
+.rep-box.dark{background:#11141C;border-color:#11141C;color:#E2E8F0}
+.rep-box.dark b{color:#fff}
+.rep-arr{font-size:13px;color:var(--cobalt);font-weight:700;text-align:center}
+
+/* Compact A/B Prototype Preview inside visual box */
+.ab-strip{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
+.ab-mini{
+  border-radius:10px;overflow:hidden;border:1px solid #E5E7EB;background:#fff;
+  padding:8px 10px;display:flex;flex-direction:column;gap:6px;
+}
+.ab-mini.won{background:#1B0628;border-color:#1B0628;color:#fff}
+.ab-mini-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:8.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#64748B}
+.ab-mini.won .ab-mini-top{color:#D8B4FE}
+.ab-won-pill{background:#10B981;color:#064E3B;font-weight:800;padding:2px 6px;border-radius:4px;font-size:8px}
+.ab-bub-u{align-self:flex-end;background:#11141C;color:#fff;font-size:9.5px;padding:4px 8px;border-radius:980px;font-weight:500}
+.ab-bub-b{align-self:flex-start;background:#F1F5F9;color:#334155;font-size:9.5px;padding:4px 8px;border-radius:8px}
+.ab-hero-num{text-align:center;font-size:19px;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-top:2px}
+.ab-cta-pill{background:#fff;color:#11141C;text-align:center;font-size:9.5px;font-weight:700;padding:4px 8px;border-radius:980px;margin-top:auto}
+
+/* Structured Problem / Build / Result copy */
+.fp-copy{font-size:14px;color:var(--ink-2);line-height:1.55}
+.fp-pbr{display:flex;flex-direction:column;gap:8px}
+.fp-pbr p{font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.fp-pbr strong{color:var(--ink);font-weight:700}
+.fp-card .cs-link{margin-top:auto;padding-top:4px;font-size:13.5px;font-weight:600;color:var(--cobalt);display:inline-flex;align-items:center;gap:4px}
+.fp-card .cs-link:hover{color:var(--cobalt-h);text-decoration:underline}
+.fp-card.dark .cs-link{color:#93C5FD}
+.fp-card.dark .cs-link:hover{color:#DBEAFE}
 
 /* Compact Top-to-Bottom Reporting Data Flow Diagram */
 .df-wrap{margin-top:0;flex:1;display:flex;flex-direction:column;align-items:stretch;gap:0;padding-top:12px}
@@ -974,6 +1015,7 @@ body.twin-open .fab{opacity:0;pointer-events:none}
 @media(max-width:980px){
   .fb-top,.builds-grid,.contact-grid,.proto-card,.exp-play-grid,.think-grid,.ef-feat-grid,.think-story,.fp-grid-2x2,.fp-card.fp-wide{grid-template-columns:1fr}
   .fp-card.fp-wide{gap:20px;padding:24px}
+  .fp-card.fp-wide .fp-co{position:static;margin-bottom:-4px}
   .hero{padding:20px 0 0}
   .hero .hero-bound{display:flex;flex-direction:column;padding-bottom:0}
   .hero-stage{
@@ -1070,6 +1112,9 @@ body.twin-open .fab{opacity:0;pointer-events:none}
   .fp-stats.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
   .fp-stats.cols-3 .fp-stat{padding:9px 7px}
   .fp-stats.cols-3 .fp-stat b{font-size:17.5px}
+  .ab-strip{grid-template-columns:1fr}
+  .rep-strip{grid-template-columns:1fr 1fr;gap:8px}
+  .rep-arr{display:none}
   .fp-card{padding:20px 18px}
   .exp-list{padding-left:20px}
   .exp-list::before{left:5px}
@@ -1223,18 +1268,18 @@ body.twin-open .fab{opacity:0;pointer-events:none}
 
       <!-- Full-Width Featured Pill: easyfundraising -->
       <article class="fp-card dark fp-wide rv" data-build="easyfundraising-feat">
+        <span class="fp-co">easyfundraising</span>
         <div class="fp-wide-l">
-          <span class="fp-tag">easyfundraising</span>
           <h3>GenAI support launch &amp; 5× verification redesign</h3>
           <p class="fp-copy">
-            Built the public knowledge base from scratch and launched Zendesk Advanced AI with human-only authentication guardrails, cutting FTE costs 25% via natural attrition and tripling team output. Separately, partnered with data and engineering to move good cause verification to a bulk workflow (~200 to ~1,000/day), eliminating Q4 paid overtime.
+            Launched Zendesk AI support with human-only authentication, and rebuilt cause verification to handle 5× the volume.
           </p>
-          <a href="case-studies/easyfundraising.html" class="cs-link">Read Case Study →</a>
+          <a href="case-studies/easyfundraising.html" class="cs-link">Read case study →</a>
         </div>
-        <div class="fp-stats cols-3">
-          <div class="fp-stat"><b class="grn">£100k+</b><span>annual savings delivered</span></div>
+        <div class="fp-wide-stats">
+          <div class="fp-stat"><b class="grn">£100k+</b><span>annual savings</span></div>
           <div class="fp-stat"><b class="grn">80%</b><span>AI containment</span></div>
-          <div class="fp-stat"><b>5×</b><span>verification throughput</span></div>
+          <div class="fp-stat"><b>5×</b><span>good causes validated daily</span></div>
         </div>
       </article>
 
@@ -1243,96 +1288,93 @@ body.twin-open .fab{opacity:0;pointer-events:none}
 
         <!-- Card 1: VM Opening Triage -->
         <article class="fp-card rv" data-build="l3-nlu">
-          <span class="fp-tag">Virgin Media · ~6M Chats/Yr</span>
-          <h3>Smarter opening chat triage</h3>
-          <div class="fp-stats">
-            <div class="fp-stat"><b>−20%</b><span>fewer questions answered per chat</span></div>
-            <div class="fp-stat"><b>~85%</b><span>fewer customers stuck at the start</span></div>
+          <div class="fp-head-row">
+            <h3>Smarter opening chat triage</h3>
+            <span class="fp-co">Virgin Media O2</span>
           </div>
-          <div class="fp-subline">5 percentage point reduction in chat abandonment · Over 4× more customers reaching the correct payment journey</div>
+          <div class="fp-viz-box" aria-label="Before and after comparison showing roughly 85% fewer customers stuck at the start">
+            <span class="fp-viz-lbl">Customers stuck at the start</span>
+            <div class="tri-row"><span>Before</span><div class="tri-track"><span class="tri-bar before"></span></div></div>
+            <div class="tri-row"><span>After</span><div class="tri-track"><span class="tri-bar after"></span><span class="tri-after-lbl">~85% fewer</span></div></div>
+          </div>
+          <div class="fp-blue-metrics">
+            <div class="fp-bm"><b>−20%</b><span>questions per chat</span></div>
+            <div class="fp-bm"><b>4×</b><span>more reach the payment journey</span></div>
+          </div>
           <p class="fp-copy">
-            Analysed customer chats, wrote new Natural Language Understanding (NLU) training phrases, and tested accuracy to route customers straight from broad categories like faults to specific journeys like TV Error Codes. Following the Virgin Media results, I am now leading the equivalent upgrade on O2.
+            Rewrote opening-chat NLU so customers land in the right journey first time. Now leading the same upgrade on O2.
           </p>
-          <a href="case-studies/opening-triage.html" class="cs-link">Read Case Study →</a>
+          <a href="case-studies/opening-triage.html" class="cs-link">Read case study →</a>
         </article>
 
         <!-- Card 2: 5-Persona NLU & F1 Heatmap -->
         <article class="fp-card rv" data-build="heatmap">
-          <span class="fp-tag">Virgin Media O2 · Natural Language Understanding (NLU)</span>
-          <h3>5-Persona NLU &amp; F1 Heatmap</h3>
-          <div class="fp-stats">
-            <div class="fp-stat"><b>+20%</b><span>recognising customer intent (O2)</span></div>
-            <div class="fp-stat"><b>87% F1 score</b><span>O2 Priority FAQs average</span></div>
+          <div class="fp-head-row">
+            <h3>5-Persona NLU &amp; F1 heatmap</h3>
+            <span class="fp-co">Virgin Media O2</span>
+          </div>
+          <div class="fp-viz-box" aria-label="Interactive illustrative NLU F1 heatmap">
+            <div class="hm-mini-row" id="hmGrid"></div>
+            <div class="hm-mini-ro" id="hmReadout" aria-live="polite">Weak intent flagged before release: <b>Broadband_Fault</b></div>
+          </div>
+          <div class="fp-blue-metrics">
+            <div class="fp-bm"><b>+20%</b><span>intent recognition (O2)</span></div>
+            <div class="fp-bm"><b>87%</b><span>F1 on O2 priority FAQs</span></div>
           </div>
           <p class="fp-copy">
-            Built two Gemini agents to stress-test our virtual assistant's Natural Language Understanding (NLU) in AWS Workbench before release. One generates realistic test queries across 5 customer personas mapped from 100k+ chats; the second plots F1 accuracy scores and an intent-clash heatmap so weak or overlapping topics stand out immediately.
+            Two Gemini agents stress-test the bot with 5 customer personas and plot F1 scores to flag weak intents.
           </p>
-          <a href="case-studies/nlu-evaluation.html" class="cs-link">Read Case Study →</a>
+          <a href="case-studies/nlu-evaluation.html" class="cs-link">Read case study →</a>
         </article>
 
         <!-- Card 3: Dual-Brand Webchat Reporting Suite -->
         <article class="fp-card rv" data-build="cloudwatch">
-          <span class="fp-tag">Virgin Media O2 · 12M+ Chats/Yr</span>
-          <h3>Dual-Brand Webchat Reporting Suite</h3>
-          <p class="fp-copy">
-            Replaced manual AWS CloudWatch pulls with a custom query-writing agent covering 12M+ annual VM and O2 chats alongside Qualtrics surveys, with no manual Logs Insights query syntax needed. Feeds daily Excel dashboards and interactive HTML reviews used by Product Owners and leadership, saving days every sprint.
-          </p>
-          <div class="df-wrap" aria-label="Reporting data flow from AWS CloudWatch and Qualtrics through the AI query agent to daily Excel dashboards, HTML reports, and Product Owners">
-            <div class="df-pair">
-              <div class="df-node"><b>AWS CloudWatch</b><span>Virgin Media &amp; O2 chat logs</span></div>
-              <div class="df-node"><b>Qualtrics</b><span>Customer survey data</span></div>
+          <div class="fp-head-row">
+            <h3>Dual-brand webchat reporting suite</h3>
+            <span class="fp-co">Virgin Media O2</span>
+          </div>
+          <div class="fp-viz-box" aria-label="Reporting workflow from CloudWatch and Qualtrics through AI query agent to dashboards and leadership">
+            <div class="rep-strip">
+              <div class="rep-box"><b>CloudWatch</b>+ Qualtrics</div>
+              <span class="rep-arr" aria-hidden="true">→</span>
+              <div class="rep-box ai"><b>AI query agent</b>plain English</div>
+              <span class="rep-arr" aria-hidden="true">→</span>
+              <div class="rep-box"><b>Dashboards</b>+ HTML reports</div>
+              <span class="rep-arr" aria-hidden="true">→</span>
+              <div class="rep-box dark"><b>POs &amp;</b>leadership</div>
             </div>
-            <div class="df-conn" aria-hidden="true"></div>
-            <div class="df-node ai">
-              <b>AI query agent</b>
-              <span>Plain-English query generation &amp; data extraction</span>
-            </div>
-            <div class="df-conn ai-out" aria-hidden="true"></div>
-            <div class="df-pair">
-              <div class="df-node"><b>Daily Excel dashboards</b><span>Ongoing performance tracking</span></div>
-              <div class="df-node"><b>Interactive HTML reports</b><span>Monthly review packs</span></div>
-            </div>
-            <div class="df-conn" aria-hidden="true"></div>
-            <div class="df-node aud">
-              <b>Product Owners &amp; leadership</b>
-              <em>Days saved every sprint</em>
-            </div>
+          </div>
+          <div class="fp-pbr">
+            <p><strong>Problem:</strong> Data on 12M+ Virgin Media and O2 chats a year sat in AWS CloudWatch, and every report needed hand-written Logs Insights queries.</p>
+            <p><strong>Build:</strong> A custom agent that writes the queries from plain-English questions and joins chat logs with Qualtrics survey data.</p>
+            <p><strong>Result:</strong> Daily Excel dashboards and interactive monthly HTML reviews that Product Owners and the Head of Department use to evaluate releases and set roadmap priorities, saving days every sprint.</p>
           </div>
         </article>
 
-        <!-- Card 5: Working A/B Webchat Prototypes -->
+        <!-- Card 4: Working A/B Webchat Prototypes -->
         <article class="fp-card rv" data-build="prototypes">
-          <span class="fp-tag">Virgin Media O2 · Google AI Studio &amp; UserZoom</span>
-          <h3>Working A/B Webchat Prototypes</h3>
-          <p class="fp-copy">
-            Built working webchat prototypes in Google AI Studio and A/B tested them with Virgin Media broadband customers in UserZoom across surveys and order-balanced think-aloud interviews. The full-screen UI won a clear majority over plain chat bubbles, shaped pre-build fixes, and backed the business case now in build.
-          </p>
-          <div class="proto-stage" aria-label="Side-by-side Variant A vs Variant B prototype comparison">
-            <div class="mini-phone">
-              <div class="mp-tag"><span>Variant A · Baseline</span></div>
-              <div class="mp-chat-a">
-                <div class="mp-bub u">What's my latest bill?</div>
-                <div class="mp-bub b">Your latest bill is £70.00, collected via direct debit on 28th May 2026.</div>
-                <div class="mp-bub b">Reply "help" or type a question below to continue.</div>
+          <div class="fp-head-row">
+            <h3>Working A/B webchat prototypes</h3>
+            <span class="fp-co">Virgin Media O2</span>
+          </div>
+          <div class="fp-viz-box" aria-label="Side-by-side Variant A baseline vs Variant B AI Studio prototype">
+            <div class="ab-strip">
+              <div class="ab-mini">
+                <div class="ab-mini-top"><span>Variant A · Baseline</span></div>
+                <span class="ab-bub-u">What's my latest bill?</span>
+                <span class="ab-bub-b">Your latest bill is £70.00...</span>
               </div>
-              <div class="mp-foot-a">Plain text bubbles</div>
-            </div>
-
-            <div class="mini-phone var-b">
-              <div class="mp-tag"><span>Variant B · AI Studio</span><em>In build ✓</em></div>
-              <div class="mp-chat-b">
-                <div class="mp-hero-b">
-                  <div class="b-big">£70.00</div>
-                  <div class="b-sub">Collected via direct debit on 28th May 2026.</div>
-                </div>
-                <div class="mp-card-b">
-                  <p>Does that all make sense?</p>
-                  <span class="mp-pill-b pri">Yes, all good</span>
-                  <span class="mp-pill-b">I don't understand</span>
-                </div>
-                <div class="mp-input-b"><span>Type a message…</span><i>↑</i></div>
+              <div class="ab-mini won">
+                <div class="ab-mini-top"><span>Variant B · AI Studio</span><span class="ab-won-pill">WON</span></div>
+                <div class="ab-hero-num">£70.00</div>
+                <span class="ab-cta-pill">Yes, all good</span>
               </div>
             </div>
+          </div>
+          <div class="fp-pbr">
+            <p><strong>Question:</strong> Would a full-screen chat UI serve customers better than the current plain text bubbles?</p>
+            <p><strong>Build:</strong> Working prototypes of both versions in Google AI Studio, tested with Virgin Media broadband customers in UserZoom through surveys and think-aloud interviews where each customer tried both.</p>
+            <p><strong>Result:</strong> The full-screen UI won a clear majority, the sessions shaped fixes before build, and the findings backed the business case for the version now in development.</p>
           </div>
         </article>
 
@@ -1850,7 +1892,7 @@ if (scout3dEl) {
 const HM_DATA = [
   { intent: 'Payment_Date', label: 'Payment', f1: 0.92, note: 'Clean intent separation; ready for self-serve deep link.' },
   { intent: 'Bill_Breakdown', label: 'Billing', f1: 0.83, note: 'Moderate recall dip; overlaps with Direct_Debit.' },
-  { intent: 'Broadband_Fault', label: 'Faults', f1: 0.64, note: 'Priority fix: high false negatives pushing users to fallback.' },
+  { intent: 'Broadband_Fault', label: 'Faults', f1: 0.64, note: 'Weak intent flagged before release: Broadband_Fault' },
   { intent: 'Paperless_Switch', label: 'Paperless', f1: 0.94, note: 'Strong recognition accuracy across all 5 personas.' }
 ];
 (function buildHeatmap(){
@@ -1863,11 +1905,15 @@ const HM_DATA = [
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'hm-mini-cell ' + cls(row.f1);
+    b.setAttribute('aria-pressed', 'false');
     b.innerHTML = `${row.f1.toFixed(2)}<small>${row.label}</small>`;
     const show = () => {
-      grid.querySelectorAll('.hm-mini-cell').forEach(c => c.classList.remove('sel'));
+      grid.querySelectorAll('.hm-mini-cell').forEach(c => { c.classList.remove('sel'); c.setAttribute('aria-pressed', 'false'); });
       b.classList.add('sel');
-      ro.innerHTML = `<b>${row.intent}</b> (F1 ${row.f1.toFixed(2)}) · ${row.note}`;
+      b.setAttribute('aria-pressed', 'true');
+      ro.innerHTML = row.intent === 'Broadband_Fault'
+        ? `Weak intent flagged before release: <b>${row.intent}</b>`
+        : `<b>${row.intent}</b> (F1 ${row.f1.toFixed(2)}) · ${row.note}`;
     };
     b.addEventListener('click', show);
     if (row.intent === 'Broadband_Fault') defaultBtn = show;
