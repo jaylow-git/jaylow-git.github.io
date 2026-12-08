@@ -320,9 +320,8 @@ section.scout-band{
 .proc-step > div > span{display:block;font-size:12px;color:var(--muted);margin-top:2px;line-height:1.38}
 .proc-step.out > div > span{color:#B8BCC6}
 
-/* COMPACT FEATURED PROJECTS (OPTION B: 3-COL CASE STUDIES + 2-COL VISUALS) */
-.fp-row-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.fp-row-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+/* FEATURED PROJECTS: Full-Width easyfundraising Pill + 2x2 Grid */
+.fp-grid-2x2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
 .fp-card{
   background:var(--surface);border:1px solid rgba(19,20,23,.10);
   border-radius:var(--radius-lg);padding:24px 24px 22px;box-shadow:0 4px 16px rgba(15,23,42,.03);
@@ -332,6 +331,17 @@ section.scout-band{
   background:#11141C;
   color:#F3F4F6;border-color:rgba(255,255,255,.09);box-shadow:0 12px 30px rgba(7,12,24,.18);
 }
+.fp-card.fp-wide{
+  display:grid;grid-template-columns:1.25fr 0.85fr;gap:36px;align-items:center;
+  padding:30px 32px;
+}
+.fp-wide-l{display:flex;flex-direction:column;gap:10px}
+.fp-card.fp-wide h3{font-size:clamp(23px,2.4vw,28px)}
+.fp-card.fp-wide .fp-copy{font-size:15px;line-height:1.58;max-width:64ch}
+.fp-card.fp-wide .cs-link{margin-top:6px;padding-top:0;border-top:none}
+.fp-card.fp-wide .fp-stats{padding:18px 0}
+.fp-card.fp-wide .fp-stat b{font-size:clamp(26px,2.4vw,32px)}
+.fp-card.fp-wide .fp-stat span{font-size:12.5px;margin-top:5px}
 .fp-card .fp-tag{
   font-size:12px;font-weight:600;color:var(--cobalt);display:block;
 }
@@ -962,7 +972,8 @@ body.twin-open .fab{opacity:0;pointer-events:none}
   .hero-visual{right:-110px;width:600px;padding-right:110px;height:86%}
 }
 @media(max-width:980px){
-  .fb-top,.builds-grid,.contact-grid,.proto-card,.exp-play-grid,.think-grid,.ef-feat-grid,.think-story,.fp-row-3,.fp-row-2{grid-template-columns:1fr}
+  .fb-top,.builds-grid,.contact-grid,.proto-card,.exp-play-grid,.think-grid,.ef-feat-grid,.think-story,.fp-grid-2x2,.fp-card.fp-wide{grid-template-columns:1fr}
+  .fp-card.fp-wide{gap:20px;padding:24px}
   .hero{padding:20px 0 0}
   .hero .hero-bound{display:flex;flex-direction:column;padding-bottom:0}
   .hero-stage{
@@ -1210,25 +1221,27 @@ body.twin-open .fab{opacity:0;pointer-events:none}
         </div>
       </div>
 
-      <!-- Row 1: 3 Compact Case Study Cards -->
-      <div class="fp-row-3">
-
-        <!-- Card 1: easyfundraising GenAI & 5x Verification -->
-        <article class="fp-card dark rv" data-build="easyfundraising-feat">
+      <!-- Full-Width Featured Pill: easyfundraising -->
+      <article class="fp-card dark fp-wide rv" data-build="easyfundraising-feat">
+        <div class="fp-wide-l">
           <span class="fp-tag">easyfundraising</span>
           <h3>GenAI support launch &amp; 5× verification redesign</h3>
-          <div class="fp-stats cols-3">
-            <div class="fp-stat"><b class="grn">£100k+</b><span>annual savings delivered</span></div>
-            <div class="fp-stat"><b class="grn">80%</b><span>AI containment</span></div>
-            <div class="fp-stat"><b>5×</b><span>verification throughput</span></div>
-          </div>
           <p class="fp-copy">
             Built the public knowledge base from scratch and launched Zendesk Advanced AI with human-only authentication guardrails, cutting FTE costs 25% via natural attrition and tripling team output. Separately, partnered with data and engineering to move good cause verification to a bulk workflow (~200 to ~1,000/day), eliminating Q4 paid overtime.
           </p>
           <a href="case-studies/easyfundraising.html" class="cs-link">Read Case Study →</a>
-        </article>
+        </div>
+        <div class="fp-stats cols-3">
+          <div class="fp-stat"><b class="grn">£100k+</b><span>annual savings delivered</span></div>
+          <div class="fp-stat"><b class="grn">80%</b><span>AI containment</span></div>
+          <div class="fp-stat"><b>5×</b><span>verification throughput</span></div>
+        </div>
+      </article>
 
-        <!-- Card 2: VM Opening Triage -->
+      <!-- 2x2 Grid of Remaining 4 Pills -->
+      <div class="fp-grid-2x2">
+
+        <!-- Card 1: VM Opening Triage -->
         <article class="fp-card rv" data-build="l3-nlu">
           <span class="fp-tag">Virgin Media · ~6M Chats/Yr</span>
           <h3>Smarter opening chat triage</h3>
@@ -1240,10 +1253,10 @@ body.twin-open .fab{opacity:0;pointer-events:none}
           <p class="fp-copy">
             Analysed customer chats, wrote new Natural Language Understanding (NLU) training phrases, and tested accuracy to route customers straight from broad categories like faults to specific journeys like TV Error Codes. Following the Virgin Media results, I am now leading the equivalent upgrade on O2.
           </p>
-          <a href="case-studies/nlu-evaluation.html" class="cs-link">Read Case Study →</a>
+          <a href="case-studies/opening-triage.html" class="cs-link">Read Case Study →</a>
         </article>
 
-        <!-- Card 3: 5-Persona NLU & F1 Heatmap -->
+        <!-- Card 2: 5-Persona NLU & F1 Heatmap -->
         <article class="fp-card rv" data-build="heatmap">
           <span class="fp-tag">Virgin Media O2 · Natural Language Understanding (NLU)</span>
           <h3>5-Persona NLU &amp; F1 Heatmap</h3>
@@ -1254,19 +1267,10 @@ body.twin-open .fab{opacity:0;pointer-events:none}
           <p class="fp-copy">
             Built two Gemini agents to stress-test our virtual assistant's Natural Language Understanding (NLU) in AWS Workbench before release. One generates realistic test queries across 5 customer personas mapped from 100k+ chats; the second plots F1 accuracy scores and an intent-clash heatmap so weak or overlapping topics stand out immediately.
           </p>
-          <div class="hm-mini" aria-label="Interactive illustrative NLU F1 heatmap">
-            <div class="hm-mini-row" id="hmGrid"></div>
-            <div class="hm-mini-ro" id="hmReadout">Click a score to inspect sample diagnostic action.</div>
-          </div>
           <a href="case-studies/nlu-evaluation.html" class="cs-link">Read Case Study →</a>
         </article>
 
-      </div>
-
-      <!-- Row 2: 2 Visual Build Cards (no separate case study pages) -->
-      <div class="fp-row-2">
-
-        <!-- Card 4: Dual-Brand Webchat Reporting Suite -->
+        <!-- Card 3: Dual-Brand Webchat Reporting Suite -->
         <article class="fp-card rv" data-build="cloudwatch">
           <span class="fp-tag">Virgin Media O2 · 12M+ Chats/Yr</span>
           <h3>Dual-Brand Webchat Reporting Suite</h3>
@@ -2275,7 +2279,7 @@ function buildsCards(units, q){
     const isPlay = el.classList.contains('play-card');
     const tag = isScout ? 'Flagship · Gemini Enterprise' : T($1('.fp-tag,.b-tag', el));
     const title = T($1('h2,h3', el));
-    const csHref = isScout ? 'case-studies/scout-agent.html' : (key === 'easyfundraising-feat' ? 'case-studies/easyfundraising.html' : ((key === 'l3-nlu' || key === 'heatmap') ? 'case-studies/nlu-evaluation.html' : ''));
+    const csHref = isScout ? 'case-studies/scout-agent.html' : (key === 'easyfundraising-feat' ? 'case-studies/easyfundraising.html' : (key === 'l3-nlu' ? 'case-studies/opening-triage.html' : (key === 'heatmap' ? 'case-studies/nlu-evaluation.html' : '')));
     return `<div class="bcard">
       <small>${esc(tag)}</small>
       <b class="rt">${esc(title)}</b>
