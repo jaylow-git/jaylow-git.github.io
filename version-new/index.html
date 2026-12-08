@@ -1,8 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en-GB">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Josh Lloyd · Applied AI &amp; Transformation Lead</title>
 <meta name="description" content="Josh Lloyd - Applied AI &amp; Transformation Lead. Designing, evaluating, and deploying multi-agent workflows, synthetic evaluation pipelines, and operational analytics.">
 <meta name="author" content="Josh Lloyd">
@@ -14,11 +15,13 @@
 <meta property="og:site_name" content="Josh Lloyd">
 <meta property="og:title" content="Josh Lloyd · Applied AI &amp; Transformation Lead">
 <meta property="og:description" content="Turning big jobs into small jobs with AI. Realised £100k+/yr &amp; 80% GenAI containment at easyfundraising, 20% fewer questions per chat across ~6M VM chats/yr, and £1M+/yr forecast potential savings from Scout Agent at VMO2.">
+<meta property="og:image" content="https://joshlloyd.work/assets/avatar.jpg">
 <meta property="profile:first_name" content="Josh">
 <meta property="profile:last_name" content="Lloyd">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Josh Lloyd · Applied AI &amp; Transformation Lead">
 <meta name="twitter:description" content="Applied AI &amp; Transformation Lead designing, evaluating, and deploying multi-agent workflows, synthetic testing systems, and operational analytics.">
+<meta name="twitter:image" content="https://joshlloyd.work/assets/avatar.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -48,9 +51,9 @@
   --dark-surface:#131722;
   --ink:#0F172A;
   --ink-2:#334155;
-  --muted:#64748B;
-  --line:rgba(15,23,42,.10);
-  --line-strong:rgba(15,23,42,.18);
+  --muted:#475569;
+  --line:#E5E7EB;
+  --line-strong:rgba(15,23,42,.20);
   --line-dark:rgba(255,255,255,.12);
   --cobalt:#2563EB;
   --cobalt-h:#1D4ED8;
@@ -67,7 +70,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{
   font-family:var(--sans);background:var(--bg);color:var(--ink);
-  font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
 }
 a{color:inherit;text-decoration:none}
 button{font-family:inherit}
@@ -107,9 +110,9 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;min-heig
 .btn.ghost-dark:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.45)}
 
 /* ===== Intentional Typography Scale ===== */
-.h-display{font-weight:800;font-size:clamp(42px,5.6vw,72px);line-height:1.03;letter-spacing:-.04em;color:var(--ink)}
-.h-section{font-weight:700;font-size:clamp(28px,3.2vw,36px);line-height:1.12;letter-spacing:-.03em;color:var(--ink)}
-.h-sub{font-size:16px;color:var(--ink-2);line-height:1.55;max-width:68ch;margin-top:10px}
+.h-display{font-weight:800;font-size:clamp(42px,5.4vw,72px);line-height:1.03;letter-spacing:-.04em;color:var(--ink)}
+.h-section{font-weight:700;font-size:clamp(28px,3vw,36px);line-height:1.12;letter-spacing:-.03em;color:var(--ink)}
+.h-sub{font-size:16px;color:var(--ink-2);line-height:1.6;max-width:68ch;margin-top:10px}
 .text-link{
   display:inline-flex;align-items:center;gap:5px;
   font-size:14px;font-weight:600;color:var(--cobalt);
@@ -125,24 +128,24 @@ section.with-rule{border-top:1px solid var(--line)}
 /* ===== HERO (Editorial Split + Open Stats Strip) ===== */
 .hero{padding:72px 0 64px;background:var(--bg)}
 .hero-split{
-  display:grid;grid-template-columns:1.55fr 0.72fr;gap:48px;align-items:end;
+  display:grid;grid-template-columns:1.52fr 0.76fr;gap:48px;align-items:center;
 }
 .hero-intro p{
-  margin-top:22px;font-size:clamp(16.5px,1.6vw,18.5px);line-height:1.56;
+  margin-top:22px;font-size:clamp(16px,1.5vw,18px);line-height:1.6;
   color:var(--ink-2);max-width:58ch;
 }
 .hero-id{
-  display:flex;flex-direction:column;align-items:flex-start;gap:12px;
+  display:flex;flex-direction:column;align-items:flex-start;gap:14px;
   padding-left:32px;border-left:1px solid var(--line);
 }
 .hero-id img{
-  width:80px;height:80px;border-radius:50%;object-fit:cover;object-position:50% 20%;
+  width:88px;height:88px;border-radius:50%;object-fit:cover;object-position:50% 20%;
   border:1px solid var(--line);display:block;
 }
-.hero-id-name{font-size:20px;font-weight:700;letter-spacing:-.02em;color:var(--ink);line-height:1.2}
-.hero-id-role{font-size:14px;font-weight:600;color:var(--ink-2);margin-top:2px;line-height:1.35}
-.hero-id-co{font-size:13.5px;color:var(--muted);margin-top:1px}
-.hero-id-loc{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.4}
+.hero-id-name{font-size:23px;font-weight:600;letter-spacing:-.02em;color:var(--ink);line-height:1.2}
+.hero-id-role{font-size:15px;font-weight:600;color:var(--ink-2);margin-top:3px;line-height:1.35}
+.hero-id-co{font-size:14px;color:var(--ink-2);margin-top:2px}
+.hero-id-loc{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.45}
 
 .hero-stats{
   margin-top:52px;padding-top:34px;border-top:1px solid var(--line);
@@ -166,9 +169,9 @@ section.scout-band{
   display:flex;align-items:flex-end;justify-content:space-between;gap:28px;flex-wrap:wrap;margin-bottom:28px;
 }
 .sb-head h2{
-  font-size:clamp(28px,3.2vw,38px);font-weight:700;line-height:1.1;letter-spacing:-.03em;color:#fff;
+  font-size:clamp(28px,3vw,36px);font-weight:700;line-height:1.12;letter-spacing:-.03em;color:#fff;
 }
-.sb-head .fb-desc{color:#CBD5E1;font-size:15.5px;margin-top:10px;max-width:68ch;line-height:1.55}
+.sb-head .fb-desc{color:#E2E8F0;font-size:16px;margin-top:10px;max-width:68ch;line-height:1.6}
 .sb-actions{display:flex;flex-direction:column;align-items:stretch;gap:9px;flex-shrink:0}
 .scout-3d-frame{
   width:100%;height:550px;border:1px solid rgba(255,255,255,.14);border-radius:16px;
@@ -182,7 +185,7 @@ section.scout-band{
 }
 .ef-hero-co{font-size:13px;font-weight:600;color:#34D399}
 .ef-hero h3{font-size:clamp(24px,2.5vw,30px);font-weight:700;letter-spacing:-.025em;line-height:1.16;margin-top:6px;color:#fff}
-.ef-hero p{font-size:15.5px;color:#CBD5E1;line-height:1.56;margin-top:12px;max-width:58ch}
+.ef-hero p{font-size:16px;color:#E2E8F0;line-height:1.6;margin-top:12px;max-width:58ch}
 .ef-hero .text-link{color:#93C5FD;text-decoration-color:rgba(147,197,253,.35);margin-top:18px}
 .ef-hero .text-link:hover{color:#DBEAFE}
 .ef-metrics{
@@ -193,17 +196,17 @@ section.scout-band{
 .ef-m + .ef-m{padding-left:16px;border-left:1px solid var(--line-dark)}
 .ef-m b{display:block;font-size:clamp(26px,2.6vw,34px);font-weight:800;letter-spacing:-.03em;line-height:1.05;color:#fff}
 .ef-m b.grn{color:#34D399}
-.ef-m span{display:block;font-size:12.5px;color:#94A3B8;margin-top:5px;line-height:1.3}
+.ef-m span{display:block;font-size:13px;color:#CBD5E1;margin-top:6px;line-height:1.35}
 
-.ed-rows{margin-top:20px}
+.ed-rows{margin-top:28px;border-top:1px solid #E5E7EB}
 .ed-row{
   display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center;
-  padding:38px 0;border-bottom:1px solid var(--line);
+  padding:32px 0;border-bottom:1px solid #E5E7EB;
 }
 .ed-row:last-child{border-bottom:none;padding-bottom:0}
 .ed-meta{font-size:13px;font-weight:600;color:var(--cobalt)}
-.ed-row h3{font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.22;color:var(--ink);margin-top:5px}
-.ed-row p.ed-desc{font-size:15.5px;color:var(--ink-2);line-height:1.55;margin-top:10px;max-width:54ch}
+.ed-row h3{font-size:23px;font-weight:700;letter-spacing:-.02em;line-height:1.22;color:var(--ink);margin-top:5px}
+.ed-row p.ed-desc{font-size:16px;color:var(--ink-2);line-height:1.6;margin-top:10px;max-width:56ch}
 .ed-row .text-link{margin-top:14px}
 
 /* Row 1 right: NLU Evaluation metrics + compact interactive F1 heatmap */
@@ -225,8 +228,9 @@ section.scout-band{
 .hm-mini-cell.hm-mid{background:#FEF3C7;color:#78350F}
 .hm-mini-cell.hm-lo{background:#FEE2E2;color:#7F1D1D}
 .hm-mini-cell.sel{outline:2px solid var(--ink);outline-offset:1px}
-.hm-mini-cell small{display:block;font-family:var(--sans);font-size:10.5px;font-weight:600;opacity:.85;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hm-mini-ro{font-size:12.5px;color:var(--ink-2);margin-top:10px;line-height:1.42;min-height:36px}
+.hm-mini-cell small{display:block;font-family:var(--sans);font-size:11px;font-weight:600;opacity:.92;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hm-mini-cell em{display:block;font-style:normal;font-family:var(--sans);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;opacity:.85;margin-top:2px}
+.hm-mini-ro{font-size:13px;color:var(--ink-2);margin-top:10px;line-height:1.5;min-height:40px}
 .hm-mini-ro b{color:var(--ink)}
 
 /* Row 2 right: Triage 2x2 open typographic metrics */
@@ -235,17 +239,36 @@ section.scout-band{
 }
 .tg-m{padding-top:12px;border-top:1px solid var(--line)}
 .tg-m b{display:block;font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.05;color:var(--ink)}
-.tg-m span{display:block;font-size:13px;color:var(--muted);margin-top:4px;line-height:1.35}
+.tg-m span{display:block;font-size:13px;color:var(--muted);margin-top:5px;line-height:1.4}
 
-/* Row 3 right: Reporting 2x2 hairline pipeline */
-.pipe-grid{
-  display:grid;grid-template-columns:1fr 1fr;gap:20px 26px;
+/* Row 3 right: Reporting compact top-to-bottom data flow diagram */
+.df-wrap{display:flex;flex-direction:column;align-items:stretch;gap:0;max-width:460px}
+.df-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.df-node{
+  border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fff;
 }
-.pg-step{padding-top:12px;border-top:1px solid var(--line)}
-.pg-step i{font-style:normal;font-family:var(--mono);font-size:11px;font-weight:600;color:var(--cobalt);display:block;margin-bottom:4px}
-.pg-step.out i{color:var(--emerald-dark)}
-.pg-step b{display:block;font-size:14px;font-weight:700;color:var(--ink)}
-.pg-step span{display:block;font-size:13px;color:var(--muted);margin-top:3px;line-height:1.4}
+.df-node b{display:block;font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.25}
+.df-node span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.35}
+.df-node.ai{
+  border-color:var(--cobalt);background:rgba(37,99,235,.04);
+}
+.df-node.ai b{color:var(--cobalt)}
+.df-node.aud{
+  background:var(--bg-subtle);display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.df-node.aud em{font-style:normal;font-size:12.5px;font-weight:600;color:var(--cobalt)}
+.df-conn{
+  height:18px;display:flex;justify-content:center;align-items:center;position:relative;
+}
+.df-conn::before{
+  content:"";width:1px;height:100%;background:#CBD5E1;display:block;
+}
+.df-conn::after{
+  content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #94A3B8;
+}
+.df-conn.ai-out::before{background:rgba(37,99,235,.45)}
+.df-conn.ai-out::after{border-top-color:var(--cobalt)}
 
 /* Row 4 right: A/B Webchat Prototypes functional demo container */
 .proto-stage{display:grid;grid-template-columns:1fr 1.06fr;gap:12px;align-items:stretch}
@@ -276,48 +299,48 @@ section.scout-band{
 .mp-input-b{margin-top:auto;padding:6px 9px;border-top:1px solid #EFEFEF;display:flex;align-items:center;justify-content:space-between;font-size:10px;color:#94A3B8}
 .mp-input-b i{font-style:normal;width:18px;height:18px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-size:9px}
 
-/* ===== PERSONAL PROJECTS (Mocked-Up Previews, Zero Gradients/Waves) ===== */
+/* ===== PERSONAL PROJECTS (Larger Consistent-Ratio Previews, Zero Gradients/Waves) ===== */
 .pers-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px}
 .pers-item{display:flex;flex-direction:column;gap:12px}
 .pers-preview{
   background:var(--bg-subtle);border:1px solid var(--line);border-radius:14px;
-  padding:20px;height:210px;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  padding:16px;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;overflow:hidden;
 }
 /* Mockup 1: Miniature joshlloyd.work browser frame */
 .mock-site{
-  width:100%;max-width:340px;background:#fff;border:1px solid var(--line-strong);border-radius:10px;
-  padding:14px 16px;display:flex;flex-direction:column;gap:10px;
+  width:92%;background:#fff;border:1px solid var(--line-strong);border-radius:10px;
+  padding:16px 18px;display:flex;flex-direction:column;gap:12px;
 }
 .mock-site-nav{display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;border-bottom:1px solid var(--line)}
-.mock-site-nav b{font-size:11px;font-weight:800;letter-spacing:-.03em}
+.mock-site-nav b{font-size:12.5px;font-weight:800;letter-spacing:-.03em}
 .mock-site-nav b span{color:var(--cobalt)}
-.mock-site-nav i{font-style:normal;font-size:9px;color:var(--muted)}
-.mock-site-h{font-size:14.5px;font-weight:800;letter-spacing:-.03em;line-height:1.12;color:var(--ink)}
-.mock-site-bar{height:44px;border-radius:7px;background:var(--dark);padding:8px 10px;display:flex;align-items:center;justify-content:space-between}
-.mock-site-bar span{font-size:9.5px;font-weight:600;color:#fff}
-.mock-site-bar em{font-style:normal;font-size:8.5px;font-weight:600;color:#fff;background:var(--cobalt);padding:3px 7px;border-radius:980px}
+.mock-site-nav i{font-style:normal;font-size:10.5px;color:var(--muted)}
+.mock-site-h{font-size:18px;font-weight:800;letter-spacing:-.03em;line-height:1.1;color:var(--ink)}
+.mock-site-bar{height:48px;border-radius:8px;background:var(--dark);padding:10px 12px;display:flex;align-items:center;justify-content:space-between}
+.mock-site-bar span{font-size:11px;font-weight:600;color:#fff}
+.mock-site-bar em{font-style:normal;font-size:10px;font-weight:600;color:#fff;background:var(--cobalt);padding:4px 9px;border-radius:980px}
 
 /* Mockup 2: Villa Park Matchday Parking Alert UI */
 .mock-villa{
-  width:100%;max-width:340px;background:#fff;border:1px solid var(--line-strong);border-radius:10px;overflow:hidden;
+  width:92%;background:#fff;border:1px solid var(--line-strong);border-radius:10px;overflow:hidden;
 }
-.mock-villa-top{background:#670E36;color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center}
-.mock-villa-top b{font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
-.mock-villa-top span{font-size:9.5px;color:#95BFE5;font-weight:600}
-.mock-villa-body{padding:11px 12px;display:flex;flex-direction:column;gap:8px}
-.mock-villa-row{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:7px;border-bottom:1px solid var(--line)}
-.mock-villa-row b{font-size:12px;font-weight:700;color:var(--ink)}
-.mock-villa-row small{font-family:var(--mono);font-size:10px;color:var(--muted)}
+.mock-villa-top{background:#670E36;color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
+.mock-villa-top b{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.mock-villa-top span{font-size:10.5px;color:#BFDBFE;font-weight:600}
+.mock-villa-body{padding:14px;display:flex;flex-direction:column;gap:10px}
+.mock-villa-row{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.mock-villa-row b{font-size:13.5px;font-weight:700;color:var(--ink)}
+.mock-villa-row small{font-family:var(--mono);font-size:11px;color:var(--muted)}
 .mock-villa-ntfy{
-  background:var(--bg-subtle);border:1px solid var(--line);border-radius:7px;padding:7px 9px;
+  background:var(--bg-subtle);border:1px solid var(--line);border-radius:8px;padding:9px 11px;
   display:flex;justify-content:space-between;align-items:center;gap:8px;
 }
-.mock-villa-ntfy span{font-size:10.5px;color:var(--ink-2);font-weight:500}
-.mock-villa-ntfy code{font-family:var(--mono);font-size:9.5px;color:var(--cobalt);font-weight:600}
+.mock-villa-ntfy span{font-size:12px;color:var(--ink-2);font-weight:500}
+.mock-villa-ntfy code{font-family:var(--mono);font-size:10.5px;color:var(--cobalt);font-weight:600}
 
-.pers-item h3{font-size:20px;font-weight:700;letter-spacing:-.02em;color:var(--ink);margin-top:4px}
+.pers-item h3{font-size:23px;font-weight:700;letter-spacing:-.02em;color:var(--ink);margin-top:4px;line-height:1.22}
 .pers-tech{font-size:13px;color:var(--muted);margin-top:-6px}
-.pers-desc{font-size:15px;color:var(--ink-2);line-height:1.55;max-width:56ch}
+.pers-desc{font-size:16px;color:var(--ink-2);line-height:1.6;max-width:56ch}
 .play-details{margin-top:2px}
 .play-details summary{
   cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;
@@ -360,9 +383,9 @@ section.scout-band{
 .exp-card.featured .exp-co{color:var(--cobalt)}
 .exp-col-m{min-width:0}
 .exp-title-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.exp-card h3{font-size:18px;font-weight:700;letter-spacing:-.015em;color:var(--ink);line-height:1.25}
-.exp-current{font-size:12.5px;font-weight:600;color:var(--cobalt)}
-.exp-lead{font-size:15px;color:var(--ink-2);margin-top:5px;line-height:1.52;max-width:66ch}
+.exp-card h3{font-size:19px;font-weight:700;letter-spacing:-.015em;color:var(--ink);line-height:1.25}
+.exp-current{font-size:13px;font-weight:600;color:var(--cobalt)}
+.exp-lead{font-size:15.5px;color:var(--ink-2);margin-top:6px;line-height:1.6;max-width:66ch}
 .exp-pm{
   font-size:20px;font-weight:400;line-height:1;color:var(--muted);text-align:right;padding-top:2px;
 }
@@ -372,24 +395,24 @@ section.scout-band{
 
 .exp-body{padding:0 4px 24px 234px}
 .exp-card ul.exp-more-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}
-.exp-card li{font-size:14px;color:var(--ink-2);line-height:1.5;padding-left:14px;position:relative}
+.exp-card li{font-size:14.5px;color:var(--ink-2);line-height:1.55;padding-left:14px;position:relative}
 .exp-card li::before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;border-radius:50%;background:var(--cobalt)}
 .exp-card li strong{color:var(--ink);font-weight:600}
 .exp-body .text-link{margin-top:16px}
 .earlier-strip{display:grid;grid-template-columns:1fr 1fr;gap:20px 28px}
-.earlier-item small{font-size:12px;color:var(--muted);display:block}
-.earlier-item b{display:block;font-size:14.5px;font-weight:600;color:var(--ink);margin-top:2px}
-.earlier-item span{display:block;font-size:13.5px;color:var(--ink-2);margin-top:3px;line-height:1.45}
+.earlier-item small{font-size:13px;color:var(--muted);display:block}
+.earlier-item b{display:block;font-size:15px;font-weight:600;color:var(--ink);margin-top:2px}
+.earlier-item span{display:block;font-size:14px;color:var(--ink-2);margin-top:3px;line-height:1.5}
 
-/* ===== TOOLS & SKILLS (Flat Visible Editorial Directory) ===== */
+/* ===== TOOLS & SKILLS (Flat Visible Editorial Directory, 30/70 Split) ===== */
 .skills-dir{border-top:1px solid var(--line)}
 .srow{
-  display:grid;grid-template-columns:280px 1fr;gap:28px;align-items:baseline;
+  display:grid;grid-template-columns:30% 1fr;gap:28px;align-items:baseline;
   padding:22px 0;border-bottom:1px solid var(--line);
 }
-.srow h3{font-size:15.5px;font-weight:700;color:var(--ink);line-height:1.35}
+.srow h3{font-size:15px;font-weight:700;color:var(--ink);line-height:1.4}
 .srow .skill-line{font-size:15px;color:var(--ink-2);line-height:1.65}
-.srow .skill-line span.sep{color:var(--muted);margin:0 7px}
+.srow .skill-line span.sep{color:var(--muted);margin:0 8px}
 
 /* ===== CONTACT (Native Dark Section & Native Dark Inputs) ===== */
 section#contact{background:var(--dark);color:#fff;padding:72px 0}
@@ -418,14 +441,14 @@ section#contact{background:var(--dark);color:#fff;padding:72px 0}
 
 /* Native dark form inputs (no white card wrapper) */
 form.cform{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-form.cform label{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:500;color:#CBD5E1}
+form.cform label{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:500;color:#E2E8F0}
 form.cform .full{grid-column:1/-1}
 .cform input,.cform textarea{
   font:15px var(--sans);background:rgba(255,255,255,.04);color:#fff;
-  border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:11px 14px;
+  border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:11px 14px;
   transition:border-color .15s,background .15s;
 }
-.cform input::placeholder,.cform textarea::placeholder{color:#64748B}
+.cform input::placeholder,.cform textarea::placeholder{color:#94A3B8}
 .cform input:focus,.cform textarea:focus{background:rgba(255,255,255,.07);border-color:#60A5FA}
 .cform textarea{min-height:118px;resize:vertical}
 .form-status{grid-column:1/-1;display:none;padding:10px 14px;border-radius:10px;font-size:13.5px;font-weight:500}
@@ -470,7 +493,7 @@ footer{background:var(--bg);border-top:1px solid var(--line);padding:26px 0 38px
 
 /* ===== COMPACT DELIBERATE FLOATING PORTFOLIO ASSISTANT BUTTON & DRAWER ===== */
 .fab{
-  position:fixed;right:24px;bottom:24px;z-index:90;
+  position:fixed;right:max(24px,calc((100vw - 1200px) / 2 - 20px));bottom:24px;z-index:90;
   display:inline-flex;align-items:center;gap:9px;
   background:var(--dark);color:#fff;border:1px solid rgba(255,255,255,.16);
   border-radius:12px;padding:11px 16px;font:600 13.5px var(--sans);
@@ -579,7 +602,10 @@ body.twin-open .fab{opacity:0;pointer-events:none}
   .scout-3d-frame{height:550px}
 }
 @media(max-width:520px){
-  form.cform,.proto-stage,.triage-grid,.pipe-grid{grid-template-columns:1fr}
+  form.cform,.proto-stage,.triage-grid,.df-pair{grid-template-columns:1fr}
+  .ef-m{padding-right:10px}
+  .ef-m + .ef-m{padding-left:10px}
+  .ef-m span{font-size:11.5px}
   .panel,.panel.big{inset:0;width:100%;height:100dvh;border-radius:0}
   .expand{display:none}
   .modal-bg{padding:0}
@@ -593,6 +619,7 @@ body.twin-open .fab{opacity:0;pointer-events:none}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
 }
 </style>
 </head>
@@ -629,10 +656,10 @@ body.twin-open .fab{opacity:0;pointer-events:none}
         </div>
 
         <aside class="hero-id" aria-label="About Josh Lloyd">
-          <img src="assets/avatar.jpg" width="80" height="80" alt="Portrait photo of Josh Lloyd">
+          <img src="assets/avatar.jpg" width="88" height="88" alt="Portrait photo of Josh Lloyd">
           <div>
             <div class="hero-id-name">Josh Lloyd</div>
-            <div class="hero-id-role">Applied AI &amp; Analytics Specialist</div>
+            <div class="hero-id-role">Applied AI &amp; Transformation Lead</div>
             <div class="hero-id-co">Virgin Media O2</div>
             <div class="hero-id-loc">Birmingham · Open to London, Manchester &amp; Remote</div>
           </div>
@@ -675,7 +702,7 @@ body.twin-open .fab{opacity:0;pointer-events:none}
             </p>
           </div>
           <div class="sb-actions">
-            <button type="button" class="btn" data-open-demo>See Example Output ↗</button>
+            <button type="button" class="btn" data-open-demo>See Example Output (Fictional Data) ↗</button>
             <a href="case-studies/scout-agent.html" class="btn ghost-dark">Read Case Study →</a>
           </div>
         </div>
@@ -688,8 +715,8 @@ body.twin-open .fab{opacity:0;pointer-events:none}
   <section id="featured">
     <div class="wrap">
       <div class="sec-head">
-        <h2 class="h-section">Featured projects.</h2>
-        <p class="h-sub">The production GenAI systems, NLU evaluation tools, reporting suites, and webchat prototypes I have shipped at easyfundraising and Virgin Media O2.</p>
+        <h2 class="h-section">Featured projects</h2>
+        <p class="h-sub">Selected work from Virgin Media O2 and easyfundraising, covering AI development, customer experience and operational transformation.</p>
       </div>
 
       <!-- Priority 2 (Full-Width Dark Feature): easyfundraising -->
@@ -715,21 +742,21 @@ body.twin-open .fab{opacity:0;pointer-events:none}
         <!-- 1. Technical Evaluation Expertise: 5-Persona NLU & F1 Heatmap -->
         <article class="ed-row" data-build="heatmap">
           <div>
-            <span class="ed-meta">Virgin Media O2 · NLU Evaluation</span>
+            <span class="ed-meta">Virgin Media O2 · Natural Language Understanding (NLU)</span>
             <h3>5-Persona NLU &amp; F1 Heatmap</h3>
             <p class="ed-desc">
-              Built two Gemini agents to stress-test our virtual assistant in AWS Workbench before release. One generates realistic test utterances across 5 customer personas mapped from 100k+ chats; the second plots F1 accuracy scores and an intent-clash heatmap so weak or overlapping topics stand out immediately.
+              Built two Gemini agents to stress-test our virtual assistant's Natural Language Understanding (NLU) in AWS Workbench before release. One generates realistic test queries across 5 customer personas mapped from 100k+ chats; the second plots F1 accuracy scores and an intent-clash heatmap so weak or overlapping topics stand out immediately.
             </p>
             <a href="case-studies/nlu-evaluation.html" class="text-link">Read Case Study →</a>
           </div>
           <div>
             <div class="ed-stat-pair">
-              <div class="ed-sp"><b>+20%</b><span>O2 intent matching lift</span></div>
-              <div class="ed-sp"><b>87% F1</b><span>O2 Priority FAQs average</span></div>
+              <div class="ed-sp"><b>+20%</b><span>Improvement in recognising customer intent (O2)</span></div>
+              <div class="ed-sp"><b>87% F1 score</b><span>Average accuracy across O2 Priority FAQs</span></div>
             </div>
             <div aria-label="Interactive illustrative NLU F1 heatmap">
               <div class="hm-mini-row" id="hmGrid"></div>
-              <div class="hm-mini-ro" id="hmReadout">Click a score to inspect sample diagnostic action.</div>
+              <div class="hm-mini-ro" id="hmReadout" aria-live="polite">Click a score to inspect sample diagnostic action.</div>
             </div>
           </div>
         </article>
@@ -740,15 +767,15 @@ body.twin-open .fab{opacity:0;pointer-events:none}
             <span class="ed-meta">Virgin Media · ~6M Chats/Yr</span>
             <h3>Smarter opening chat triage</h3>
             <p class="ed-desc">
-              Analysed customer chats, wrote new Natural Language Understanding (NLU) training phrases, and tested accuracy to route customers straight from broad categories like faults to specific journeys like TV Error Codes. Following the Virgin Media results, I am now leading the equivalent upgrade on O2.
+              Analysed customer chats, wrote new NLU training phrases, and tested accuracy to route customers straight from broad categories like faults to specific journeys like TV Error Codes. Following the Virgin Media results, I am now leading the equivalent upgrade on O2.
             </p>
             <a href="case-studies/nlu-evaluation.html" class="text-link">Read Case Study →</a>
           </div>
           <div class="triage-grid">
             <div class="tg-m"><b>−20%</b><span>Fewer questions answered per chat</span></div>
             <div class="tg-m"><b>~85%</b><span>Fewer customers stuck at the start</span></div>
-            <div class="tg-m"><b>−5pp</b><span>Drop in chat abandonment</span></div>
-            <div class="tg-m"><b>4×+</b><span>More customers reaching the right payment flow</span></div>
+            <div class="tg-m"><b>5pp</b><span>Percentage point reduction in chat abandonment</span></div>
+            <div class="tg-m"><b>Over 4×</b><span>More customers reaching the correct payment journey</span></div>
           </div>
         </article>
 
@@ -761,11 +788,26 @@ body.twin-open .fab{opacity:0;pointer-events:none}
               Replaced manual AWS CloudWatch pulls with a custom query-writing agent covering 12M+ annual VM and O2 chats alongside Qualtrics surveys, with no manual Logs Insights query syntax needed. Feeds daily Excel dashboards and interactive HTML reviews used by Product Owners and leadership, saving days every sprint.
             </p>
           </div>
-          <div class="pipe-grid" aria-label="4-step reporting pipeline">
-            <div class="pg-step"><i>01</i><b>Query Agent</b><span>Plain-English AWS Logs Insights queries</span></div>
-            <div class="pg-step"><i>02</i><b>12M+ Logs</b><span>VM, O2 &amp; Qualtrics CSAT events</span></div>
-            <div class="pg-step"><i>03</i><b>Excel Model</b><span>Intent drops, NLU fallbacks &amp; OOH splits</span></div>
-            <div class="pg-step out"><i>04</i><b>PO Reviews</b><span>HTML briefings &amp; roadmap priorities</span></div>
+          <div class="df-wrap" aria-label="Reporting data flow from AWS CloudWatch and Qualtrics through the AI query agent to daily Excel dashboards, HTML reports, and Product Owners">
+            <div class="df-pair">
+              <div class="df-node"><b>AWS CloudWatch</b><span>Virgin Media &amp; O2 chat logs</span></div>
+              <div class="df-node"><b>Qualtrics</b><span>Customer survey data</span></div>
+            </div>
+            <div class="df-conn" aria-hidden="true"></div>
+            <div class="df-node ai">
+              <b>AI query agent</b>
+              <span>Plain-English query generation &amp; data extraction</span>
+            </div>
+            <div class="df-conn ai-out" aria-hidden="true"></div>
+            <div class="df-pair">
+              <div class="df-node"><b>Daily Excel dashboards</b><span>Ongoing performance tracking</span></div>
+              <div class="df-node"><b>Interactive HTML reports</b><span>Monthly review packs</span></div>
+            </div>
+            <div class="df-conn" aria-hidden="true"></div>
+            <div class="df-node aud">
+              <b>Product Owners &amp; leadership</b>
+              <em>Days saved every sprint</em>
+            </div>
           </div>
         </article>
 
@@ -810,12 +852,12 @@ body.twin-open .fab{opacity:0;pointer-events:none}
     </div>
   </section>
 
-  <!-- PERSONAL PROJECTS: Clean Mocked-Up Previews (No Gradients/Waves/Arrows) -->
-  <section id="experiments" class="with-rule" aria-label="Personal Projects">
+  <!-- PERSONAL PROJECTS: Larger Mocked-Up Previews (No Gradients/Waves/Arrows) -->
+  <section id="experiments" class="with-rule" aria-label="Personal projects">
     <div class="wrap">
       <div class="sec-head">
-        <h2 class="h-section">Personal Projects.</h2>
-        <p class="h-sub">Two independent side builds showing how AI-assisted development, system design, and evaluation turn ideas into working tools.</p>
+        <h2 class="h-section">Personal projects</h2>
+        <p class="h-sub">Projects I've built in my own time showing how AI-assisted development, system design, and evaluation turn ideas into working tools.</p>
       </div>
 
       <div class="pers-grid">
@@ -833,14 +875,14 @@ body.twin-open .fab{opacity:0;pointer-events:none}
           <h3>Building joshlloyd.work from scratch</h3>
           <div class="pers-tech">Website Development · Google Antigravity</div>
           <p class="pers-desc">
-            I built this entire portfolio from scratch through AI-assisted development and multi-agent review, without manually writing a single line of code. My focus was system architecture, presenting accurate results, and QA.
+            I built this entire portfolio from scratch through AI-assisted development and multi-agent review, without manually writing a single line of code. My focus was system architecture, verifying claims and figures, and QA.
           </p>
           <details class="play-details">
             <summary>How it was built</summary>
             <ul class="play-points">
               <li><strong>Interactive 3D &amp; UI direction:</strong> Directed the Three.js Scout Agent fly-through (condensing the 14-step pipeline into 8 visual scenes, including a mobile portrait refactor), interactive NLU heatmap, and grounded portfolio Q&amp;A.</li>
-              <li><strong>Multi-agent QA loop:</strong> Ran specialist reviewer agents across copy clarity, recruiter scanning, mobile responsiveness, privacy, and Q&amp;A accuracy before publishing.</li>
-              <li><strong>Making design decisions:</strong> Focused on visual hierarchy, presenting accurate results, and stripping away generic AI flourishes.</li>
+              <li><strong>AI-assisted testing and review:</strong> Ran specialist reviewer agents across copy clarity, recruiter scanning, mobile responsiveness, privacy, and Q&amp;A accuracy before publishing.</li>
+              <li><strong>Design and usability:</strong> Focused on visual hierarchy, verifying claims and figures, and stripping away generic AI flourishes.</li>
             </ul>
           </details>
         </article>
@@ -881,7 +923,7 @@ body.twin-open .fab{opacity:0;pointer-events:none}
   <section id="experience" class="with-rule">
     <div class="wrap">
       <div class="sec-head">
-        <h2 class="h-section">15 years from frontline to enterprise AI.</h2>
+        <h2 class="h-section">15 years from frontline to enterprise AI</h2>
         <p class="h-sub">Select any role to view the full breakdown.</p>
       </div>
 
@@ -1007,7 +1049,7 @@ body.twin-open .fab{opacity:0;pointer-events:none}
   <section id="capabilities" class="with-rule">
     <div class="wrap">
       <div class="sec-head">
-        <h2 class="h-section">Tools and skills I use day to day.</h2>
+        <h2 class="h-section">Tools and skills I use day to day</h2>
       </div>
 
       <div class="skills-dir">
@@ -1187,10 +1229,10 @@ if (scout3dEl) {
 
 /* ===== Compact Interactive 4-Tile NLU F1 Heatmap (Illustrative Sample Data) ===== */
 const HM_DATA = [
-  { intent: 'Payment_Date', label: 'Payment', f1: 0.92, note: 'Clean intent separation; ready for self-serve deep link.' },
-  { intent: 'Bill_Breakdown', label: 'Billing', f1: 0.83, note: 'Moderate recall dip; overlaps with Direct_Debit.' },
-  { intent: 'Broadband_Fault', label: 'Faults', f1: 0.64, note: 'Priority fix: high false negatives pushing users to fallback.' },
-  { intent: 'Paperless_Switch', label: 'Paperless', f1: 0.94, note: 'Strong recognition accuracy across all 5 personas.' }
+  { intent: 'Payment_Date', label: 'Payment', f1: 0.92, tier: 'High', note: 'Clean intent separation; ready for self-serve deep link.' },
+  { intent: 'Bill_Breakdown', label: 'Billing', f1: 0.83, tier: 'Mid', note: 'Moderate recall dip; overlaps with Direct_Debit.' },
+  { intent: 'Broadband_Fault', label: 'Faults', f1: 0.64, tier: 'Low', note: 'Priority fix: high false negatives pushing users to fallback.' },
+  { intent: 'Paperless_Switch', label: 'Paperless', f1: 0.94, tier: 'High', note: 'Strong recognition accuracy across all 5 personas.' }
 ];
 (function buildHeatmap(){
   const grid = document.getElementById('hmGrid');
@@ -1202,11 +1244,14 @@ const HM_DATA = [
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'hm-mini-cell ' + cls(row.f1);
-    b.innerHTML = `${row.f1.toFixed(2)}<small>${row.label}</small>`;
+    b.setAttribute('aria-pressed', 'false');
+    b.setAttribute('aria-label', `${row.label}: F1 score ${row.f1.toFixed(2)} (${row.tier})`);
+    b.innerHTML = `${row.f1.toFixed(2)}<small>${row.label}</small><em>${row.tier}</em>`;
     const show = () => {
-      grid.querySelectorAll('.hm-mini-cell').forEach(c => c.classList.remove('sel'));
+      grid.querySelectorAll('.hm-mini-cell').forEach(c => { c.classList.remove('sel'); c.setAttribute('aria-pressed', 'false'); });
       b.classList.add('sel');
-      ro.innerHTML = `<b>${row.intent}</b> (F1 ${row.f1.toFixed(2)}) · ${row.note}`;
+      b.setAttribute('aria-pressed', 'true');
+      ro.innerHTML = `<b>${row.intent}</b> (F1 ${row.f1.toFixed(2)} · ${row.tier}) · ${row.note}`;
     };
     b.addEventListener('click', show);
     if (row.intent === 'Broadband_Fault') defaultBtn = show;

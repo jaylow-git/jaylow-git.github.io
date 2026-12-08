@@ -13,12 +13,14 @@
 <link rel="canonical" href="https://joshlloyd.work/">
 <meta property="og:site_name" content="Josh Lloyd">
 <meta property="og:title" content="Josh Lloyd · Applied AI &amp; Transformation Lead">
-<meta property="og:description" content="Turning big jobs into small jobs with AI. Realised £100k+/yr &amp; 80% GenAI containment at easyfundraising, 20% fewer questions per chat across ~6M VM chats/yr, and £1M+/yr forecast opportunities from Scout Agent at VMO2.">
+<meta property="og:description" content="Turning big jobs into small jobs with AI. Realised £100k+/yr &amp; 80% GenAI containment at easyfundraising, 20% fewer questions per chat across ~6M VM chats/yr, and £1M+/yr forecast potential savings from Scout Agent at VMO2.">
+<meta property="og:image" content="https://joshlloyd.work/assets/avatar.jpg">
 <meta property="profile:first_name" content="Josh">
 <meta property="profile:last_name" content="Lloyd">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Josh Lloyd · Applied AI &amp; Transformation Lead">
-<meta name="twitter:description" content="AI-native builder designing, evaluating, and deploying multi-agent workflows, synthetic testing systems, and operational analytics.">
+<meta name="twitter:description" content="Applied AI &amp; Transformation Lead designing, evaluating, and deploying multi-agent workflows, synthetic testing systems, and operational analytics.">
+<meta name="twitter:image" content="https://joshlloyd.work/assets/avatar.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -140,49 +142,47 @@ section.band-alt{background:var(--paper-2);border-top:1px solid var(--line);bord
 .rv{opacity:1;transform:none;transition:none}
 .rv.in{opacity:1;transform:none}
 
-/* HERO */
-.hero{padding:52px 0 58px}
-.hero-name-eyebrow{
-  font-family:var(--mono);font-size:12.5px;font-weight:600;
-  letter-spacing:.06em;text-transform:uppercase;color:var(--cobalt);margin-bottom:12px;
+/* HERO (Editorial Split + Open Stats Strip) */
+.hero{padding:72px 0 64px;background:var(--paper)}
+.hero-split{
+  display:grid;grid-template-columns:1.52fr 0.76fr;gap:48px;align-items:center;
 }
-.hero-top{display:block}
-.hero-sub{margin-top:18px;font-size:clamp(17.5px,2vw,21.5px);line-height:1.48;color:var(--ink-2);max-width:980px;font-weight:400}
-.hero-sub strong{color:var(--ink);font-weight:600}
+.hero-intro p{
+  margin-top:22px;font-size:clamp(16px,1.5vw,18px);line-height:1.6;
+  color:var(--ink-2);max-width:58ch;
+}
+.hero-id{
+  display:flex;flex-direction:column;align-items:flex-start;gap:14px;
+  padding-left:32px;border-left:1px solid var(--line);
+}
+.hero-id img{
+  width:88px;height:88px;border-radius:50%;object-fit:cover;object-position:50% 20%;
+  border:1px solid var(--line);display:block;
+}
+.hero-id-name{font-size:23px;font-weight:600;letter-spacing:-.02em;color:var(--ink);line-height:1.2}
+.hero-id-role{font-size:15px;font-weight:600;color:var(--ink-2);margin-top:3px;line-height:1.35}
+.hero-id-co{font-size:14px;color:var(--ink-2);margin-top:2px}
+.hero-id-loc{font-size:13px;color:#475569;margin-top:6px;line-height:1.45}
 
-/* Hero Bento - 4 Equal Compact Cards */
-.hero-bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
-.kpi-card{
-  background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);
-  padding:18px 18px 15px;display:grid;grid-template-rows:62px auto 1fr;gap:10px;
+.hero-stats{
+  margin-top:52px;padding-top:34px;border-top:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;
 }
-.kpi-top{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start}
-.kpi-num{font-family:var(--serif);font-size:clamp(28px,2.6vw,34px);font-weight:700;letter-spacing:-.035em;line-height:1.02;color:var(--ink);white-space:nowrap}
-.kpi-num small{font-size:.54em;font-weight:500;color:var(--muted);letter-spacing:-.01em}
-.kpi-mid{display:flex;flex-direction:column;justify-content:flex-start}
-.kpi-label{font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.28}
-.kpi-co{display:inline-block;margin-top:3px;font-size:12px;font-weight:500;color:var(--muted)}
-.ev-pill{
-  display:inline-block;margin-bottom:5px;width:fit-content;
-  font-size:11px;font-weight:600;letter-spacing:0;
-  padding:0;border-radius:0;background:transparent;color:var(--muted);white-space:nowrap;
+.hstat{padding-right:28px}
+.hstat + .hstat{padding-left:32px;border-left:1px solid var(--line)}
+.hstat-num{
+  font-size:clamp(32px,3.4vw,42px);font-weight:800;letter-spacing:-.035em;
+  line-height:1.05;color:var(--ink);font-variant-numeric:tabular-nums;
 }
-.ev-pill.real{color:var(--emerald-dark)}
-.ev-pill.live{color:var(--cobalt)}
-.ev-pill.fcst{color:#B45309}
-.kpi-foot{
-  align-self:end;padding-top:10px;border-top:1px solid var(--line);
+.hstat-label{font-size:15px;font-weight:600;color:var(--ink);margin-top:8px;line-height:1.3}
+.hstat-meta{font-size:13px;color:#475569;margin-top:3px;line-height:1.4}
+.hstat-link{
+  margin-top:10px;display:inline-flex;align-items:center;gap:5px;
+  font-size:13px;font-weight:600;color:var(--cobalt);
+  text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(37,99,235,.32);
+  transition:color .15s,text-decoration-color .15s;
 }
-.kpi-link{
-  display:inline-flex;align-items:center;gap:4px;
-  font-size:12px;font-weight:700;color:var(--cobalt);line-height:1.3;transition:.15s;
-}
-.kpi-link:hover{color:var(--cobalt-h);text-decoration:underline}
-
-.kpi-profile-top{display:flex;align-items:center;gap:11px;height:100%}
-.kpi-profile-top img{width:50px;height:50px;border-radius:13px;object-fit:cover;object-position:50% 22%;border:1px solid var(--line);display:block;flex:none}
-.kpi-profile-top b{font-family:var(--serif);font-size:20px;font-weight:700;letter-spacing:-.02em;line-height:1.1;color:var(--ink)}
-.kpi-loc{font-size:12px;font-weight:500;color:var(--ink-2);line-height:1.35}
+.hstat-link:hover{color:var(--cobalt-h);text-decoration-color:var(--cobalt-h)}
 
 /* SECTION HEADER */
 .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
@@ -202,14 +202,14 @@ section.scout-band{
   display:flex;align-items:flex-end;justify-content:space-between;gap:22px;flex-wrap:wrap;margin-bottom:24px;
 }
 .sb-head h2{
-  font-family:var(--serif);font-size:clamp(28px,3.6vw,42px);font-weight:600;
-  line-height:1.08;letter-spacing:-.028em;color:#fff;
+  font-family:var(--serif);font-size:clamp(28px,3vw,36px);font-weight:700;
+  line-height:1.12;letter-spacing:-.03em;color:#fff;
 }
-.sb-head .fb-desc{color:#B8BCC6;font-size:15.5px;margin-top:8px;max-width:920px;line-height:1.52}
+.sb-head .fb-desc{color:#E2E8F0;font-size:16px;margin-top:10px;max-width:68ch;line-height:1.6}
 .sb-stage-wrap{margin-top:0;padding-top:0;border:none;position:relative;z-index:1}
 .scout-3d-frame{
-  width:100%;height:550px;border:1px solid rgba(148,163,184,.22);border-radius:20px;
-  background:#05070D;display:block;box-shadow:0 24px 60px rgba(0,0,0,.55);
+  width:100%;height:550px;border:1px solid rgba(255,255,255,.14);border-radius:16px;
+  background:#05070D;display:block;
 }
 .stepper-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .step-tab{
@@ -691,23 +691,22 @@ section#contact{
 .profile-summary dd{color:#CBD5E1;font-weight:400;text-align:left}
 .profile-summary dd a{color:#93C5FD;text-decoration:underline;text-underline-offset:3px;font-weight:500}
 
-.form-card{
-  background:#FFFFFF;border:1px solid rgba(255,255,255,.16);
-  border-radius:20px;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.32);
-  display:flex;flex-direction:column;
-}
-form.cform{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto;gap:12px;flex:1}
-form.cform label{display:flex;flex-direction:column;gap:0;font-size:12.5px;font-weight:600;color:var(--ink-2)}
-form.cform label.msg-lbl{height:100%}
-form.cform .sr-lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+/* Native dark form inputs (no white card wrapper) */
+form.cform{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form.cform label{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:500;color:#E2E8F0}
 form.cform .full{grid-column:1/-1}
-.cform input,.cform textarea{font:14.5px var(--sans);border:1px solid rgba(19,20,23,.14);border-radius:11px;padding:11px 14px;background:#FAFBFD;color:var(--ink);outline:none;transition:.15s}
-.cform input:focus,.cform textarea:focus{background:#fff;border-color:var(--cobalt);box-shadow:0 0 0 3px rgba(37,99,235,.14)}
-.cform textarea{flex:1;min-height:108px;resize:vertical}
-.form-status{grid-column:1/-1;display:none;padding:10px 14px;border-radius:11px;font-size:13px;font-weight:500;line-height:1.45}
-.form-status.ok{display:block;background:rgba(5,150,105,.1);border:1px solid rgba(5,150,105,.28);color:#047857}
-.form-status.err{display:block;background:rgba(184,61,34,.1);border:1px solid rgba(184,61,34,.28);color:#9A3412}
-.form-status a{text-decoration:underline;font-weight:600}
+.cform input,.cform textarea{
+  font:15px var(--sans);background:rgba(255,255,255,.04);color:#fff;
+  border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:11px 14px;
+  transition:border-color .15s,background .15s;
+}
+.cform input::placeholder,.cform textarea::placeholder{color:#94A3B8}
+.cform input:focus,.cform textarea:focus{background:rgba(255,255,255,.07);border-color:#60A5FA;outline:none;box-shadow:0 0 0 3px rgba(37,99,235,.24)}
+.cform textarea{min-height:118px;resize:vertical}
+.form-status{grid-column:1/-1;display:none;padding:10px 14px;border-radius:10px;font-size:13.5px;font-weight:500;line-height:1.45}
+.form-status.ok{display:block;background:rgba(16,185,129,.14);border:1px solid rgba(52,211,153,.35);color:#6EE7B7}
+.form-status.err{display:block;background:rgba(239,68,68,.14);border:1px solid rgba(248,113,113,.35);color:#FCA5A5}
+.form-status a{text-decoration:underline;color:#fff;font-weight:600}
 
 /* FOOTER */
 footer{background:var(--paper-2);border-top:1px solid var(--line);padding:24px 0 34px;font-size:12.5px;color:var(--muted)}
@@ -924,7 +923,8 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
   .hero-bento{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:980px){
-  .fb-top,.builds-grid,.contact-grid,.proto-card,.exp-play-grid,.think-grid,.ef-feat-grid,.think-story,.fp-row-3,.fp-row-2{grid-template-columns:1fr}
+  .hero-split,.fb-top,.builds-grid,.contact-grid,.proto-card,.exp-play-grid,.think-grid,.ef-feat-grid,.think-story,.fp-row-3,.fp-row-2{grid-template-columns:1fr}
+  .hero-id{padding-left:0;border-left:none;padding-top:20px;border-top:1px solid var(--line);flex-direction:row;align-items:center}
   .cb-stats,.pillars,.tools-bar,.proc-horiz{grid-template-columns:repeat(2,1fr)}
   .exp-card summary.exp-bar{grid-template-columns:1fr auto;gap:8px 14px}
   .exp-col-l{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
@@ -935,10 +935,10 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
   html{scroll-padding-top:76px}
   .nav-links,.nav-strip{display:none}
   nav .wrap{min-height:56px;padding-top:8px;padding-bottom:8px}
-  .hero{padding:36px 0 44px}
-  .hero-top{grid-template-columns:1fr}
-  .hero-avatar-card{width:fit-content}
-  .hero-bento{grid-template-columns:1fr}
+  .hero{padding:44px 0 48px}
+  .hero-stats{grid-template-columns:1fr;gap:22px;margin-top:36px;padding-top:28px}
+  .hstat,.hstat + .hstat{padding:0;border-left:none}
+  .hstat + .hstat{padding-top:20px;border-top:1px solid var(--line)}
   .stepper-tabs{grid-template-columns:1fr 1fr}
   .exp-card summary.exp-bar{display:flex;flex-direction:column;align-items:stretch;gap:8px;position:relative;padding-right:46px}
   .exp-col-l{flex-direction:column;gap:2px}
@@ -1024,73 +1024,48 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
 
 <main id="top">
 
-  <!-- HERO -->
+  <!-- HERO: Editorial Split + Open Statistics Strip -->
   <header class="hero">
     <div class="wrap">
-      <div class="hero-top">
-        <h1 class="h-display rv in">Turning big jobs into<br>small jobs with AI.</h1>
-        <p class="hero-sub rv in">
-          Fifteen years from the frontline to operational leadership, now focused on building AI tools that actually get used. I design workflows, measure whether they work, and help organisations turn AI from a talking point into everyday output.
-        </p>
+      <div class="hero-split">
+        <div class="hero-intro">
+          <h1 class="h-display">Turning big jobs into<br>small jobs with AI.</h1>
+          <p>
+            Fifteen years from the frontline to operational leadership, now focused on building AI tools that actually get used. I design workflows, measure whether they work, and help organisations turn AI from a talking point into everyday output.
+          </p>
+        </div>
+
+        <aside class="hero-id" aria-label="About Josh Lloyd">
+          <img src="assets/avatar.jpg" width="88" height="88" alt="Portrait photo of Josh Lloyd">
+          <div>
+            <div class="hero-id-name">Josh Lloyd</div>
+            <div class="hero-id-role">Applied AI &amp; Transformation Lead</div>
+            <div class="hero-id-co">Virgin Media O2</div>
+            <div class="hero-id-loc">Birmingham · Open to London, Manchester &amp; Remote</div>
+          </div>
+        </aside>
       </div>
 
-      <!-- 4-Card Editorial Bento (Realised -> Live Scale -> Forecast) -->
-      <div class="hero-bento rv in">
-        <article class="kpi-card">
-          <div class="kpi-profile-top">
-            <img src="assets/avatar.jpg" width="50" height="50" alt="Portrait photo of Josh Lloyd">
-            <b>Josh Lloyd</b>
-          </div>
-          <div class="kpi-mid">
-            <div class="kpi-label">Applied AI &amp; Analytics Specialist</div>
-            <span class="kpi-co">Virgin Media O2</span>
-          </div>
-          <div class="kpi-foot">
-            <div class="kpi-loc">Birmingham · London, Manchester &amp; Remote</div>
-          </div>
-        </article>
-
-        <article class="kpi-card">
-          <div class="kpi-top">
-            <span class="ev-pill real">Realised</span>
-            <div class="kpi-num">£100k+<small>/yr</small></div>
-          </div>
-          <div class="kpi-mid">
-            <div class="kpi-label">80% AI Containment · 3× Output</div>
-            <span class="kpi-co">easyfundraising</span>
-          </div>
-          <div class="kpi-foot">
-            <a href="case-studies/easyfundraising.html" class="kpi-link">easyfundraising Case Study →</a>
-          </div>
-        </article>
-
-        <article class="kpi-card">
-          <div class="kpi-top">
-            <span class="ev-pill live">Live Scale &amp; Baseline</span>
-            <div class="kpi-num">12M+<small>/yr</small></div>
-          </div>
-          <div class="kpi-mid">
-            <div class="kpi-label">Interactions Measured</div>
-            <span class="kpi-co">Virgin Media O2</span>
-          </div>
-          <div class="kpi-foot">
-            <a href="case-studies/nlu-evaluation.html" class="kpi-link">NLU Transformation Case Study →</a>
-          </div>
-        </article>
-
-        <article class="kpi-card">
-          <div class="kpi-top">
-            <span class="ev-pill fcst">Forecast · Not Yet Realised</span>
-            <div class="kpi-num">£1M+<small>/yr</small></div>
-          </div>
-          <div class="kpi-mid">
-            <div class="kpi-label">Operating Cost Opportunity</div>
-            <span class="kpi-co">Virgin Media O2 · Scout Agent</span>
-          </div>
-          <div class="kpi-foot">
-            <a href="case-studies/scout-agent.html" class="kpi-link">Scout Agent Case Study →</a>
-          </div>
-        </article>
+      <!-- Open Statistics Strip -->
+      <div class="hero-stats" aria-label="Headline outcomes">
+        <div class="hstat">
+          <div class="hstat-num">£100k+</div>
+          <div class="hstat-label">Annual savings delivered</div>
+          <div class="hstat-meta">easyfundraising · 80% AI containment · 3× output</div>
+          <a href="case-studies/easyfundraising.html" class="hstat-link">easyfundraising Case Study →</a>
+        </div>
+        <div class="hstat">
+          <div class="hstat-num">12M+</div>
+          <div class="hstat-label">Customer interactions analysed annually</div>
+          <div class="hstat-meta">Virgin Media O2 · Annual interactions</div>
+          <a href="case-studies/nlu-evaluation.html" class="hstat-link">NLU Transformation Case Study →</a>
+        </div>
+        <div class="hstat">
+          <div class="hstat-num">£1M+</div>
+          <div class="hstat-label">Potential annual savings</div>
+          <div class="hstat-meta">Scout Agent · Forecast (not yet realised)</div>
+          <a href="case-studies/scout-agent.html" class="hstat-link">Scout Agent Case Study →</a>
+        </div>
       </div>
     </div>
   </header>
@@ -1103,11 +1078,11 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
           <div>
             <h2>My latest project: Scout Agent</h2>
             <p class="fb-desc">
-              Auditing chat journeys used to take days. Now Virgin Media Product Owners type one sentence into a Gemini Enterprise workflow I built, and it's done in minutes. It audits our virtual assistant, checks its own maths, builds an interactive webpage of fixes, and generates developer tickets in a couple of clicks. Click <strong>Start Workflow</strong> below to see how it works.
+              Auditing chat journeys used to take days. Now Virgin Media Product Owners type one sentence into a Gemini Enterprise workflow I built, and it is done in minutes. It audits our virtual assistant, checks its own maths, builds an interactive webpage of fixes, and generates developer tickets in a couple of clicks. Click Start Workflow below to see how it works.
             </p>
           </div>
           <div class="sb-actions">
-            <button type="button" class="btn" data-open-demo>See Example Output ↗</button>
+            <button type="button" class="btn" data-open-demo>See Example Output (Fictional Data) ↗</button>
             <a href="case-studies/scout-agent.html" class="btn ghost-dark">Read Case Study →</a>
           </div>
         </div>
@@ -1616,18 +1591,16 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
           </aside>
         </div>
 
-        <div class="form-card rv">
-          <form class="cform" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
-            <input type="hidden" name="access_key" value="791cef70-12f3-4ac2-9ba2-476be05a5af5">
-            <input type="hidden" name="from_name" value="joshlloyd.work Portfolio">
-            <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <label><span class="sr-lbl">Your name</span><input name="name" required autocomplete="name" placeholder="Your name"></label>
-            <label><span class="sr-lbl">Your email</span><input name="email" type="email" required autocomplete="email" placeholder="Your email"></label>
-            <label class="full msg-lbl"><span class="sr-lbl">Message</span><textarea name="message" required placeholder="Tell me a little about the role, team, or problem you're tackling..."></textarea></label>
-            <button type="submit" class="btn full" id="contactSubmit" style="padding:13px">Email Josh →</button>
-            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-          </form>
-        </div>
+        <form class="cform" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="791cef70-12f3-4ac2-9ba2-476be05a5af5">
+          <input type="hidden" name="from_name" value="joshlloyd.work Portfolio">
+          <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label>Your name<input name="name" required autocomplete="name" placeholder="Name"></label>
+          <label>Your email<input name="email" type="email" required autocomplete="email" placeholder="Email address"></label>
+          <label class="full">Your message<textarea name="message" required placeholder="Tell me a little about the role, team, or problem you're tackling..."></textarea></label>
+          <button type="submit" class="btn full" id="contactSubmit" style="padding:13px">Email Josh →</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </div>
   </section>
@@ -1898,12 +1871,12 @@ function corpus(){
     text = (text || '').replace(/[●•]/g, '').replace(/\s+/g, ' ').trim();
     if (text.length > 3 && !U.some(u => u.text === text)) U.push({ text, src, el });
   };
-  add(`Josh Lloyd - Applied AI & Transformation Lead. ${END(T($1('.hero h1')))} ${END(T($1('.hero-sub')))}`, 'Overview', $1('.hero'));
+  add(`Josh Lloyd - Applied AI & Transformation Lead. ${END(T($1('.hero h1')))} ${END(T($1('.hero-intro p')))}`, 'Overview', $1('.hero'));
   const fb = $1('.flagship-build');
   if (fb) add(`${T($1('h2,h3', fb))}: ${T($1('.fb-desc', fb))} 14-step 12-agent workflow: read-only SharePoint JSON ingest, 4 specialist audits, red-team evidence and anti-double-counting QA, AI commercial maths sanity check, executive HTML dashboard, human-in-the-loop PO gate, and ticket-ready AWS Connect developer specs.`, 'AI Builds', fb);
   $all('.fp-card').forEach(b => add(`${T($1('.fp-tag', b))} - ${T($1('h3', b))}: ${$all('.fp-copy', b).map(p => T(p)).join(' ')}`, 'AI Builds', b));
   $all('.play-card').forEach(p => add(`${T($1('.b-tag', p))} - ${T($1('h3', p))}: ${T($1('p', p))} ${$all('li', p).map(li => T(li)).join(' ')}`, 'AI Builds', p));
-  $all('.hero-bento .kpi-card').slice(1).forEach(c => add(`${T($1('.ev-pill', c))} (${T($1('.kpi-co', c))}): ${T($1('.kpi-num', c))} ${T($1('.kpi-label', c))}. ${T($1('.kpi-note', c))}`, 'Impact', c));
+  $all('.hero-stats .hstat').forEach(c => add(`${T($1('.hstat-num', c))} ${T($1('.hstat-label', c))} (${T($1('.hstat-meta', c))})`, 'Impact', c));
   $all('.exp-card').forEach(g => {
     const co = T($1('.exp-co', g)), ti = T($1('h3', g)), meta = T($1('.exp-meta', g));
     add(`${ti} at ${co} (${meta}). ${T($1('.exp-lead', g))}`, 'Experience', g);
@@ -2200,12 +2173,12 @@ function buildsCards(units, q){
 }
 
 function impactCarousel(){
-  const kpis = $all('.hero-bento .kpi-card').slice(1);
+  const kpis = $all('.hero-stats .hstat');
   return `<div class="bcard">
     <small>Headline Outcomes · Realised First</small>
     <b class="rt">Commercial &amp; Operational Impact</b>
     <div class="tg-stats">
-      ${kpis.map(k => `<div class="tg-tile"><b${$1('.ev-pill.real', k) ? ' class="grn"' : ''}>${esc(T($1('.kpi-num', k)))}</b><span>${esc(T($1('.kpi-label', k)))} (${esc(T($1('.kpi-co', k)))})</span></div>`).join('')}
+      ${kpis.map((k, idx) => `<div class="tg-tile"><b${idx === 0 ? ' class="grn"' : ''}>${esc(T($1('.hstat-num', k)))}</b><span>${esc(T($1('.hstat-label', k)))} (${esc(T($1('.hstat-meta', k)))})</span></div>`).join('')}
       <div class="tg-tile"><b class="grn">5×</b><span>Cause verification throughput (easyfundraising)</span></div>
     </div>
     <p class="rl">Realised £100k+/yr &amp; 80% containment at easyfundraising, 20% fewer questions per chat across ~6M VM chats/yr, and £1M+/yr forecast opportunity (not yet realised) from Scout Agent at VMO2.</p>
