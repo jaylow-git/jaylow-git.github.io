@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scout Agent Case Study · Josh Lloyd</title>
+<meta name="description" content="How Josh Lloyd evolved Scout Agent from a manual Copilot Studio prototype into a 14-step Gemini Enterprise multi-agent workflow used by Virgin Media O2 Product Owners.">
+<link rel="canonical" href="https://joshlloyd.work/case-studies/scout-agent.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F172A'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='28' fill='%23FFFFFF'%3EJL%3Ctspan fill='%232563EB'%3E.%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FFFFFF;--paper-alt:#F6F7F9;--surface:#FFFFFF;--ink:#0F172A;--ink-2:#334155;--muted:#64748B;
+  --line:rgba(15,23,42,.09);--line-strong:rgba(15,23,42,.16);
+  --cobalt:#2563EB;--cobalt-dark:#1D4ED8;--cobalt-soft:rgba(37,99,235,.09);
+  --emerald:#059669;--amber:#B45309;
+  --serif:'Plus Jakarta Sans',system-ui,sans-serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+  --r-lg:22px;--r-md:16px;--r-sm:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:16px;line-height:1.65}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px;border-radius:4px}
+.wrap{max-width:920px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .nav-in{max-width:920px;margin:0 auto;padding:0 24px;height:66px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.back-link{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.back-link:hover{color:var(--cobalt)}
+.nav-r{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:13.5px;font-weight:600;padding:9px 16px;border-radius:980px;background:var(--ink);color:#fff;border:1px solid var(--ink);transition:.15s;white-space:nowrap}
+.btn:hover{background:var(--cobalt);border-color:var(--cobalt)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+.btn.ghost:hover{border-color:var(--ink);background:var(--surface)}
+
+header.cs-hero{padding:52px 0 36px;border-bottom:1px solid var(--line)}
+.eyebrow-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--cobalt)}
+.ev-pill{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:980px;background:rgba(217,119,6,.12);color:#92400E;border:1px solid rgba(217,119,6,.24)}
+h1{font-family:var(--serif);font-size:clamp(34px,5vw,52px);font-weight:600;line-height:1.06;letter-spacing:-.025em;color:var(--ink)}
+.lede{font-size:18px;line-height:1.58;color:var(--ink-2);margin-top:16px;max-width:68ch}
+.hero-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+
+.kpi-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:32px}
+.kpi{background:#F6F7F9;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:18px}
+.kpi b{display:block;font-family:var(--serif);font-size:28px;font-weight:700;line-height:1.1;color:var(--ink)}
+.kpi span{display:block;font-size:12.5px;font-weight:600;color:var(--ink-2);margin-top:6px}
+.kpi small{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+
+main{padding:44px 0 72px}
+section.cs-sec{margin-bottom:44px}
+section.cs-sec h2{font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:-.015em;margin-bottom:14px;color:var(--ink)}
+section.cs-sec p{color:var(--ink-2);margin-bottom:14px;max-width:72ch}
+section.cs-sec ul{margin:12px 0 14px 20px;color:var(--ink-2);display:flex;flex-direction:column;gap:8px;max-width:72ch}
+section.cs-sec li strong{color:var(--ink)}
+
+.evo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0}
+.evo-card{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r-md);padding:20px;display:flex;flex-direction:column;gap:8px}
+.evo-card.current{background:var(--ink);color:#F3F4F6;border-color:var(--ink)}
+.evo-card .ver{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--cobalt)}
+.evo-card.current .ver{color:#93C5FD}
+.evo-card h3{font-family:var(--serif);font-size:19px;font-weight:600}
+.evo-card p{font-size:13.5px;line-height:1.5;color:var(--ink-2);margin:0}
+.evo-card.current p{color:#CBD5E1}
+.evo-card .lim{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.evo-card.current .lim{border-color:rgba(255,255,255,.14);color:#93C5FD}
+
+.callout{background:var(--surface);border:1px solid var(--line-strong);border-left:4px solid var(--cobalt);border-radius:var(--r-md);padding:20px 22px;margin:20px 0}
+.callout.warn{border-left-color:var(--amber);background:#FFFBEB}
+.callout b{display:block;font-size:15px;color:var(--ink);margin-bottom:6px}
+.callout p{margin:0;font-size:14.5px;color:var(--ink-2)}
+
+.arch-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0}
+.arch-item{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);padding:15px 16px}
+.arch-item span{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--cobalt);display:block;margin-bottom:4px}
+.arch-item b{display:block;font-size:14.5px;color:var(--ink);margin-bottom:4px}
+.arch-item p{font-size:13px;color:var(--muted);margin:0;line-height:1.45}
+
+.next-strip{border-top:1px solid var(--line);padding-top:34px;margin-top:48px}
+.next-strip h3{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:14px}
+.next-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.next-card{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r-md);padding:18px 20px;transition:.15s}
+.next-card:hover{border-color:var(--cobalt);transform:translateY(-2px)}
+.next-card small{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;color:var(--cobalt);display:block;margin-bottom:4px}
+.next-card b{font-family:var(--serif);font-size:18px;display:block;color:var(--ink)}
+.next-card span{font-size:13px;color:var(--muted);display:block;margin-top:4px}
+
+footer{border-top:1px solid var(--line);padding:26px 0 44px;font-size:12.5px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media(max-width:780px){
+  .kpi-bar,.evo-grid,.arch-list,.next-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .wrap{padding:0 18px}
+  nav .nav-in{padding:0 18px;height:58px;gap:8px}
+  .back-link{font-size:13px;gap:5px}
+  .back-full{display:none}
+  .nav-r{gap:6px}
+  .nav-r .btn{font-size:12px;padding:7px 12px}
+  header.cs-hero{padding:36px 0 28px}
+  .ev-pill{border-radius:10px;line-height:1.35}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Case study navigation">
+  <div class="nav-in">
+    <a href="../index.html#builds" class="back-link">← Back<span class="back-full"> to Portfolio</span></a>
+    <div class="nav-r">
+      <a href="../cv/Josh_Lloyd_CV.pdf" target="_blank" rel="noopener" class="btn ghost">CV (PDF) ↓</a>
+      <a href="../index.html#contact" class="btn">Get in touch</a>
+    </div>
+  </div>
+</nav>
+
+<header class="cs-hero">
+  <div class="wrap">
+    <div class="eyebrow-row">
+      <span class="eyebrow">Virgin Media O2</span>
+      <span class="ev-pill">Deployed · Forecast Not Yet Realised</span>
+    </div>
+    <h1>Scout Agent: from days of manual chat audits to a 14-step multi-agent workflow.</h1>
+    <p class="lede">
+      How I iterated across three platforms to build a self-checking Gemini Enterprise workflow that audits Virgin Media's virtual assistant journeys, verifies its own commercial maths, builds an interactive HTML brief, and outputs ticket-ready developer specs.
+    </p>
+    <div class="hero-acts">
+      <a href="../demos/scout-agent-demo.html" target="_blank" rel="noopener" class="btn">Launch Fictional Sample Output ↗</a>
+      <a href="../index.html#builds" class="btn ghost">View 3D Walkthrough on Home</a>
+    </div>
+
+    <div class="kpi-bar">
+      <div class="kpi">
+        <b>14 Steps</b>
+        <span>12 specialist agents</span>
+        <small>End-to-end Gemini Enterprise workflow with a human PO gate.</small>
+      </div>
+      <div class="kpi">
+        <b>Days → Mins</b>
+        <span>Audit turnaround</span>
+        <small>Replaced manual JSON trawling with a one-sentence request.</small>
+      </div>
+      <div class="kpi">
+        <b>2 / 2 POs</b>
+        <span>Active adoption</span>
+        <small>Tested by both webchat POs and Head of Department; now used by both.</small>
+      </div>
+      <div class="kpi">
+        <b>£1M+/yr*</b>
+        <span>Forecast opportunity</span>
+        <small>~£50k forecast/area across 22 areas. Not yet realised.</small>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <section class="cs-sec">
+      <h2>1. The Problem</h2>
+      <p>
+        Virgin Media's virtual assistant spans dozens of customer journeys across billing, faults, packages, and account changes. Auditing a single area meant downloading raw AWS Connect flow JSON files, cross-referencing performance spreadsheets, checking whether customer-facing copy still matched the live website, spotting technical debt or accessibility issues, and translating findings into clear developer tickets.
+      </p>
+      <p>
+        That manual process took days per area, relied heavily on specialist insight time, and made it hard for Product Owners to quickly compare which fixes carried the highest commercial upside and lowest delivery risk.
+      </p>
+    </section>
+
+    <section class="cs-sec">
+      <h2>2. My Role</h2>
+      <p>
+        I conceived, designed, built, evaluated, and iterated Scout Agent end to end using AI-assisted development and multi-agent orchestration (without writing traditional production application code). I owned the prompt architecture, read-only data design, QA guardrails, stakeholder testing with both webchat Product Owners (Virgin Media and O2) and the Head of Conversational Commerce AI, and the final workflow handoff.
+      </p>
+    </section>
+
+    <section class="cs-sec">
+      <h2>3. Iteration: V1 → V2 → V3</h2>
+      <p>
+        Scout Agent did not start as a 14-step workflow. Each version solved a specific friction point uncovered by real usage:
+      </p>
+      <div class="evo-grid">
+        <div class="evo-card">
+          <span class="ver">Version 1 · Copilot Studio</span>
+          <h3>Manual 4-lens check</h3>
+          <p>Users manually uploaded JSON flow files and received an evaluation across four specialist lenses.</p>
+          <div class="lim">Limitation: No Top 10 ranking, no commercial forecasting, no HTML output, and no developer tickets.</div>
+        </div>
+        <div class="evo-card">
+          <span class="ver">Version 2 · Gemini Multi-Agent Chat</span>
+          <h3>Sub-agents with manual handoffs</h3>
+          <p>Stored mapping files in agent knowledge. Users asked "how can we improve billing?", uploaded JSON files 10 at a time, and got a ranked Top 10 with forecasting.</p>
+          <div class="lim">Limitation: Users had to manually prompt every handoff from one sub-agent to the next.</div>
+        </div>
+        <div class="evo-card current">
+          <span class="ver">Version 3 · Gemini Enterprise Workflow</span>
+          <h3>Automated pipeline + QA + Dev Specs</h3>
+          <p>Automatically pulls read-only files from SharePoint, runs 4 parallel audits, red-teams evidence and maths, generates an interactive HTML dashboard, and writes dev specs on demand.</p>
+          <div class="lim">Result: One-sentence trigger, trusted by both webchat POs in live roadmap planning.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec">
+      <h2>4. Architecture &amp; How It Works</h2>
+      <p>
+        The deployed V3 workflow orchestrates 12 specialist agents across 14 steps so each model holds a narrow, auditable responsibility instead of one overloaded prompt:
+      </p>
+      <div class="arch-list">
+        <div class="arch-item">
+          <span>Steps 01 - 03 · Ingestion</span>
+          <b>Read-Only SharePoint Pull</b>
+          <p>Reads the user's plain-English topic, resolves the relevant journeys from a mapping table, and fetches flow JSON and performance data via read-only SharePoint access.</p>
+        </div>
+        <div class="arch-item">
+          <span>Steps 04 - 07 · 4 Specialist Audits</span>
+          <b>CX, Live Web, Tech Debt &amp; WCAG</b>
+          <p>Four independent auditors inspect customer friction, verify claims against the live website, flag structural tech debt, and flag potential WCAG accessibility issues.</p>
+        </div>
+        <div class="arch-item">
+          <span>Steps 08 - 10 · Synthesis &amp; QA</span>
+          <b>Red-Team &amp; Commercial Maths Checks</b>
+          <p>Consolidates findings into a Top 10 priority list, then runs dedicated Red-Team QA (catching unsupported claims and double-counting) and an AI maths sanity check before anything reaches a human.</p>
+        </div>
+        <div class="arch-item">
+          <span>Steps 11 - 14 · Output &amp; PO Gate</span>
+          <b>HTML Dashboard → Dev Spec Builder</b>
+          <p>Generates an interactive HTML report for Product Owners. Once a PO selects which recommendations to pursue, Step 14 pulls full technical context from earlier steps to draft developer tickets.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec">
+      <h2>5. Evaluation, Guardrails &amp; PO Feedback</h2>
+      <p>
+        Two design decisions mattered most for moving Scout Agent from an impressive demo to a tool Product Owners actually trust:
+      </p>
+      <ul>
+        <li><strong>Built-in QA before human review:</strong> Once the Top 10 ranking and forecasting were working, I added dedicated Red-Team and Maths QA agents before generating the HTML report. That caught unsupported claims and prevented the same customer volume from being double-counted across two recommendations before PO review.</li>
+        <li><strong>Read-only by design:</strong> The workflow only reads exported flow JSON and performance files from SharePoint. It never modifies live configuration or writes back to production systems, avoiding any risk of unintended production changes.</li>
+        <li><strong>Step 14 came directly from PO feedback:</strong> During testing, when a PO asked <em>"what attribute do we need to change for point 3?"</em>, the HTML-generating agent did not know because it only saw the summarised QA output. I added a final Dev Spec Builder agent that pulls from earlier technical steps and mapping files so POs get exact, ticket-ready detail without re-running the audit.</li>
+      </ul>
+      <div class="callout warn">
+        <b>Honest evidence note on the £1M+/yr figure</b>
+        <p>The £1M+/yr figure is a <strong>forecast opportunity, not yet realised savings</strong>. It reflects ~£50k average forecast operating cost opportunity per area across 22 Virgin Media journey areas. Recommendations still require Product Owner prioritisation and engineering delivery to convert into realised savings.</p>
+      </div>
+    </section>
+
+    <section class="cs-sec">
+      <h2>6. Outcomes &amp; Lessons Learned</h2>
+      <ul>
+        <li><strong>Adopted by the real users:</strong> Webchat has two Product Owners (one for Virgin Media, one for O2). Both tested the workflow alongside the Head of Conversational Commerce AI, and both POs now actively use it.</li>
+        <li><strong>Narrow agents beat giant prompts:</strong> Separating auditing, red-teaming, maths verification, HTML formatting, and developer ticket writing made failures easy to spot and fix without breaking unrelated stages.</li>
+        <li><strong>Context loss is a hidden multi-agent failure mode:</strong> Summarising between stages saves tokens, but if a downstream user asks for implementation detail, the final agent needs structured access back to the raw upstream technical findings.</li>
+      </ul>
+    </section>
+
+    <div class="next-strip">
+      <h3>Explore the other case studies</h3>
+      <div class="next-grid">
+        <a href="nlu-evaluation.html" class="next-card">
+          <small>Virgin Media O2 · Live Baseline &amp; Evaluation</small>
+          <b>5-Persona NLU Testing &amp; VM Triage Upgrade</b>
+          <span>20% fewer questions per chat across ~6M chats/yr, +20% O2 matching, 87% F1, and the Containment Paradox.</span>
+        </a>
+        <a href="easyfundraising.html" class="next-card">
+          <small>easyfundraising · Realised Production ROI</small>
+          <b>easyfundraising GenAI Agent &amp; 5× Ops Redesign</b>
+          <span>80% AI containment, £100k+/yr realised FTE savings, 3× team output, and 5× registration throughput.</span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Josh Lloyd · Case study anonymised for commercial confidentiality.</span>
+    <a href="../index.html">joshlloyd.work</a>
+  </div>
+</footer>
+
+</body>
+</html>

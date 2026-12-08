@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>easyfundraising GenAI &amp; Ops Case Study · Josh Lloyd</title>
+<meta name="description" content="How Josh Lloyd built easyfundraising's generative AI support agent from scratch to 80% containment (£100k+/yr realised FTE savings, 3x team output) and redesigned cause verification for 5x throughput.">
+<link rel="canonical" href="https://joshlloyd.work/case-studies/easyfundraising.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F172A'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='28' fill='%23FFFFFF'%3EJL%3Ctspan fill='%232563EB'%3E.%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FFFFFF;--surface:#FFFFFF;--ink:#0F172A;--ink-2:#334155;--muted:#64748B;
+  --line:rgba(15,23,42,.09);--line-strong:rgba(15,23,42,.16);
+  --cobalt:#2563EB;--emerald:#059669;
+  --serif:'Plus Jakarta Sans',system-ui,sans-serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+  --r-md:16px;--r-sm:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:16px;line-height:1.65}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px;border-radius:4px}
+.wrap{max-width:920px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .nav-in{max-width:920px;margin:0 auto;padding:0 24px;height:66px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.back-link{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.back-link:hover{color:var(--cobalt)}
+.nav-r{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:13.5px;font-weight:600;padding:9px 16px;border-radius:980px;background:var(--ink);color:#fff;border:1px solid var(--ink);transition:.15s;white-space:nowrap}
+.btn:hover{background:var(--cobalt);border-color:var(--cobalt)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+.btn.ghost:hover{border-color:var(--ink);background:var(--surface)}
+
+header.cs-hero{padding:52px 0 36px;border-bottom:1px solid var(--line)}
+.eyebrow-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--cobalt)}
+.ev-pill{display:inline-flex;align-items:center;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:980px;background:rgba(5,150,105,.12);color:#047857;border:1px solid rgba(5,150,105,.26)}
+h1{font-family:var(--serif);font-size:clamp(34px,5vw,50px);font-weight:600;line-height:1.06;letter-spacing:-.025em;color:var(--ink)}
+.lede{font-size:18px;line-height:1.58;color:var(--ink-2);margin-top:16px;max-width:68ch}
+
+.kpi-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:32px}
+.kpi{background:#F6F7F9;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:18px}
+.kpi b{display:block;font-family:var(--serif);font-size:28px;font-weight:700;line-height:1.1;color:var(--ink)}
+.kpi span{display:block;font-size:12.5px;font-weight:600;color:var(--ink-2);margin-top:6px}
+.kpi small{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+
+main{padding:44px 0 72px}
+section.cs-sec{margin-bottom:44px}
+section.cs-sec h2{font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:-.015em;margin-bottom:14px;color:var(--ink)}
+section.cs-sec p{color:var(--ink-2);margin-bottom:14px;max-width:72ch}
+section.cs-sec ul{margin:12px 0 14px 20px;color:var(--ink-2);display:flex;flex-direction:column;gap:8px;max-width:72ch}
+section.cs-sec li strong{color:var(--ink)}
+
+.pipe-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:20px 0}
+.pipe-step{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r-md);padding:18px}
+.pipe-step span{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--cobalt);display:block;margin-bottom:6px}
+.pipe-step b{display:block;font-size:15px;color:var(--ink);margin-bottom:6px;line-height:1.3}
+.pipe-step p{font-size:13.5px;color:var(--ink-2);margin:0;line-height:1.5}
+
+.callout{background:var(--surface);border:1px solid var(--line-strong);border-left:4px solid var(--emerald);border-radius:var(--r-md);padding:20px 22px;margin:20px 0}
+.callout b{display:block;font-size:15px;color:var(--ink);margin-bottom:6px}
+.callout p{margin:0;font-size:14.5px;color:var(--ink-2)}
+
+.next-strip{border-top:1px solid var(--line);padding-top:34px;margin-top:48px}
+.next-strip h3{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:14px}
+.next-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.next-card{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r-md);padding:18px 20px;transition:.15s}
+.next-card:hover{border-color:var(--cobalt);transform:translateY(-2px)}
+.next-card small{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;color:var(--cobalt);display:block;margin-bottom:4px}
+.next-card b{font-family:var(--serif);font-size:18px;display:block;color:var(--ink)}
+.next-card span{font-size:13px;color:var(--muted);display:block;margin-top:4px}
+
+footer{border-top:1px solid var(--line);padding:26px 0 44px;font-size:12.5px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media(max-width:780px){
+  .kpi-bar,.pipe-grid,.next-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .wrap{padding:0 18px}
+  nav .nav-in{padding:0 18px;height:58px;gap:8px}
+  .back-link{font-size:13px;gap:5px}
+  .back-full{display:none}
+  .nav-r{gap:6px}
+  .nav-r .btn{font-size:12px;padding:7px 12px}
+  header.cs-hero{padding:36px 0 28px}
+  .ev-pill{border-radius:10px;line-height:1.35}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Case study navigation">
+  <div class="nav-in">
+    <a href="../index.html#featured" class="back-link">← Back<span class="back-full"> to Portfolio</span></a>
+    <div class="nav-r">
+      <a href="../cv/Josh_Lloyd_CV.pdf" target="_blank" rel="noopener" class="btn ghost">CV (PDF) ↓</a>
+      <a href="../index.html#contact" class="btn">Get in touch</a>
+    </div>
+  </div>
+</nav>
+
+<header class="cs-hero">
+  <div class="wrap">
+    <div class="eyebrow-row">
+      <span class="eyebrow">easyfundraising</span>
+      <span class="ev-pill">Realised Production Impact</span>
+    </div>
+    <h1>80% GenAI containment, £100k+/yr realised savings, and a 5× verification redesign.</h1>
+    <p class="lede">
+      How I built easyfundraising's generative AI support agent from scratch, redesigned manual good cause verification with data and engineering from ~200 to ~1,000 causes a day, eliminated Q4 overtime, and cut FTE costs by 25% through natural attrition during rapid PE-backed growth.
+    </p>
+
+    <div class="kpi-bar">
+      <div class="kpi">
+        <b>80%</b>
+        <span>AI containment</span>
+        <small>Realised across live chat and email on Zendesk Advanced AI (Gen3 EAP).</small>
+      </div>
+      <div class="kpi">
+        <b>£100k+/yr</b>
+        <span>Realised cost avoidance</span>
+        <small>25% FTE reduction via natural attrition plus Q4 overtime eliminated.</small>
+      </div>
+      <div class="kpi">
+        <b>5×</b>
+        <span>Verification throughput</span>
+        <small>Good cause checks scaled from ~200 to ~1,000/day; 1 owner year-round.</small>
+      </div>
+      <div class="kpi">
+        <b>3×</b>
+        <span>Team output</span>
+        <small>Freed advisers from repetitive tier-one work onto retention and complex help.</small>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <section class="cs-sec">
+      <h2>1. The Problem: Rapid Growth Meets Two Manual Bottlenecks</h2>
+      <p>
+        Following significant private equity investment, easyfundraising was scaling rapidly, with both good cause registrations and customer support tickets growing sharply year on year. Without operational change, the support team would have needed to expand headcount just to keep pace.
+      </p>
+      <p>
+        On top of high tier-one support volume, good cause onboarding was a major manual bottleneck. Because the registration form was intentionally lightweight to maximise sign-ups, every new registration generated a support ticket. Advisers had to verify each cause individually, confirming both a legitimate digital footprint and the registrant's genuine connection to the cause, while unverified causes sat on hold and could not raise funds.
+      </p>
+      <p>
+        In Q4 peak, multiple team members spent all day verifying causes and still fell behind as new registrations poured in. The whole team worked paid overtime late into the night and had to extend SLAs just to stay afloat.
+      </p>
+    </section>
+
+    <section class="cs-sec">
+      <h2>2. My Role</h2>
+      <p>
+        As Customer Service Manager (AI Implementation Lead), I managed customer service and outbound charity sales while leading both transformations end to end: building the knowledge base and guardrailed GenAI support agent from scratch, designing the bulk cause-verification workflow alongside the data and engineering teams, configuring the Zendesk automation layer, and driving team-wide AI adoption.
+      </p>
+    </section>
+
+    <section class="cs-sec">
+      <h2>3. Workstream A: Guardrailed GenAI Support Agent (80% Containment)</h2>
+      <p>
+        There was no public knowledge base structured for AI retrieval when I started. I built the entire public knowledge base from scratch as the grounding layer, then configured and launched Zendesk Advanced AI (Gen3 early access) across live chat and email.
+      </p>
+      <ul>
+        <li><strong>Strict human-only boundaries:</strong> Account authentication and password resets were deliberately kept human-only so security and customer trust were never traded for containment points.</li>
+        <li><strong>QA &amp; team enablement:</strong> Built the voice and chat QA scorecard to track answer accuracy alongside containment, trained staff on AI ticket drafting, and ran cross-functional prompting workshops across the wider business.</li>
+      </ul>
+    </section>
+
+    <section class="cs-sec">
+      <h2>4. Workstream B: Bulk Cause Verification Redesign (5× Throughput)</h2>
+      <p>
+        Every cause still needed a human legitimacy check, so I worked with the data and dev teams to redesign the process around bulk verification at pace rather than one-ticket-at-a-time checking:
+      </p>
+      <div class="pipe-grid">
+        <div class="pipe-step">
+          <span>Step 01 · Daily Tableau Export</span>
+          <b>Pull &amp; Fuzzy-Match Duplicates</b>
+          <p>Download all causes registered that day from Tableau, with built-in fuzzy matching against already-registered causes so duplicates are spotted immediately.</p>
+        </div>
+        <div class="pipe-step">
+          <span>Step 02 · Excel Macro Workbench</span>
+          <b>Pre-Populated Research Links</b>
+          <p>A human adviser runs an Excel macro that auto-generates verification helpers (Google search links for the cause, website URLs pulled from email domains, and status fields) so individual validation runs at 5× the pace.</p>
+        </div>
+        <div class="pipe-step">
+          <span>Step 03 · Dev Upload Tool</span>
+          <b>Batch Upload to Internal Tool</b>
+          <p>Once verified in the sheet, the file is uploaded into a lightweight uploader built by the engineering team to process the full batch in one go.</p>
+        </div>
+        <div class="pipe-step">
+          <span>Step 04 · Personalised Zendesk Dispatch</span>
+          <b>Automated Macro Routing</b>
+          <p>I configured the Zendesk side so quick indicator flags on the spreadsheet automatically trigger personalised Zendesk emails and macros (for example, requesting a specific missing piece of verification evidence).</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec">
+      <h2>5. How the Realised Cost Savings Worked</h2>
+      <p>
+        Pairing <strong>80% GenAI containment</strong> on live chat and email with the <strong>5× bulk verification workflow</strong> transformed both year-round capacity and Q4 peak resilience:
+      </p>
+      <ul>
+        <li><strong>25% FTE cost reduction (£100k+/yr realised) via natural attrition:</strong> Instead of expanding headcount to match rapid YoY growth, we scaled the team down cleanly through natural attrition while tripling team output on higher-value retention work.</li>
+        <li><strong>Zero Q4 overtime and protected SLAs:</strong> When Q4 peak hit, nobody needed to work paid overtime and SLAs stayed intact.</li>
+        <li><strong>Multiple staff → one owner year-round:</strong> Cause verification moved from pulling multiple advisers all day (and still falling behind) to a workflow comfortably owned by a single person all year round (~200 to ~1,000 registrations/day).</li>
+      </ul>
+
+      <div class="callout">
+        <b>Why pairing AI with process redesign matters</b>
+        <p>Automating support tickets alone would not have solved the Q4 cause-verification crunch, and automating verification without human judgement would have let illegitimate causes through. Combining GenAI containment with a human-in-the-loop bulk workflow delivered real, durable operational savings.</p>
+      </div>
+    </section>
+
+    <section class="cs-sec">
+      <h2>6. Lessons Learned</h2>
+      <ul>
+        <li><strong>Not every bottleneck needs an LLM:</strong> Sometimes the biggest unlock is a Tableau fuzzy match, a smart Excel macro, a small dev uploader, and clean Zendesk routing working together.</li>
+        <li><strong>Content hygiene drives GenAI quality:</strong> Writing a clean, unambiguous knowledge base from scratch did more for answer accuracy than any single prompt tweak.</li>
+        <li><strong>Keep humans where judgement matters:</strong> Keeping authentication human-only and keeping human verification inside the 5× bulk workflow protected trust while still removing the manual drudgery.</li>
+      </ul>
+    </section>
+
+    <div class="next-strip">
+      <h3>Explore the other case studies</h3>
+      <div class="next-grid">
+        <a href="scout-agent.html" class="next-card">
+          <small>Virgin Media O2 · Multi-Agent Workflow</small>
+          <b>Scout Agent (V1 → V2 → V3)</b>
+          <span>14-step Gemini Enterprise workflow, Red-Team &amp; Maths QA, and PO-driven Dev Spec generation.</span>
+        </a>
+        <a href="nlu-evaluation.html" class="next-card">
+          <small>Virgin Media O2 · Live Baseline &amp; Evaluation</small>
+          <b>5-Persona NLU Testing &amp; VM Triage Upgrade</b>
+          <span>20% fewer questions per chat across ~6M chats/yr, +20% O2 matching, 87% F1, and the Containment Paradox.</span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Josh Lloyd · Verified realised outcomes from easyfundraising (Sep 2022 - Sep 2025).</span>
+    <a href="../index.html">joshlloyd.work</a>
+  </div>
+</footer>
+
+</body>
+</html>
