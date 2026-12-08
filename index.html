@@ -377,21 +377,34 @@ section.scout-band{
 .hm-mini-ro{font-size:11.5px;color:var(--ink-2);margin-top:8px;line-height:1.38;min-height:30px}
 .hm-mini-ro b{color:var(--ink)}
 
-/* Hairline 2x2 Reporting Pipeline (no nested boxes) */
-.proc-horiz{
-  margin-top:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px;
-  padding-top:16px;border-top:1px solid var(--line);
+/* Compact Top-to-Bottom Reporting Data Flow Diagram */
+.df-wrap{margin-top:auto;display:flex;flex-direction:column;align-items:stretch;gap:0;padding-top:12px}
+.df-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.df-node{
+  border:1px solid #E5E7EB;border-radius:8px;padding:10px 12px;background:#fff;
 }
-.ph-step{
-  padding:2px 0;display:flex;flex-direction:column;gap:3px;
+.df-node b{display:block;font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.25}
+.df-node span{display:block;font-size:12.5px;color:#475569;margin-top:2px;line-height:1.35}
+.df-node.ai{
+  border-color:var(--cobalt);background:rgba(37,99,235,.04);
 }
-.ph-step i{
-  font-style:normal;font-family:var(--mono);font-size:10.5px;font-weight:600;
-  color:var(--cobalt);
+.df-node.ai b{color:var(--cobalt)}
+.df-node.aud{
+  background:var(--paper-2);display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;
 }
-.ph-step.out i{color:var(--emerald-dark)}
-.ph-step b{font-size:13px;font-weight:700;line-height:1.25;color:var(--ink)}
-.ph-step span{font-size:12px;color:var(--muted);line-height:1.38}
+.df-node.aud em{font-style:normal;font-size:12.5px;font-weight:600;color:var(--cobalt)}
+.df-conn{
+  height:18px;display:flex;justify-content:center;align-items:center;position:relative;
+}
+.df-conn::before{
+  content:"";width:1px;height:100%;background:#CBD5E1;display:block;
+}
+.df-conn::after{
+  content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #94A3B8;
+}
+.df-conn.ai-out::before{background:rgba(37,99,235,.45)}
+.df-conn.ai-out::after{border-top-color:var(--cobalt)}
 
 /* Compact A/B Webchat Prototypes Stage inside Row 2 */
 .fp-card .proto-stage{margin-top:auto;padding-top:10px;display:grid;grid-template-columns:1fr 1.06fr;gap:10px;align-items:stretch}
@@ -774,17 +787,18 @@ footer{background:var(--paper-2);border-top:1px solid var(--line);padding:24px 0
 .modal-loading.ready{opacity:0}
 .modal-body iframe{flex:1;width:100%;border:none;background:#07080d}
 
-/* DIGITAL TWIN */
+/* COMPACT DELIBERATE FLOATING PORTFOLIO ASSISTANT BUTTON */
 .fab{
-  position:fixed;right:22px;bottom:22px;z-index:70;display:flex;align-items:center;gap:11px;
-  background:var(--ink);color:#fff;border:1px solid rgba(255,255,255,.12);
-  border-radius:980px;padding:8px 20px 8px 8px;font:600 14px var(--sans);cursor:pointer;
-  box-shadow:0 14px 36px rgba(19,20,23,.28);transition:transform .2s,box-shadow .2s,opacity .2s;
+  position:fixed;right:max(24px,calc((100vw - 1200px) / 2 - 20px));bottom:24px;z-index:70;
+  display:inline-flex;align-items:center;gap:9px;
+  background:#0D1017;color:#fff;border:1px solid rgba(255,255,255,.16);
+  border-radius:12px;padding:11px 16px;font:600 13.5px var(--sans);
+  cursor:pointer;box-shadow:0 6px 20px rgba(15,23,42,.16);transition:background .15s,opacity .2s;
 }
-.fab:hover{transform:translateY(-2px);box-shadow:0 18px 44px rgba(19,20,23,.36)}
-body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
-.fab img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:2px solid var(--cobalt)}
-.fab small{display:block;font-size:11px;font-weight:400;color:#A1A6B2;text-align:left}
+.fab:hover{background:#1E293B}
+.fab svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;opacity:.88}
+.fab .fab-arw{color:#93C5FD;font-size:13px;line-height:1}
+body.twin-open .fab{opacity:0;pointer-events:none}
 
 .panel{
   position:fixed;right:22px;bottom:22px;z-index:85;
@@ -1059,9 +1073,9 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
   .cform input,.cform textarea,.pform input{font-size:16px}
   .mini-pipe{grid-template-columns:1fr 1fr;gap:14px}
   .mini-pipe::before{display:none}
-  .fab{right:14px;bottom:14px;padding:6px 14px 6px 6px}
-  .fab small{display:none}
-  body:not(.scrolled) .fab{opacity:0;pointer-events:none;transform:translateY(12px)}
+  .df-pair{grid-template-columns:1fr}
+  .fab{right:14px;bottom:14px;padding:9px 13px;font-size:12.5px}
+  body:not(.scrolled) .fab{opacity:0;pointer-events:none}
   footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 }
 @media(max-width:480px){
@@ -1260,11 +1274,26 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
           <p class="fp-copy">
             Replaced manual AWS CloudWatch pulls with a custom query-writing agent covering 12M+ annual VM and O2 chats alongside Qualtrics surveys, with no manual Logs Insights query syntax needed. Feeds daily Excel dashboards and interactive HTML reviews used by Product Owners and leadership, saving days every sprint.
           </p>
-          <div class="proc-horiz" aria-label="4-step reporting pipeline">
-            <div class="ph-step"><i>01</i><b>Query agent</b><span>Plain-English AWS queries</span></div>
-            <div class="ph-step"><i>02</i><b>Customer data</b><span>Virgin Media, O2 &amp; Qualtrics</span></div>
-            <div class="ph-step"><i>03</i><b>Reporting</b><span>Daily Excel &amp; HTML packs</span></div>
-            <div class="ph-step out"><i>04</i><b>Product decisions</b><span>Days saved every sprint</span></div>
+          <div class="df-wrap" aria-label="Reporting data flow from AWS CloudWatch and Qualtrics through the AI query agent to daily Excel dashboards, HTML reports, and Product Owners">
+            <div class="df-pair">
+              <div class="df-node"><b>AWS CloudWatch</b><span>Virgin Media &amp; O2 chat logs</span></div>
+              <div class="df-node"><b>Qualtrics</b><span>Customer survey data</span></div>
+            </div>
+            <div class="df-conn" aria-hidden="true"></div>
+            <div class="df-node ai">
+              <b>AI query agent</b>
+              <span>Plain-English query generation &amp; data extraction</span>
+            </div>
+            <div class="df-conn ai-out" aria-hidden="true"></div>
+            <div class="df-pair">
+              <div class="df-node"><b>Daily Excel dashboards</b><span>Ongoing performance tracking</span></div>
+              <div class="df-node"><b>Interactive HTML reports</b><span>Monthly review packs</span></div>
+            </div>
+            <div class="df-conn" aria-hidden="true"></div>
+            <div class="df-node aud">
+              <b>Product Owners &amp; leadership</b>
+              <em>Days saved every sprint</em>
+            </div>
           </div>
         </article>
 
@@ -1734,10 +1763,11 @@ body.twin-open .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
   </div>
 </div>
 
-<!-- ASK MY PORTFOLIO TRIGGER -->
+<!-- COMPACT DELIBERATE FLOATING PORTFOLIO ASSISTANT BUTTON -->
 <button type="button" class="fab" data-open-twin aria-controls="twin">
-  <img src="assets/avatar.jpg" width="40" height="40" alt="" aria-hidden="true">
-  <span>Ask My Portfolio<small>Grounded Q&amp;A from this page</small></span>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+  <span>Ask my portfolio</span>
+  <span class="fab-arw" aria-hidden="true">↗</span>
 </button>
 
 <!-- ASK MY PORTFOLIO PANEL -->
