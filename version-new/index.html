@@ -131,61 +131,59 @@ section{padding:76px 0;background:var(--bg)}
 section.with-rule{border-top:1px solid var(--line)}
 .sec-head{margin-bottom:36px}
 
-/* ===== HERO (Editorial Split + Cutout Portrait + Diagonal Royal-Blue Accent) ===== */
+/* ===== HERO (Editorial Copy + Wide Horizontal Stats + Cutout Portrait + Rounded Blue Triangle) ===== */
 .hero{
   position:relative;overflow:hidden;background:var(--bg);
-  padding:56px 0 0;
+  padding:52px 0 0;
 }
-.hero-blue-shape{
-  position:absolute;left:60%;right:-12%;top:28%;height:96%;
-  background:linear-gradient(135deg,#0B57FF 0%,#1D4ED8 100%);
-  border-radius:56px;transform:rotate(-22deg);transform-origin:center;
-  z-index:0;pointer-events:none;
+.hero-blue-tri{
+  position:absolute;right:0;bottom:0;width:41%;height:86%;
+  z-index:0;pointer-events:none;display:block;
 }
 .hero::after{
-  content:"";position:absolute;left:0;right:0;bottom:0;height:76px;
+  content:"";position:absolute;left:0;right:0;bottom:0;height:44px;
   background:linear-gradient(to top,#FFFFFF 0%,rgba(255,255,255,0) 100%);
   z-index:3;pointer-events:none;
 }
-.hero .wrap{position:relative;z-index:2}
-.hero-split{
-  display:grid;grid-template-columns:1.22fr 0.85fr;gap:36px;align-items:end;
+.hero .wrap{position:relative;z-index:2;min-height:480px}
+.hero-content{
+  position:relative;z-index:2;padding-bottom:44px;
 }
-.hero-intro{padding-bottom:54px}
+.hero-copy{max-width:650px}
 .hero-eyebrow{
   font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
   color:var(--cobalt);margin-bottom:12px;display:block;
 }
-.hero-intro h1.h-display{font-size:clamp(42px,5vw,66px);line-height:1.04}
-.hero-intro p{
-  margin-top:20px;font-size:17px;line-height:1.6;
-  color:var(--ink-2);max-width:50ch;
+.hero-copy h1.h-display{font-size:clamp(42px,4.8vw,64px);line-height:1.04}
+.hero-copy p{
+  margin-top:18px;font-size:16.5px;line-height:1.6;
+  color:var(--ink-2);max-width:48ch;
 }
-.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.hero-ctas .btn{padding:12px 24px;font-size:14.5px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.hero-ctas .btn{padding:11px 24px;font-size:14.5px}
 .hero-ctas .btn.ghost{border-color:#CBD5E1;color:var(--ink)}
 .hero-ctas .btn.ghost:hover{border-color:var(--ink);background:var(--bg-subtle)}
 
 .hero-stats{
-  margin-top:44px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;
+  margin-top:46px;max-width:690px;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;
 }
-.hstat{padding-right:22px;display:flex;flex-direction:column}
-.hstat + .hstat{padding-left:24px;border-left:1px solid var(--line)}
+.hstat{padding-right:24px;display:flex;flex-direction:column}
+.hstat + .hstat{padding-left:26px;border-left:1px solid var(--line)}
 .hstat-num{
-  font-size:clamp(28px,2.8vw,34px);font-weight:800;letter-spacing:-.035em;
+  font-size:clamp(26px,2.5vw,32px);font-weight:800;letter-spacing:-.035em;
   line-height:1.05;color:var(--ink);font-variant-numeric:tabular-nums;
 }
-.hstat-label{font-size:13.5px;font-weight:600;color:var(--ink-2);margin-top:6px;line-height:1.35}
-.hstat-meta{font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.35}
-.hstat-link{margin-top:auto;padding-top:9px;display:inline-flex;font-size:12.5px;width:fit-content}
+.hstat-label{font-size:13px;font-weight:600;color:var(--ink-2);margin-top:5px;line-height:1.35}
+.hstat-link{margin-top:auto;padding-top:7px;display:inline-flex;font-size:12.5px;width:fit-content}
 
 .hero-portrait{
-  display:flex;justify-content:center;align-items:flex-end;position:relative;z-index:2;
+  position:absolute;right:12px;bottom:0;width:470px;z-index:2;
+  display:flex;justify-content:center;align-items:flex-end;pointer-events:none;
 }
 .hero-portrait img{
-  width:100%;max-width:440px;height:auto;display:block;position:relative;z-index:2;
+  width:100%;height:auto;display:block;position:relative;z-index:2;
   object-fit:contain;object-position:bottom center;
-  filter:drop-shadow(0 12px 28px rgba(15,23,42,.12));
 }
 
 /* ===== FULL-BLEED DARK SCOUT AGENT BAND ===== */
@@ -605,20 +603,28 @@ body.twin-open .fab{opacity:0;pointer-events:none}
 .next button:hover{border-color:var(--cobalt);color:var(--cobalt)}
 
 /* ===== Responsive ===== */
+@media(max-width:1120px){
+  .hero-portrait{width:360px;right:0}
+  .hero-stats{max-width:610px}
+}
 @media(max-width:980px){
-  .hero-split,.ef-hero,.ed-row,.pers-grid,.contact-grid,.srow{grid-template-columns:1fr;gap:24px}
-  .hero{padding:44px 0 0}
-  .hero-intro{padding-bottom:8px}
-  .hero-blue-shape{display:none}
+  .ef-hero,.ed-row,.pers-grid,.contact-grid,.srow{grid-template-columns:1fr;gap:24px}
+  .hero{padding:40px 0 0}
+  .hero .wrap{min-height:0}
+  .hero-content{padding-bottom:12px}
+  .hero-copy,.hero-stats{max-width:100%}
+  .hero-blue-tri{display:none}
   .hero-portrait{
-    margin:4px -20px 0;padding:12px 20px 0;overflow:hidden;
+    position:relative;right:auto;bottom:auto;width:auto;
+    margin:12px -28px 0;padding:12px 20px 0;overflow:hidden;
   }
   .hero-portrait::before{
-    content:"";position:absolute;left:6%;right:-10%;top:30%;bottom:-14%;
+    content:"";position:absolute;inset:24% -6% 0 12%;
     background:linear-gradient(135deg,#0B57FF 0%,#1D4ED8 100%);
-    border-radius:36px;transform:rotate(-12deg);z-index:1;pointer-events:none;
+    clip-path:polygon(4% 48%,100% 6%,100% 100%,18% 100%);
+    border-radius:28px;z-index:1;pointer-events:none;
   }
-  .hero-portrait img{max-width:300px}
+  .hero-portrait img{max-width:340px}
   .exp-card summary.exp-bar{grid-template-columns:1fr 24px;gap:8px 16px}
   .exp-col-l{grid-column:1/-1;flex-direction:row;gap:10px;flex-wrap:wrap}
   .exp-body{padding:0 4px 20px 0}
@@ -630,7 +636,8 @@ body.twin-open .fab{opacity:0;pointer-events:none}
   nav .wrap{min-height:58px}
   section{padding:52px 0}
   .hero{padding:36px 0 0}
-  .hero-stats{grid-template-columns:1fr;gap:18px;margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
+  .hero-portrait{margin:12px -20px 0}
+  .hero-stats{grid-template-columns:1fr;gap:18px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
   .hstat,.hstat + .hstat{padding:0;border-left:none}
   .hstat + .hstat{padding-top:16px;border-top:1px solid var(--line)}
   .ef-hero{padding:26px 22px}
@@ -684,13 +691,21 @@ body.twin-open .fab{opacity:0;pointer-events:none}
 
 <main id="top">
 
-  <!-- HERO: Editorial Split + Cutout Portrait + Diagonal Royal-Blue Accent -->
+  <!-- HERO: Editorial Copy + Wide Horizontal Stats + Cutout Portrait + Rounded Blue Triangle -->
   <header class="hero">
-    <div class="hero-blue-shape" aria-hidden="true"></div>
+    <svg class="hero-blue-tri" viewBox="0 0 600 480" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="heroTriGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#0B57FF"/>
+          <stop offset="100%" stop-color="#1D4ED8"/>
+        </linearGradient>
+      </defs>
+      <path d="M 38 258 Q 4 274 22 310 L 116 480 L 502 480 L 600 226 L 600 18 Q 600 0 582 8 Z" fill="url(#heroTriGrad)"/>
+    </svg>
     <div class="wrap">
-      <div class="hero-split">
-        <div class="hero-intro">
-          <span class="hero-eyebrow">Josh Lloyd · Applied AI &amp; Transformation Lead</span>
+      <div class="hero-content">
+        <div class="hero-copy">
+          <span class="hero-eyebrow">Josh Lloyd</span>
           <h1 class="h-display">Turning big jobs into<br>small jobs with AI.</h1>
           <p>
             Fifteen years from the frontline to operational leadership, now focused on building AI tools that actually get used. I design workflows, measure impact and help organisations turn AI from a talking point into everyday output.
@@ -703,32 +718,29 @@ body.twin-open .fab{opacity:0;pointer-events:none}
               <span>Download CV</span>
             </a>
           </div>
+        </div>
 
-          <div class="hero-stats" aria-label="Headline outcomes">
-            <div class="hstat">
-              <div class="hstat-num">£100k+</div>
-              <div class="hstat-label">Annual savings delivered</div>
-              <div class="hstat-meta">easyfundraising · 80% AI containment</div>
-              <a href="case-studies/easyfundraising.html" class="text-link hstat-link">Case study →</a>
-            </div>
-            <div class="hstat">
-              <div class="hstat-num">12M+</div>
-              <div class="hstat-label">Customer interactions analysed</div>
-              <div class="hstat-meta">Virgin Media O2 · Annually</div>
-              <a href="case-studies/nlu-evaluation.html" class="text-link hstat-link">Case study →</a>
-            </div>
-            <div class="hstat">
-              <div class="hstat-num">£1M+</div>
-              <div class="hstat-label">Potential annual savings</div>
-              <div class="hstat-meta">Scout Agent · Forecast</div>
-              <a href="case-studies/scout-agent.html" class="text-link hstat-link">Case study →</a>
-            </div>
+        <div class="hero-stats" aria-label="Headline outcomes">
+          <div class="hstat">
+            <div class="hstat-num">£100k+</div>
+            <div class="hstat-label">Annual savings delivered</div>
+            <a href="case-studies/easyfundraising.html" class="text-link hstat-link">easyfundraising →</a>
+          </div>
+          <div class="hstat">
+            <div class="hstat-num">12M+</div>
+            <div class="hstat-label">Customer interactions analysed</div>
+            <a href="case-studies/nlu-evaluation.html" class="text-link hstat-link">Virgin Media O2 →</a>
+          </div>
+          <div class="hstat">
+            <div class="hstat-num">£1M+</div>
+            <div class="hstat-label">Potential annual savings (forecast)</div>
+            <a href="case-studies/scout-agent.html" class="text-link hstat-link">Scout Agent →</a>
           </div>
         </div>
+      </div>
 
-        <div class="hero-portrait">
-          <img src="assets/josh-hero-cutout.png" width="682" height="935" alt="Josh Lloyd, Applied AI & Transformation Lead">
-        </div>
+      <div class="hero-portrait">
+        <img src="assets/josh-hero-cutout.png" width="799" height="637" alt="Josh Lloyd, Applied AI & Transformation Lead">
       </div>
     </div>
   </header>
