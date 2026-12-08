@@ -378,7 +378,7 @@ section.scout-band{
 .hm-mini-ro b{color:var(--ink)}
 
 /* Compact Top-to-Bottom Reporting Data Flow Diagram */
-.df-wrap{margin-top:auto;display:flex;flex-direction:column;align-items:stretch;gap:0;padding-top:12px}
+.df-wrap{margin-top:0;flex:1;display:flex;flex-direction:column;align-items:stretch;gap:0;padding-top:12px}
 .df-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .df-node{
   border:1px solid #E5E7EB;border-radius:8px;padding:10px 12px;background:#fff;
@@ -394,7 +394,7 @@ section.scout-band{
 }
 .df-node.aud em{font-style:normal;font-size:12.5px;font-weight:600;color:var(--cobalt)}
 .df-conn{
-  height:18px;display:flex;justify-content:center;align-items:center;position:relative;
+  flex:1;min-height:16px;display:flex;justify-content:center;align-items:center;position:relative;
 }
 .df-conn::before{
   content:"";width:1px;height:100%;background:#CBD5E1;display:block;
@@ -407,7 +407,7 @@ section.scout-band{
 .df-conn.ai-out::after{border-top-color:var(--cobalt)}
 
 /* Compact A/B Webchat Prototypes Stage inside Row 2 */
-.fp-card .proto-stage{margin-top:auto;padding-top:10px;display:grid;grid-template-columns:1fr 1.06fr;gap:10px;align-items:stretch}
+.fp-card .proto-stage{margin-top:0;flex:1;padding-top:12px;display:grid;grid-template-columns:1fr 1.06fr;gap:10px;align-items:stretch}
 .mini-phone{
   border-radius:16px;overflow:hidden;border:1px solid var(--line-strong);
   background:#fff;display:flex;flex-direction:column;box-shadow:var(--shadow-sm);
@@ -789,7 +789,7 @@ footer{background:var(--paper-2);border-top:1px solid var(--line);padding:24px 0
 
 /* COMPACT DELIBERATE FLOATING PORTFOLIO ASSISTANT BUTTON */
 .fab{
-  position:fixed;right:max(24px,calc((100vw - 1200px) / 2 - 20px));bottom:24px;z-index:70;
+  position:fixed;right:24px;bottom:24px;z-index:70;
   display:inline-flex;align-items:center;gap:9px;
   background:#0D1017;color:#fff;border:1px solid rgba(255,255,255,.16);
   border-radius:12px;padding:11px 16px;font:600 13.5px var(--sans);
