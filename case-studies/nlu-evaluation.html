@@ -3,8 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>5-Persona NLU Evaluation Case Study · Josh Lloyd</title>
-<meta name="description" content="How Josh Lloyd built a two-agent 5-persona NLU evaluation pipeline and F1 clash heatmap grounded in 100,000+ real customer chats at Virgin Media O2.">
+<title>AI Evaluation &amp; Synthetic Data Case Study · Josh Lloyd</title>
+<meta name="description" content="How Josh Lloyd built two reusable AI agents at Virgin Media O2: a five-persona synthetic utterance generator grounded in tens of thousands of customer messages, and an intent confusion diagnostic spreadsheet agent.">
+<meta property="og:title" content="Building AI tools to improve conversational AI accuracy · Josh Lloyd">
+<meta property="og:description" content="Two reusable Gemini agents for conversational AI evaluation: a five-persona synthetic utterance generator and an Amazon Lex Test Workbench diagnostic heatmap tool.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://joshlloyd.work/case-studies/nlu-evaluation.html">
 <link rel="canonical" href="https://joshlloyd.work/case-studies/nlu-evaluation.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F172A'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='28' fill='%23FFFFFF'%3EJL%3Ctspan fill='%232563EB'%3E.%3C/tspan%3E%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,9 +16,11 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#FFFFFF;--surface:#FFFFFF;--ink:#0F172A;--ink-2:#334155;--muted:#64748B;
-  --line:rgba(15,23,42,.09);--line-strong:rgba(15,23,42,.16);
-  --cobalt:#2563EB;--emerald:#059669;--amber:#B45309;
+  --paper:#FFFFFF;--surface:#FFFFFF;--subtle:#F8FAFC;
+  --ink:#0F172A;--ink-2:#334155;--muted:#475569;
+  --line:rgba(15,23,42,.09);--line-strong:rgba(15,23,42,.15);
+  --cobalt:#2563EB;--cobalt-soft:rgba(37,99,235,.07);
+  --emerald:#047857;--emerald-bg:rgba(5,150,105,.10);
   --serif:'Plus Jakarta Sans',system-ui,sans-serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
   --r-md:16px;--r-sm:12px;
 }
@@ -22,11 +28,12 @@
 html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
 body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:16px;line-height:1.65}
 a{color:inherit;text-decoration:none}
-a:focus-visible,button:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px;border-radius:4px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px;border-radius:4px}
 .wrap{max-width:920px;margin:0 auto;padding:0 24px}
+
 nav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 nav .nav-in{max-width:920px;margin:0 auto;padding:0 24px;height:66px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.back-link{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.back-link{display:inline-flex;align-items:center;gap:0;font-size:14px;font-weight:600;color:var(--ink-2);white-space:nowrap}
 .back-link:hover{color:var(--cobalt)}
 .nav-r{display:flex;align-items:center;gap:10px;flex-shrink:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:13.5px;font-weight:600;padding:9px 16px;border-radius:980px;background:var(--ink);color:#fff;border:1px solid var(--ink);transition:.15s;white-space:nowrap}
@@ -34,81 +41,210 @@ nav .nav-in{max-width:920px;margin:0 auto;padding:0 24px;height:66px;display:fle
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
 .btn.ghost:hover{border-color:var(--ink);background:var(--surface)}
 
-header.cs-hero{padding:52px 0 36px;border-bottom:1px solid var(--line)}
+header.cs-hero{padding:48px 0 36px;border-bottom:1px solid var(--line)}
 .eyebrow-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
 .eyebrow{font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--cobalt)}
-.ev-pill{display:inline-flex;align-items:center;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:980px;background:rgba(37,99,235,.10);color:#1D4ED8;border:1px solid rgba(37,99,235,.24)}
-h1{font-family:var(--serif);font-size:clamp(34px,5vw,50px);font-weight:600;line-height:1.06;letter-spacing:-.025em;color:var(--ink)}
-.lede{font-size:18px;line-height:1.58;color:var(--ink-2);margin-top:16px;max-width:68ch}
+h1{font-family:var(--serif);font-size:clamp(30px,4.6vw,44px);font-weight:700;line-height:1.1;letter-spacing:-.025em;color:var(--ink);max-width:24ch}
+.lede{font-size:17.5px;line-height:1.6;color:var(--ink-2);margin-top:16px;max-width:66ch}
 
-.kpi-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:32px}
-.kpi{background:#F6F7F9;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:18px}
-.kpi b{display:block;font-family:var(--serif);font-size:28px;font-weight:700;line-height:1.1;color:var(--ink)}
-.kpi span{display:block;font-size:12.5px;font-weight:600;color:var(--ink-2);margin-top:6px}
-.kpi small{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.kpi-bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.kpi{background:var(--subtle);border:1px solid var(--line-strong);border-radius:var(--r-sm);padding:16px}
+.kpi b{display:block;font-family:var(--serif);font-size:30px;font-weight:800;line-height:1.08;letter-spacing:-.03em;color:var(--ink)}
+.kpi b.kpi-sm{font-size:21px;line-height:1.2;letter-spacing:-.02em;padding-top:4px;padding-bottom:2px}
+.kpi span{display:block;font-size:13px;font-weight:700;color:var(--ink);margin-top:6px;line-height:1.3}
+.kpi small{display:block;font-size:12px;color:var(--muted);margin-top:4px;line-height:1.4}
 
-main{padding:44px 0 72px}
+main{padding:44px 0 68px}
 section.cs-sec{margin-bottom:44px}
-section.cs-sec h2{font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:-.015em;margin-bottom:14px;color:var(--ink)}
-section.cs-sec p{color:var(--ink-2);margin-bottom:14px;max-width:72ch}
-section.cs-sec ul{margin:12px 0 14px 20px;color:var(--ink-2);display:flex;flex-direction:column;gap:8px;max-width:72ch}
-section.cs-sec li strong{color:var(--ink)}
+section.cs-sec h2{font-family:var(--serif);font-size:24px;font-weight:700;letter-spacing:-.02em;margin-bottom:14px;color:var(--ink)}
+section.cs-sec h3{font-family:var(--serif);font-size:18px;font-weight:700;letter-spacing:-.015em;margin:24px 0 10px;color:var(--ink)}
+section.cs-sec p{color:var(--ink-2);margin-bottom:13px;max-width:70ch}
+section.cs-sec p:last-child{margin-bottom:0}
+section.cs-sec strong{color:var(--ink)}
 
-.pipe-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
-.pipe-step{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r-md);padding:16px}
-.pipe-step span{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--cobalt);display:block;margin-bottom:6px}
-.pipe-step b{display:block;font-size:14.5px;color:var(--ink);margin-bottom:5px;line-height:1.3}
-.pipe-step p{font-size:12.5px;color:var(--muted);margin:0;line-height:1.45}
-
-.callout{background:var(--ink);color:#F3F4F6;border-radius:var(--r-md);padding:24px 26px;margin:24px 0}
-.callout h3{font-family:var(--serif);font-size:22px;font-weight:600;color:#fff;margin-bottom:10px}
-section.cs-sec .callout p{color:#E5E7EB;margin-bottom:10px;font-size:14.5px;max-width:none}
-section.cs-sec .callout p strong{color:#FFFFFF}
-section.cs-sec .callout p:last-child{margin-bottom:0}
-
-.hm-box{background:#F6F7F9;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:20px 22px;margin:22px 0}
-.hm-box-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.hm-box-head b{font-size:15px;color:var(--ink)}
-.hm-box-head span{font-family:var(--mono);font-size:11px;color:var(--muted)}
-.hm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.hm-cell{
-  border:none;border-radius:10px;padding:12px 8px;cursor:pointer;text-align:center;
-  font-family:var(--mono);font-size:15px;font-weight:700;transition:opacity .12s;
+.viz-panel{
+  background:var(--subtle);border:1px solid var(--line-strong);border-radius:var(--r-md);
+  padding:20px 22px;margin:20px 0;
 }
-.hm-cell.hm-hi{background:#DCFCE7;color:#14532D}
-.hm-cell.hm-mid{background:#FEF3C7;color:#78350F}
-.hm-cell.hm-lo{background:#FEE2E2;color:#7F1D1D}
-.hm-cell.sel{outline:2px solid var(--ink);outline-offset:2px}
-.hm-cell small{display:block;font-family:var(--sans);font-size:12px;font-weight:600;margin-top:3px}
-.hm-cell em{display:block;font-style:normal;font-family:var(--sans);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;opacity:.85;margin-top:2px}
-.hm-ro{font-size:14px;color:var(--ink-2);margin-top:14px;line-height:1.5;min-height:24px}
-.hm-ro b{color:var(--ink)}
+.viz-label{
+  font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:14px;display:block;
+}
+.viz-cap{font-size:12.5px;color:var(--muted);margin-top:14px;line-height:1.5}
 
+/* Interactive Demo 1: Five Customer Personas */
+.persona-demo{background:#fff;border:1px solid var(--line-strong);border-radius:var(--r-sm);padding:18px 20px}
+.pd-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.pd-top-label{font-size:14.5px;font-weight:700;color:var(--ink)}
+.pd-intent-pill{
+  font-size:13px;font-weight:700;color:#fff;background:var(--ink);
+  padding:5px 12px;border-radius:8px;white-space:nowrap;
+}
+.pd-tabs{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.pd-tab{
+  font-family:var(--sans);font-size:13px;font-weight:600;color:var(--muted);
+  background:var(--subtle);border:1px solid var(--line-strong);border-radius:8px;
+  padding:7px 13px;cursor:pointer;transition:.12s;
+}
+.pd-tab:hover{color:var(--ink);border-color:var(--ink)}
+.pd-tab[aria-selected="true"]{
+  background:var(--cobalt);border-color:var(--cobalt);color:#fff;
+}
+.pd-body{padding-top:16px}
+.pd-meta{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.pd-title{font-size:17px;font-weight:700;color:var(--ink)}
+.pd-words{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--muted)}
+.pd-desc{font-size:14px;color:var(--ink-2);margin-bottom:14px;line-height:1.5}
+.pd-msg{
+  background:var(--subtle);border:1px solid var(--line-strong);border-radius:10px;
+  padding:14px 16px;font-size:15px;line-height:1.55;color:var(--ink);font-weight:500;
+}
+.pd-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;
+}
+.pd-foot-label{color:var(--muted);font-weight:500}
+.pd-foot-val{font-weight:700;color:var(--emerald);display:inline-flex;align-items:center;gap:5px}
+
+/* Visual: 4-Stage Diagnostic Process */
+.proc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.proc-step{background:#fff;border:1px solid var(--line-strong);border-radius:var(--r-sm);padding:14px 15px}
+.proc-num{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--cobalt);display:block;margin-bottom:4px}
+.proc-step b{display:block;font-size:14.5px;font-weight:700;color:var(--ink);margin-bottom:5px}
+.proc-step p{font-size:13px;line-height:1.45;color:var(--ink-2);margin:0}
+
+/* Interactive Demo 2: Confusion Matrix Heatmap */
+.cm-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.cm-badge{
+  font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--cobalt);
+}
+.cm-legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}
+.cm-leg-item{display:inline-flex;align-items:center;gap:5px}
+.cm-swatch{width:11px;height:11px;border-radius:3px;display:inline-block;border:1px solid rgba(15,23,42,.12)}
+.cm-swatch.ok{background:#BFDBFE}
+.cm-swatch.err{background:#FECACA}
+.cm-swatch.nm{background:#E2E8F0}
+
+.cm-axis-top{
+  font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--muted);text-align:center;margin-bottom:8px;
+}
+.cm-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cm-table{
+  width:100%;border-collapse:separate;border-spacing:5px;
+  background:#fff;border:1px solid var(--line-strong);border-radius:var(--r-sm);padding:10px;
+  table-layout:fixed;
+}
+.cm-table th{
+  font-size:11.5px;font-weight:700;color:var(--ink-2);padding:6px 4px;text-align:center;line-height:1.25;
+}
+.cm-table th.cm-corner{
+  text-align:left;font-family:var(--mono);font-size:10px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.05em;color:var(--muted);width:24%;
+}
+.cm-table th.cm-row-h{text-align:left;padding:6px 8px 6px 4px;font-size:12.5px;color:var(--ink)}
+.cm-table td{padding:0}
+.cm-cell{
+  width:100%;border:1px solid transparent;border-radius:7px;padding:11px 4px;
+  font-family:var(--mono);font-size:13.5px;font-weight:700;cursor:pointer;
+  text-align:center;transition:transform .1s,border-color .1s,box-shadow .1s;display:block;
+}
+.cm-cell:hover{border-color:var(--ink)}
+.cm-cell[aria-pressed="true"]{
+  border-color:var(--ink);box-shadow:0 0 0 2px rgba(15,23,42,.18);
+}
+/* Diagonal (correct) */
+.cm-d1{background:#DBEAFE;color:#1E3A8A}
+.cm-d2{background:#BFDBFE;color:#1E3A8A}
+.cm-d3{background:#93C5FD;color:#0F172A}
+.cm-d4{background:#60A5FA;color:#0F172A}
+/* Off-diagonal (misclassification) */
+.cm-e0{background:#F8FAFC;color:#94A3B8;font-weight:500}
+.cm-e1{background:#FFFBEB;color:#92400E}
+.cm-e2{background:#FEF3C7;color:#92400E}
+.cm-e3{background:#FED7AA;color:#9A3412}
+.cm-e4{background:#FECACA;color:#991B1B}
+/* No match column */
+.cm-n1{background:#F1F5F9;color:#475569}
+.cm-n2{background:#E2E8F0;color:#334155}
+
+.cm-readout{
+  margin-top:12px;background:#fff;border:1px solid var(--line-strong);border-left:3px solid var(--cobalt);
+  border-radius:9px;padding:12px 15px;font-size:14px;color:var(--ink);line-height:1.5;
+}
+.cm-readout small{
+  display:block;font-family:var(--mono);font-size:10.5px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:3px;
+}
+
+/* Expandable Glossary */
+.glossary{
+  margin-top:18px;background:var(--subtle);border:1px solid var(--line-strong);
+  border-radius:var(--r-sm);padding:12px 16px;
+}
+.glossary summary{
+  font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;list-style:none;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.glossary summary::-webkit-details-marker{display:none}
+.glossary summary::after{content:"+";font-family:var(--mono);font-size:16px;font-weight:600;color:var(--cobalt)}
+.glossary[open] summary::after{content:"−"}
+.glossary ul{margin:12px 0 2px;padding-left:18px;display:flex;flex-direction:column;gap:7px;color:var(--ink-2);font-size:14px}
+.glossary li strong{color:var(--ink)}
+
+/* Results blocks */
+.res-list{display:flex;flex-direction:column;gap:18px;margin-top:18px}
+.res-item{border-top:1px solid var(--line);padding-top:18px}
+.res-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.res-head h3{margin:0;font-size:18px}
+.res-metric{
+  font-family:var(--mono);font-size:12px;font-weight:700;color:var(--cobalt);
+  background:var(--cobalt-soft);border:1px solid rgba(37,99,235,.22);
+  border-radius:8px;padding:4px 10px;
+}
+.inline-cs-link{
+  display:inline-flex;align-items:center;gap:6px;margin-top:6px;
+  font-size:14.5px;font-weight:600;color:var(--cobalt);
+  border-bottom:1px solid rgba(37,99,235,.3);padding-bottom:2px;transition:.15s;
+}
+.inline-cs-link:hover{border-bottom-color:var(--cobalt);opacity:.85}
+
+/* Related case studies */
 .next-strip{border-top:1px solid var(--line);padding-top:34px;margin-top:48px}
 .next-strip h3{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:14px}
-.next-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.next-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .next-card{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r-md);padding:18px 20px;transition:.15s}
 .next-card:hover{border-color:var(--cobalt);transform:translateY(-2px)}
 .next-card small{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;color:var(--cobalt);display:block;margin-bottom:4px}
-.next-card b{font-family:var(--serif);font-size:18px;display:block;color:var(--ink)}
-.next-card span{font-size:13px;color:var(--muted);display:block;margin-top:4px}
+.next-card b{font-family:var(--serif);font-size:17.5px;display:block;color:var(--ink);line-height:1.25}
+.next-card span{font-size:13px;color:var(--muted);display:block;margin-top:6px;line-height:1.45}
 
 footer{border-top:1px solid var(--line);padding:26px 0 44px;font-size:12.5px;color:var(--muted)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 @media(max-width:780px){
-  .kpi-bar,.pipe-grid,.next-grid{grid-template-columns:1fr}
-  .hm-grid{grid-template-columns:repeat(2,1fr)}
+  .kpi-bar,.proc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .next-grid{grid-template-columns:1fr}
 }
 @media(max-width:600px){
   .wrap{padding:0 18px}
   nav .nav-in{padding:0 18px;height:58px;gap:8px}
-  .back-link{font-size:13px;gap:5px}
+  .back-link{font-size:13px}
   .back-full{display:none}
   .nav-r{gap:6px}
   .nav-r .btn{font-size:12px;padding:7px 12px}
-  header.cs-hero{padding:36px 0 28px}
-  .ev-pill{border-radius:10px;line-height:1.35}
+  header.cs-hero{padding:34px 0 28px}
+  .viz-panel{padding:16px}
+  .persona-demo{padding:14px}
+  .pd-tab{padding:6px 10px;font-size:12.5px}
+  .cm-table{min-width:440px;padding:8px;border-spacing:4px}
+  .cm-cell{padding:9px 3px;font-size:12.5px}
+  .cm-table th{font-size:11px}
+  .cm-table th.cm-row-h{font-size:11.5px}
+}
+@media(max-width:360px){
+  .kpi-bar,.proc-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -116,7 +252,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <nav aria-label="Case study navigation">
   <div class="nav-in">
-    <a href="../index.html#featured" class="back-link">← Back<span class="back-full"> to Portfolio</span></a>
+    <a href="../index.html#featured" class="back-link">←&nbsp;Back<span class="back-full">&nbsp;to Portfolio</span></a>
     <div class="nav-r">
       <a href="../cv/Josh_Lloyd_CV.pdf" target="_blank" rel="noopener" class="btn ghost">CV (PDF) ↓</a>
       <a href="../index.html#contact" class="btn">Get in touch</a>
@@ -127,33 +263,33 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <header class="cs-hero">
   <div class="wrap">
     <div class="eyebrow-row">
-      <span class="eyebrow">Virgin Media O2</span>
+      <span class="eyebrow">VIRGIN MEDIA O2 | AI EVALUATION &amp; SYNTHETIC DATA</span>
     </div>
-    <h1>5-Persona NLU Evaluation &amp; F1 Clash Heatmap</h1>
+    <h1>Building AI tools to improve conversational AI accuracy</h1>
     <p class="lede">
-      How I built a repeatable two-agent evaluation pipeline grounded in 100,000+ real customer utterances to stress-test our Natural Language Understanding (NLU) models in AWS Lex Test Workbench before release, lifting O2 intent recognition by 20% and hitting an 87% F1 score on O2 Priority FAQs.
+      I built two AI agents to improve how we train and test our virtual assistants: one that generates realistic customer messages based on actual writing patterns, and another that diagnoses where the model is getting things wrong.
     </p>
 
-    <div class="kpi-bar">
+    <div class="kpi-bar" aria-label="Headline metrics">
       <div class="kpi">
-        <b>+20%</b>
+        <b>+20pp</b>
         <span>O2 intent recognition</span>
-        <small>20% improvement in recognising customer intent driven by 5-persona testing.</small>
+        <small>Improvement between two rounds of model testing.</small>
       </div>
       <div class="kpi">
-        <b>87% F1 score</b>
-        <span>O2 Priority FAQs</span>
-        <small>Combined accuracy and coverage score validated in AWS Lex Test Workbench before launch.</small>
+        <b>87%</b>
+        <span>Average F1 score</span>
+        <small>Achieved during testing of the new O2 Priority FAQ model.</small>
       </div>
       <div class="kpi">
-        <b>100k+</b>
-        <span>Real chats analysed</span>
-        <small>PII-stripped real customer utterances mapped into 5 distinct writing personas.</small>
+        <b class="kpi-sm">Tens of thousands</b>
+        <span>Customer messages analysed</span>
+        <small>Used to identify five distinct writing styles.</small>
       </div>
       <div class="kpi">
-        <b>2 Agents</b>
-        <span>Repeatable QA loop</span>
-        <small>Test-query generator + automated Precision, Recall, F1 &amp; clash heatmap analyser.</small>
+        <b>2 agents</b>
+        <span>Reusable evaluation tools</span>
+        <small>Synthetic data generation and model diagnostics.</small>
       </div>
     </div>
   </div>
@@ -163,83 +299,247 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="wrap">
 
     <section class="cs-sec">
-      <h2>1. The Problem</h2>
+      <h2>1. The problem</h2>
       <p>
-        Testing Natural Language Understanding (NLU) intent models before release was slow and biased. Writing test phrases by hand produced clean, polite sentences that did not reflect how real customers actually type when their broadband is down or their bill looks wrong.
+        Testing our Natural Language Understanding (NLU) models required realistic customer messages, but we could not use raw production data directly in Amazon Lex Test Workbench.
       </p>
       <p>
-        When an intent underperformed in AWS Lex Test Workbench, it was also hard to see at a glance whether the model was missing training phrases altogether or whether two similar intents were stealing traffic from each other.
+        Previously, creating a comprehensive test set involved downloading customer messages, manually categorising their intended meaning and removing personally identifiable information. This could take a week.
+      </p>
+      <p>
+        I wanted a faster way to produce realistic synthetic test data without losing the variety and complexity of how customers actually communicate.
+      </p>
+      <p>
+        I also wanted a better way to understand why individual intents performed poorly during testing.
       </p>
     </section>
 
     <section class="cs-sec">
-      <h2>2. My Role</h2>
+      <h2>2. Building the utterance generator</h2>
       <p>
-        I designed and built the two-agent evaluation workflow in Gemini around AWS Lex Test Workbench, mapped the five customer personas from over 100,000 PII-stripped real customer utterances, and used the resulting F1 scores and intent-clash heatmaps to tune O2 intent and Priority FAQ models ahead of launch.
+        I used AWS CloudWatch to extract tens of thousands of customer responses to the opening question, "How can we help today?"
+      </p>
+      <p>
+        I used Gemini to analyse recurring writing patterns across these messages, identifying five distinct customer writing styles.
+      </p>
+      <p>
+        I then built an AI agent that generates realistic synthetic messages for any given customer intent, using these five personas.
+      </p>
+
+      <figure class="viz-panel" aria-label="Interactive demonstration of the five customer personas for the intent Pay my bill">
+        <span class="viz-label">Synthetic utterance generator | Illustrative example</span>
+        <div class="persona-demo">
+          <div class="pd-top">
+            <span class="pd-top-label">Customer intent</span>
+            <span class="pd-intent-pill">Pay my bill</span>
+          </div>
+
+          <div class="pd-tabs" role="tablist" aria-label="Select a customer persona">
+            <button type="button" class="pd-tab" role="tab" id="tab-a" aria-selected="true" aria-controls="persona-panel" data-persona="a">Persona A</button>
+            <button type="button" class="pd-tab" role="tab" id="tab-b" aria-selected="false" aria-controls="persona-panel" data-persona="b">Persona B</button>
+            <button type="button" class="pd-tab" role="tab" id="tab-c" aria-selected="false" aria-controls="persona-panel" data-persona="c">Persona C</button>
+            <button type="button" class="pd-tab" role="tab" id="tab-d" aria-selected="false" aria-controls="persona-panel" data-persona="d">Persona D</button>
+            <button type="button" class="pd-tab" role="tab" id="tab-e" aria-selected="false" aria-controls="persona-panel" data-persona="e">Persona E</button>
+          </div>
+
+          <div class="pd-body" id="persona-panel" role="tabpanel" aria-labelledby="tab-a" aria-live="polite">
+            <div class="pd-meta">
+              <span class="pd-title" id="pd-title">Clean Baseline</span>
+              <span class="pd-words" id="pd-words">6 to 16 words</span>
+            </div>
+            <p class="pd-desc" id="pd-desc">Clear, well-formed first-person statements and direct questions.</p>
+            <div class="pd-msg" id="pd-msg">"I would like to pay my outstanding phone bill today."</div>
+            <div class="pd-foot">
+              <span class="pd-foot-label">Expected intent</span>
+              <span class="pd-foot-val">✓ Pay my bill</span>
+            </div>
+          </div>
+        </div>
+        <figcaption class="viz-cap">Illustrative synthetic messages based on the five actual persona definitions, not actual customer conversations or confirmed historical outputs from the agent.</figcaption>
+      </figure>
+
+      <h3>Training and testing data</h3>
+      <p>
+        The agent can generate both training and testing utterances. I cross-reference the datasets to avoid repeating training examples in the test set.
+      </p>
+      <p>
+        I also generate deliberately ambiguous messages and messages containing multiple intents to test how the model handles more difficult enquiries.
       </p>
     </section>
 
     <section class="cs-sec">
-      <h2>3. Solution: Two-Agent 5-Persona NLU Testing Pipeline</h2>
+      <h2>3. Diagnosing model performance</h2>
       <p>
-        Rather than hand-writing a handful of tidy test phrases, I built a repeatable two-agent evaluation loop around AWS Lex Test Workbench:
+        Amazon Lex Test Workbench produces detailed results showing which test messages matched their intended category and which did not.
       </p>
-      <div class="pipe-grid">
-        <div class="pipe-step">
-          <span>Step 01 · Persona Mapping</span>
-          <b>100k+ Real Chats → 5 Personas</b>
-          <p>Fed over 100,000 PII-stripped real customer utterances into a Gemini agent to map five distinct customer writing styles and personas.</p>
+      <p>
+        I built a second Gemini agent that takes the exported results CSV and converts it into a diagnostic spreadsheet.
+      </p>
+      <p>
+        The agent calculates precision, recall and F1 scores for each intent, alongside a heatmap showing where the model confuses different customer intents.
+      </p>
+      <p>
+        This allows me to identify problematic categories, filter the original test results to inspect individual failed messages and determine what needs changing in the training data.
+      </p>
+
+      <figure class="viz-panel" aria-label="Four-stage diagnostic process">
+        <span class="viz-label">Diagnostic process</span>
+        <div class="proc-grid">
+          <div class="proc-step">
+            <span class="proc-num">01</span>
+            <b>Export</b>
+            <p>Download detailed test results from Amazon Lex Test Workbench.</p>
+          </div>
+          <div class="proc-step">
+            <span class="proc-num">02</span>
+            <b>Analyse</b>
+            <p>Upload the CSV to my diagnostic agent.</p>
+          </div>
+          <div class="proc-step">
+            <span class="proc-num">03</span>
+            <b>Diagnose</b>
+            <p>Generate precision, recall and F1 scores, alongside an intent confusion heatmap.</p>
+          </div>
+          <div class="proc-step">
+            <span class="proc-num">04</span>
+            <b>Refine</b>
+            <p>Inspect failed utterances, improve the training data and retest.</p>
+          </div>
         </div>
-        <div class="pipe-step">
-          <span>Step 02 · Generating realistic test queries</span>
-          <b>Targeted Test Sets on Demand</b>
-          <p>I tell the generator agent which intents I am working on, and it produces realistic test utterances across all five personas.</p>
+      </figure>
+
+      <figure class="viz-panel" aria-label="Interactive intent confusion heatmap using fictional test data">
+        <div class="cm-head">
+          <span class="cm-badge">Interactive demonstration | Fictional test data</span>
+          <div class="cm-legend" aria-hidden="true">
+            <span class="cm-leg-item"><i class="cm-swatch ok"></i>Correct match</span>
+            <span class="cm-leg-item"><i class="cm-swatch err"></i>Misclassified</span>
+            <span class="cm-leg-item"><i class="cm-swatch nm"></i>No match</span>
+          </div>
         </div>
-        <div class="pipe-step">
-          <span>Step 03 · AWS Workbench</span>
-          <b>Real Model Stress-Test</b>
-          <p>Test utterances are run through AWS Lex Test Workbench to see which intents match cleanly, which clash, and which fail outright.</p>
+
+        <div class="cm-axis-top">Predicted intent →</div>
+        <div class="cm-scroll">
+          <table class="cm-table" aria-label="Fictional intent confusion matrix. Select any cell to inspect what it means.">
+            <thead>
+              <tr>
+                <th class="cm-corner" scope="col">Intended ↓</th>
+                <th scope="col">Pay bill</th>
+                <th scope="col">Payment plan</th>
+                <th scope="col">View bill</th>
+                <th scope="col">Broadband fault</th>
+                <th scope="col">No match</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th class="cm-row-h" scope="row">Pay bill</th>
+                <td><button type="button" class="cm-cell cm-d2" aria-pressed="false" data-row="Pay bill" data-col="Pay bill" data-val="82" data-kind="diag">82%</button></td>
+                <td><button type="button" class="cm-cell cm-e3" aria-pressed="false" data-row="Pay bill" data-col="Payment plan" data-val="12" data-kind="err">12%</button></td>
+                <td><button type="button" class="cm-cell cm-e2" aria-pressed="false" data-row="Pay bill" data-col="View bill" data-val="4" data-kind="err">4%</button></td>
+                <td><button type="button" class="cm-cell cm-e1" aria-pressed="false" data-row="Pay bill" data-col="Broadband fault" data-val="1" data-kind="err">1%</button></td>
+                <td><button type="button" class="cm-cell cm-n1" aria-pressed="false" data-row="Pay bill" data-col="No match" data-val="1" data-kind="nm">1%</button></td>
+              </tr>
+              <tr>
+                <th class="cm-row-h" scope="row">Payment plan</th>
+                <td><button type="button" class="cm-cell cm-e4" aria-pressed="true" data-row="Payment plan" data-col="Pay bill" data-val="16" data-kind="err">16%</button></td>
+                <td><button type="button" class="cm-cell cm-d1" aria-pressed="false" data-row="Payment plan" data-col="Payment plan" data-val="76" data-kind="diag">76%</button></td>
+                <td><button type="button" class="cm-cell cm-e2" aria-pressed="false" data-row="Payment plan" data-col="View bill" data-val="4" data-kind="err">4%</button></td>
+                <td><button type="button" class="cm-cell cm-e1" aria-pressed="false" data-row="Payment plan" data-col="Broadband fault" data-val="1" data-kind="err">1%</button></td>
+                <td><button type="button" class="cm-cell cm-n2" aria-pressed="false" data-row="Payment plan" data-col="No match" data-val="3" data-kind="nm">3%</button></td>
+              </tr>
+              <tr>
+                <th class="cm-row-h" scope="row">View bill</th>
+                <td><button type="button" class="cm-cell cm-e2" aria-pressed="false" data-row="View bill" data-col="Pay bill" data-val="5" data-kind="err">5%</button></td>
+                <td><button type="button" class="cm-cell cm-e2" aria-pressed="false" data-row="View bill" data-col="Payment plan" data-val="3" data-kind="err">3%</button></td>
+                <td><button type="button" class="cm-cell cm-d3" aria-pressed="false" data-row="View bill" data-col="View bill" data-val="90" data-kind="diag">90%</button></td>
+                <td><button type="button" class="cm-cell cm-e0" aria-pressed="false" data-row="View bill" data-col="Broadband fault" data-val="0" data-kind="err">0%</button></td>
+                <td><button type="button" class="cm-cell cm-n1" aria-pressed="false" data-row="View bill" data-col="No match" data-val="2" data-kind="nm">2%</button></td>
+              </tr>
+              <tr>
+                <th class="cm-row-h" scope="row">Broadband fault</th>
+                <td><button type="button" class="cm-cell cm-e1" aria-pressed="false" data-row="Broadband fault" data-col="Pay bill" data-val="1" data-kind="err">1%</button></td>
+                <td><button type="button" class="cm-cell cm-e0" aria-pressed="false" data-row="Broadband fault" data-col="Payment plan" data-val="0" data-kind="err">0%</button></td>
+                <td><button type="button" class="cm-cell cm-e1" aria-pressed="false" data-row="Broadband fault" data-col="View bill" data-val="1" data-kind="err">1%</button></td>
+                <td><button type="button" class="cm-cell cm-d4" aria-pressed="false" data-row="Broadband fault" data-col="Broadband fault" data-val="94" data-kind="diag">94%</button></td>
+                <td><button type="button" class="cm-cell cm-n2" aria-pressed="false" data-row="Broadband fault" data-col="No match" data-val="4" data-kind="nm">4%</button></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-        <div class="pipe-step">
-          <span>Step 04 · Diagnostic Agent</span>
-          <b>F1 Score Report &amp; Clash Heatmap</b>
-          <p>A second agent analyses Workbench output to produce Precision, Recall, and F1 scores (a combined measure of how accurately and consistently the bot recognises customer intent) plus an intent-by-intent clash heatmap.</p>
+
+        <div class="cm-readout" id="cm-readout" aria-live="polite">
+          <small id="cm-readout-label">Selected cell · Payment plan → Pay bill</small>
+          <span id="cm-readout-text">16% of test messages intended for the Payment plan journey were incorrectly classified as Pay bill.</span>
+        </div>
+
+        <figcaption class="viz-cap">This interactive example recreates the diagnostic principle of my spreadsheet-based heatmap. It does not contain actual Virgin Media or O2 performance data.</figcaption>
+      </figure>
+
+      <details class="glossary">
+        <summary>What do precision, recall and F1 score mean?</summary>
+        <ul>
+          <li><strong>Precision:</strong> Of the messages classified as a particular intent, how many were classified correctly?</li>
+          <li><strong>Recall:</strong> Of the messages that should match a particular intent, how many were recognised?</li>
+          <li><strong>F1 score:</strong> A combined measure that balances precision and recall.</li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="cs-sec">
+      <h2>4. Results</h2>
+      <p>
+        I have used both tools across multiple Virgin Media and O2 conversational AI projects.
+      </p>
+
+      <div class="res-list">
+        <div class="res-item">
+          <div class="res-head">
+            <h3>O2 opening triage</h3>
+            <span class="res-metric">20 percentage point improvement in intent recognition</span>
+          </div>
+          <p>
+            I ran an initial Workbench test, identified areas of poor performance, improved the model's training data and ran a second test. Intent recognition increased by 20 percentage points.
+          </p>
+          <p>
+            Testing also exposed difficulties recognising common misspellings. We introduced additional slots to help the model recognise these variations.
+          </p>
+        </div>
+
+        <div class="res-item">
+          <div class="res-head">
+            <h3>O2 Priority FAQs</h3>
+            <span class="res-metric">87% average F1 score</span>
+          </div>
+          <p>
+            I used the tools to train and evaluate a new Amazon Lex model designed to handle Priority-related frequently asked questions, achieving an average F1 score of 87% during pre-release testing.
+          </p>
+        </div>
+
+        <div class="res-item">
+          <div class="res-head">
+            <h3>Virgin Media opening triage</h3>
+          </div>
+          <p>
+            I also used both tools to generate training data and evaluate the model behind Virgin Media's opening webchat routing upgrade.
+          </p>
+          <a href="opening-triage.html" class="inline-cs-link">See how this work contributed to improvements across 6 million annual Virgin Media conversations →</a>
         </div>
       </div>
-      <p>
-        Plotting every intent down both axes of the clash heatmap made overlapping intents immediately obvious. Instead of guessing why recall was low, we could see exactly which two topics were stealing traffic from each other and fix the training phrases surgically.
-      </p>
-      <div class="hm-box" aria-label="Interactive illustrative NLU F1 heatmap">
-        <div class="hm-box-head">
-          <b>Interactive F1 diagnostic sample</b>
-          <span>Illustrative sample data · Click any score</span>
-        </div>
-        <div class="hm-grid" id="hmGrid"></div>
-        <div class="hm-ro" id="hmReadout" aria-live="polite">Click a score to inspect sample diagnostic action.</div>
-      </div>
-    </section>
-
-    <section class="cs-sec">
-      <h2>4. Outcomes &amp; Lessons Learned</h2>
-      <ul>
-        <li><strong>20% improvement in recognising customer intent (O2):</strong> Stress-testing against realistic, persona-driven queries exposed blind spots that manual testing missed.</li>
-        <li><strong>87% average F1 score on O2 Priority FAQs:</strong> Validated in AWS Lex Test Workbench before launch so Product Owners could release with evidence rather than guesswork.</li>
-        <li><strong>Evaluation is a product, not an afterthought:</strong> Building a reusable persona-driven test suite turned NLU tuning from slow manual trial-and-error into a fast, measurable feedback loop.</li>
-      </ul>
     </section>
 
     <div class="next-strip">
       <h3>Explore the other case studies</h3>
       <div class="next-grid">
         <a href="opening-triage.html" class="next-card">
-          <small>Virgin Media · ~6M Chats/Yr</small>
-          <b>Smarter Opening Chat Triage</b>
-          <span>20% fewer questions per chat, 5pp abandonment drop, Over 4× payment routing, and the Containment Paradox.</span>
+          <small>Virgin Media</small>
+          <b>Opening Triage | Conversational AI Optimisation</b>
+          <span>20% fewer questions per chat, approximately 85% fewer customers abandoning at the start and a five percentage point reduction in overall abandonment.</span>
         </a>
         <a href="scout-agent.html" class="next-card">
-          <small>Virgin Media O2 · Multi-Agent Workflow</small>
-          <b>Scout Agent (V1 → V2 → V3)</b>
-          <span>14-step Gemini Enterprise workflow, Red-Team &amp; Maths QA, and PO-driven Dev Spec generation.</span>
+          <small>Virgin Media O2</small>
+          <b>Scout Agent | Enterprise Multi-Agent AI</b>
+          <span>14-step, 12-agent Gemini Enterprise workflow deployed across Virgin Media and O2, identifying £1.85M+ in forecast annual savings opportunities.</span>
         </a>
       </div>
     </div>
@@ -249,44 +549,112 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Josh Lloyd · Figures rounded or expressed directionally for commercial confidentiality.</span>
+    <span>© 2026 Josh Lloyd · Case study anonymised for commercial confidentiality.</span>
     <a href="../index.html">joshlloyd.work</a>
   </div>
 </footer>
 
 <script>
-const HM_DATA = [
-  { intent: 'Payment_Date', label: 'Payment', f1: 0.92, tier: 'High', note: 'Clean intent separation; ready for self-serve deep link.' },
-  { intent: 'Bill_Breakdown', label: 'Billing', f1: 0.83, tier: 'Mid', note: 'Moderate recall dip; overlaps with Direct_Debit.' },
-  { intent: 'Broadband_Fault', label: 'Faults', f1: 0.64, tier: 'Low', note: 'Priority fix: high false negatives pushing users to fallback.' },
-  { intent: 'Paperless_Switch', label: 'Paperless', f1: 0.94, tier: 'High', note: 'Strong recognition accuracy across all 5 personas.' }
-];
-(function buildHeatmap(){
-  const grid = document.getElementById('hmGrid');
-  const ro = document.getElementById('hmReadout');
-  if (!grid || !ro) return;
-  const cls = v => v >= 0.88 ? 'hm-hi' : (v >= 0.75 ? 'hm-mid' : 'hm-lo');
-  let defaultBtn = null;
-  HM_DATA.forEach(row => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'hm-cell ' + cls(row.f1);
-    b.setAttribute('aria-pressed', 'false');
-    b.setAttribute('aria-label', `${row.label}: F1 score ${row.f1.toFixed(2)} (${row.tier})`);
-    b.innerHTML = `${row.f1.toFixed(2)}<small>${row.label}</small><em>${row.tier}</em>`;
-    const show = () => {
-      grid.querySelectorAll('.hm-cell').forEach(c => { c.classList.remove('sel'); c.setAttribute('aria-pressed', 'false'); });
-      b.classList.add('sel');
-      b.setAttribute('aria-pressed', 'true');
-      ro.innerHTML = `<b>${row.intent}</b> (F1 ${row.f1.toFixed(2)} · ${row.tier}) · ${row.note}`;
-    };
-    b.addEventListener('click', show);
-    if (row.intent === 'Broadband_Fault') defaultBtn = show;
-    grid.appendChild(b);
+(function(){
+  var personas = {
+    a: {
+      title: 'Clean Baseline',
+      words: '6 to 16 words',
+      desc: 'Clear, well-formed first-person statements and direct questions.',
+      msg: '"I would like to pay my outstanding phone bill today."'
+    },
+    b: {
+      title: 'Telegraphic Fragment',
+      words: '4 to 10 words',
+      desc: 'Short fragments that omit pronouns, articles and unnecessary words.',
+      msg: '"Pay outstanding phone bill online"'
+    },
+    c: {
+      title: 'Run-On Storyteller',
+      words: '25 to 50 words',
+      desc: 'Long, unpunctuated messages containing multiple clauses and potentially competing intents.',
+      msg: '"ive just checked my account and theres still money outstanding and i thought the payment had already gone through but apparently it hasnt so i need to pay it now before anything happens to my phone"'
+    },
+    d: {
+      title: 'Polite Chronicler',
+      words: '30 to 65 words',
+      desc: 'Formal messages with greetings, chronological backstory, punctuation and polite sign-offs.',
+      msg: '"Good morning. I recently received my monthly bill and noticed that there is still an outstanding balance on my account. I would appreciate some assistance with making a payment today, please. Many thanks for your help."'
+    },
+    e: {
+      title: 'Thumb Typer & Copy-Paster',
+      words: 'Variable length',
+      desc: 'Messy mobile typing, misspellings, missing apostrophes and pasted error messages or SMS quotes.',
+      msg: '"hi cant pay my 02 bill keeps sayin payment failed pls help"'
+    }
+  };
+
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.pd-tab'));
+  var panel = document.getElementById('persona-panel');
+  var elTitle = document.getElementById('pd-title');
+  var elWords = document.getElementById('pd-words');
+  var elDesc = document.getElementById('pd-desc');
+  var elMsg = document.getElementById('pd-msg');
+
+  function selectPersona(key){
+    var p = personas[key];
+    if(!p) return;
+    tabs.forEach(function(t){
+      var active = t.getAttribute('data-persona') === key;
+      t.setAttribute('aria-selected', active ? 'true' : 'false');
+      t.setAttribute('tabindex', active ? '0' : '-1');
+      if(active) panel.setAttribute('aria-labelledby', t.id);
+    });
+    elTitle.textContent = p.title;
+    elWords.textContent = p.words;
+    elDesc.textContent = p.desc;
+    elMsg.textContent = p.msg;
+  }
+
+  tabs.forEach(function(tab, idx){
+    tab.addEventListener('click', function(){
+      selectPersona(tab.getAttribute('data-persona'));
+    });
+    tab.addEventListener('keydown', function(e){
+      var next = null;
+      if(e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
+      else if(e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
+      else if(e.key === 'Home') next = 0;
+      else if(e.key === 'End') next = tabs.length - 1;
+      if(next !== null){
+        e.preventDefault();
+        tabs[next].focus();
+        selectPersona(tabs[next].getAttribute('data-persona'));
+      }
+    });
   });
-  if (defaultBtn) defaultBtn();
+
+  var cells = Array.prototype.slice.call(document.querySelectorAll('.cm-cell'));
+  var roLabel = document.getElementById('cm-readout-label');
+  var roText = document.getElementById('cm-readout-text');
+
+  function describeCell(btn){
+    var row = btn.getAttribute('data-row');
+    var col = btn.getAttribute('data-col');
+    var val = btn.getAttribute('data-val');
+    var kind = btn.getAttribute('data-kind');
+    cells.forEach(function(c){ c.setAttribute('aria-pressed', c === btn ? 'true' : 'false'); });
+    roLabel.textContent = 'Selected cell · ' + row + ' → ' + col;
+    if(kind === 'diag'){
+      roText.textContent = val + '% of test messages intended for the ' + row + ' journey were correctly classified as ' + col + '.';
+    } else if(kind === 'nm'){
+      roText.textContent = val + '% of test messages intended for the ' + row + ' journey did not match an intent.';
+    } else if(val === '0'){
+      roText.textContent = '0% of test messages intended for the ' + row + ' journey were misclassified as ' + col + '.';
+    } else {
+      roText.textContent = val + '% of test messages intended for the ' + row + ' journey were incorrectly classified as ' + col + '.';
+    }
+  }
+
+  cells.forEach(function(btn){
+    btn.addEventListener('click', function(){ describeCell(btn); });
+  });
 })();
 </script>
-
 </body>
 </html>
