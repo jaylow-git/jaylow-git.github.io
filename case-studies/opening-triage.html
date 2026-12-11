@@ -20,6 +20,7 @@
   --ink:#0F172A;--ink-2:#334155;--muted:#475569;
   --line:rgba(15,23,42,.09);--line-strong:rgba(15,23,42,.15);
   --cobalt:#2563EB;--cobalt-soft:rgba(37,99,235,.07);
+  --vm-red:#E11D48;--o2-blue:#0050FF;
   --serif:'Plus Jakarta Sans',system-ui,sans-serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
   --r-md:16px;--r-sm:12px;
 }
@@ -134,16 +135,21 @@ section.cs-sec strong{color:var(--ink)}
 }
 .inline-cs-link:hover{border-bottom-color:var(--cobalt);opacity:.85}
 
-/* Visual 3: Performance comparison */
-.perf-list{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line-strong);border-radius:var(--r-sm);overflow:hidden}
-.perf-row{
-  display:flex;align-items:baseline;justify-content:space-between;gap:16px;
-  padding:14px 18px;border-bottom:1px solid var(--line);
-}
-.perf-row:last-child{border-bottom:none}
-.perf-metric{font-size:14.5px;color:var(--ink-2);font-weight:500}
-.perf-val{font-size:15.5px;font-weight:700;color:var(--ink);text-align:right;white-space:nowrap}
-.perf-val.accent{color:var(--cobalt)}
+/* Visual 3: Virgin Media vs O2 comparison */
+.comp-card{background:#fff;border:1px solid var(--line-strong);border-radius:var(--r-sm);overflow:hidden}
+.comp-head,.comp-row{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px;align-items:center;padding:12px 18px}
+.comp-head{background:var(--subtle);border-bottom:1px solid var(--line-strong);padding-top:11px;padding-bottom:11px}
+.comp-head span{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.comp-head .ch-vm{color:var(--vm-red)}
+.comp-head .ch-o2{color:var(--o2-blue)}
+.comp-row{border-bottom:1px solid var(--line);padding:15px 18px}
+.comp-row:last-child{border-bottom:none}
+.comp-metric{font-size:14.5px;font-weight:600;color:var(--ink)}
+.comp-cell small{display:none;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+.comp-cell.vm small{color:var(--vm-red)}
+.comp-cell.o2 small{color:var(--o2-blue)}
+.comp-vm-val{font-size:17px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.25}
+.comp-o2-val{font-size:14px;font-weight:500;color:var(--muted);line-height:1.35}
 
 /* Visual 4: Understanding containment */
 .cont-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -185,8 +191,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:780px){
   .kpi-bar,.proc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .journey-grid,.cont-grid,.next-grid{grid-template-columns:1fr}
-  .perf-row{flex-direction:column;gap:4px}
-  .perf-val{text-align:left;white-space:normal}
 }
 @media(max-width:600px){
   .wrap{padding:0 18px}
@@ -197,6 +201,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .nav-r .btn{font-size:12px;padding:7px 12px}
   header.cs-hero{padding:34px 0 28px}
   .viz-panel{padding:16px}
+  .comp-head{display:none}
+  .comp-row{grid-template-columns:1fr 1fr;gap:10px 14px;padding:14px;align-items:start}
+  .comp-metric{grid-column:1 / -1;font-size:14px;padding-bottom:2px}
+  .comp-cell small{display:block}
+  .comp-vm-val{font-size:15.5px}
+  .comp-o2-val{font-size:13.5px}
 }
 @media(max-width:360px){
   .kpi-bar,.proc-grid{grid-template-columns:1fr}
@@ -222,7 +232,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
     <h1>Reducing customer effort across 6 million annual conversations</h1>
     <p class="lede">
-      I led the training, testing and performance evaluation of Virgin Media's opening webchat triage upgrade, allowing customers to reach the right support journey without answering unnecessary questions.
+      I led the training, testing and performance evaluation of Virgin Media's AI-powered webchat routing, helping customers reach the right support journey without answering unnecessary questions.
     </p>
 
     <div class="kpi-bar" aria-label="Headline metrics">
@@ -359,34 +369,39 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         The improvements were still visible six months after deployment.
       </p>
 
-      <figure class="viz-panel" aria-label="Observed Virgin Media performance results after deployment">
-        <span class="viz-label">Observed Virgin Media results</span>
-        <div class="perf-list">
-          <div class="perf-row">
-            <span class="perf-metric">Questions per conversation</span>
-            <span class="perf-val accent">20% reduction</span>
+      <figure class="viz-panel" aria-label="Comparison of Virgin Media performance following the upgrade against O2 over the same period">
+        <span class="viz-label">Performance following the upgrade</span>
+        <div class="comp-card" role="table" aria-label="Virgin Media versus O2 performance comparison">
+          <div class="comp-head" role="row">
+            <span role="columnheader">Metric</span>
+            <span class="ch-vm" role="columnheader">Virgin Media</span>
+            <span class="ch-o2" role="columnheader">O2</span>
           </div>
-          <div class="perf-row">
-            <span class="perf-metric">Customers abandoning within opening triage</span>
-            <span class="perf-val accent">Approximately 85% reduction</span>
+          <div class="comp-row" role="row">
+            <div class="comp-metric" role="cell">Questions per chat</div>
+            <div class="comp-cell vm" role="cell">
+              <small aria-hidden="true">Virgin Media</small>
+              <span class="comp-vm-val">↓ 20%</span>
+            </div>
+            <div class="comp-cell o2" role="cell">
+              <small aria-hidden="true">O2</small>
+              <span class="comp-o2-val">Broadly unchanged</span>
+            </div>
           </div>
-          <div class="perf-row">
-            <span class="perf-metric">Overall webchat abandonment</span>
-            <span class="perf-val accent">5 percentage point reduction</span>
-          </div>
-          <div class="perf-row">
-            <span class="perf-metric">Traffic reaching key payment journeys</span>
-            <span class="perf-val accent">More than fourfold increase</span>
+          <div class="comp-row" role="row">
+            <div class="comp-metric" role="cell">Overall chat abandonment</div>
+            <div class="comp-cell vm" role="cell">
+              <small aria-hidden="true">Virgin Media</small>
+              <span class="comp-vm-val">↓ 5 percentage points</span>
+            </div>
+            <div class="comp-cell o2" role="cell">
+              <small aria-hidden="true">O2</small>
+              <span class="comp-o2-val">Slight increase</span>
+            </div>
           </div>
         </div>
+        <figcaption class="viz-cap">Comparison of one month before deployment with a month approximately six months afterwards. O2's opening triage remained unchanged.</figcaption>
       </figure>
-
-      <p>
-        Questions per conversation fell across Virgin Media while O2 remained broadly unchanged. Overall abandonment also fell on Virgin Media, while O2's increased slightly over the same period.
-      </p>
-      <p>
-        Customers were reaching relevant support journeys more directly, with fewer unnecessary questions and fewer people giving up at the start.
-      </p>
     </section>
 
     <section class="cs-sec">
@@ -395,16 +410,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         After the upgrade went live, overall containment fell slightly.
       </p>
       <p>
-        Under our reporting definition, a conversation was counted as contained if the customer did not request a human adviser. This included customers who abandoned the conversation without receiving help.
+        Our containment metric measures whether a customer requests a human adviser, not whether their enquiry is resolved. A customer giving up without receiving help is therefore counted as contained.
       </p>
       <p>
-        As a result, a customer giving up at the opening question could contribute positively to the containment rate.
-      </p>
-      <p>
-        I investigated the customer journey data and found that fewer people were abandoning at the start, while more were progressing through the assistant and reaching human support where needed.
-      </p>
-      <p>
-        I highlighted this distinction in our monthly Voice of Customer meetings so the change in containment could be understood alongside improvements in abandonment and customer effort.
+        My analysis showed that fewer customers were abandoning at the start and more were progressing through the relevant support journeys. I highlighted this in our monthly Voice of Customer meetings to put the change in containment into context.
       </p>
 
       <figure class="viz-panel" aria-label="Comparison showing how abandonment counts as contained while requesting a human adviser counts as not contained">
