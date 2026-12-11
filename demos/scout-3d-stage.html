@@ -110,10 +110,21 @@ html,body{width:100%;height:100%;overflow:hidden;background:#05070D;font-family:
   box-shadow:0 26px 70px rgba(0,0,0,.6), 0 0 46px rgba(16,185,129,.16);
 }
 .finale-num{
-  font-family:var(--serif);font-size:clamp(36px,5vw,50px);font-weight:700;line-height:1.05;
+  font-family:var(--serif);font-size:clamp(34px,4.6vw,46px);font-weight:700;line-height:1.05;
   letter-spacing:-.03em;color:#6EE7B7;margin-top:4px;
 }
-.finale-sub{font-size:14px;color:#E2E8F0;max-width:460px;margin:9px auto 0;line-height:1.5}
+.finale-split{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:440px;margin:12px auto 0;
+}
+.finale-brand{
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);
+  border-radius:12px;padding:10px 12px;text-align:center;
+}
+.finale-brand small{display:block;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#FDA4AF}
+.finale-brand.o2 small{color:#93C5FD}
+.finale-brand b{display:block;font-size:22px;font-weight:800;color:#fff;line-height:1.15;margin-top:2px}
+.finale-brand span{display:block;font-size:11.5px;color:#CBD5E1;margin-top:2px}
+.finale-sub{font-size:13px;color:#CBD5E1;max-width:460px;margin:10px auto 0;line-height:1.45}
 .finale-acts{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
 .replay-btn{
   display:inline-flex;align-items:center;gap:6px;cursor:pointer;
@@ -274,7 +285,19 @@ html,body{width:100%;height:100%;overflow:hidden;background:#05070D;font-family:
       <div class="finale-card">
         <div class="gem-badge" style="margin-bottom:8px">Scout Agent · Deployed across Virgin Media &amp; O2</div>
         <div class="finale-num">£1.85M+/yr</div>
-        <p class="finale-sub">Forecast annual operating cost savings across Virgin Media (£1M+ across 22 areas) and O2 (£850k across 17 areas, extrapolated from initial audits). Forecast, not yet realised.</p>
+        <div class="finale-split">
+          <div class="finale-brand">
+            <small>Virgin Media</small>
+            <b>£1M+</b>
+            <span>22 areas</span>
+          </div>
+          <div class="finale-brand o2">
+            <small>O2</small>
+            <b>£850k</b>
+            <span>~£50k across 17 areas</span>
+          </div>
+        </div>
+        <p class="finale-sub">Forecast annual operating cost savings (not yet realised).</p>
         <div class="finale-acts">
           <button type="button" class="start-btn" id="launchDemoBtn">See Example Output (Fictional Data) ↗</button>
           <button type="button" class="replay-btn" id="replayBtn">↺ Replay from Step 1</button>

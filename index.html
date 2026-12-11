@@ -394,8 +394,6 @@ section.scout-band{
 .cm-mini-table td.e2{background:#FEF3C7;color:#92400E}
 .cm-mini-table td.e3{background:#FED7AA;color:#9A3412}
 .cm-mini-table td.e4{background:#FECACA;color:#991B1B}
-.cm-mini-table td.n1{background:#F1F5F9;color:#475569}
-.cm-mini-table td.n2{background:#E2E8F0;color:#334155}
 
 /* Horizontal 4-box Reporting Flow inside visual box */
 .rep-strip{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:center;gap:6px}
@@ -1224,6 +1222,13 @@ body.twin-open .fab{opacity:0;pointer-events:none}
       <div class="hero-stats" aria-label="Headline outcomes">
         <div class="hstat">
           <div class="hstat-main">
+            <div class="hstat-num">£1.85M+</div>
+            <div class="hstat-label">Forecast annual savings</div>
+          </div>
+          <a href="case-studies/scout-agent.html" class="hstat-link">Scout Agent →</a>
+        </div>
+        <div class="hstat">
+          <div class="hstat-main">
             <div class="hstat-num">£100k+</div>
             <div class="hstat-label">Estimated annual savings and avoided costs</div>
           </div>
@@ -1235,13 +1240,6 @@ body.twin-open .fab{opacity:0;pointer-events:none}
             <div class="hstat-label">Annual customer conversations analysed</div>
           </div>
           <a href="case-studies/nlu-evaluation.html" class="hstat-link">Virgin Media O2 →</a>
-        </div>
-        <div class="hstat">
-          <div class="hstat-main">
-            <div class="hstat-num">£1.85M+</div>
-            <div class="hstat-label">Forecast annual savings</div>
-          </div>
-          <a href="case-studies/scout-agent.html" class="hstat-link">Scout Agent →</a>
         </div>
       </div>
     </div>
@@ -1265,7 +1263,7 @@ body.twin-open .fab{opacity:0;pointer-events:none}
         </div>
 
         <div class="sb-stage-wrap">
-          <iframe id="scout3dFrame" class="scout-3d-frame" src="demos/scout-3d-stage.html?v=2" title="Scout Agent 3D Interactive Workflow" loading="lazy"></iframe>
+          <iframe id="scout3dFrame" class="scout-3d-frame" src="demos/scout-3d-stage.html?v=3" title="Scout Agent 3D Interactive Workflow" loading="lazy"></iframe>
         </div>
       </article>
     </div>
@@ -1293,7 +1291,7 @@ body.twin-open .fab{opacity:0;pointer-events:none}
         <div class="fp-wide-stats">
           <div class="fp-stat"><b class="grn">£100k+</b><span>Estimated annual savings and avoided costs</span></div>
           <div class="fp-stat"><b class="grn">80%</b><span>AI containment</span></div>
-          <div class="fp-stat"><b>5×</b><span>Verification throughput</span></div>
+          <div class="fp-stat"><b>5×</b><span>Good causes validated daily</span></div>
         </div>
       </article>
 
@@ -1340,25 +1338,24 @@ body.twin-open .fab{opacity:0;pointer-events:none}
                   <th scope="col">Pay plan</th>
                   <th scope="col">View bill</th>
                   <th scope="col">Faults</th>
-                  <th scope="col">No match</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <th class="r-lbl" scope="row">Pay bill</th>
-                  <td class="d2">82%</td><td class="e3">12%</td><td class="e2">4%</td><td class="e1">1%</td><td class="n1">1%</td>
+                  <td class="d2">82%</td><td class="e3">12%</td><td class="e2">4%</td><td class="e1">1%</td>
                 </tr>
                 <tr>
                   <th class="r-lbl" scope="row">Payment plan</th>
-                  <td class="e4">16%</td><td class="d1">76%</td><td class="e2">4%</td><td class="e1">1%</td><td class="n2">3%</td>
+                  <td class="e4">16%</td><td class="d1">76%</td><td class="e2">4%</td><td class="e1">1%</td>
                 </tr>
                 <tr>
                   <th class="r-lbl" scope="row">View bill</th>
-                  <td class="e2">5%</td><td class="e2">3%</td><td class="d3">90%</td><td class="e0">0%</td><td class="n1">2%</td>
+                  <td class="e2">5%</td><td class="e2">3%</td><td class="d3">90%</td><td class="e0">0%</td>
                 </tr>
                 <tr>
                   <th class="r-lbl" scope="row">Broadband fault</th>
-                  <td class="e1">1%</td><td class="e0">0%</td><td class="e1">1%</td><td class="d4">94%</td><td class="n2">4%</td>
+                  <td class="e1">1%</td><td class="e0">0%</td><td class="e1">1%</td><td class="d4">94%</td>
                 </tr>
               </tbody>
             </table>
@@ -1565,7 +1562,7 @@ body.twin-open .fab{opacity:0;pointer-events:none}
             </summary>
             <div class="exp-body">
               <ul class="exp-more-list">
-                <li><strong>Scout Agent (14-Step / 12-Agent Workflow):</strong> Built in approximately six weeks for Virgin Media (22 journey areas, £1M+ forecast) and adapted for O2 in one week (17 areas, £850k extrapolated from initial audits), identifying <strong>£1.85M+ in combined forecast annual savings</strong> (not yet realised). Generates automated audits in ~30 minutes, followed by human review and developer specifications.</li>
+                <li><strong>Scout Agent (14-Step / 12-Agent Workflow):</strong> Built in approximately six weeks for Virgin Media (22 journey areas, £1M+ forecast) and adapted for O2 in one week (17 areas, £850k forecast at ~£50k per area), identifying <strong>£1.85M+ in combined forecast annual savings</strong> (not yet realised). Generates automated audits in ~30 minutes, followed by human review and developer specifications.</li>
                 <li><strong>Opening Webchat Triage (~6M Virgin Media chats/yr):</strong> Led training, testing and evaluation of improved webchat routing: 20% fewer questions per chat, approximately 85% fewer customers abandoning within opening triage, a 5 percentage point reduction in overall abandonment and a more than fourfold increase in traffic reaching key payment journeys. Now leading the equivalent upgrade on O2.</li>
                 <li><strong>Dual-Brand Reporting Suite:</strong> Built a query-writing agent covering <strong>12M+ annual chats</strong>, feeding day-to-day Excel dashboards and interactive HTML presentations for monthly data reviews.</li>
                 <li><strong>NLU Evaluation &amp; Synthetic Data:</strong> Built two independently operated Gemini agents (five writing personas derived from tens of thousands of individual customer messages, plus an Amazon Lex Test Workbench diagnostic spreadsheet with an intent confusion heatmap), delivering a <strong>20 percentage point</strong> improvement in O2 intent recognition during testing and <strong>87% average F1</strong> during O2 Priority FAQ testing.</li>
@@ -1819,7 +1816,7 @@ body.twin-open .fab{opacity:0;pointer-events:none}
     <details class="fp-acc">
       <summary>Read the small print</summary>
       <div class="fineprint">
-        <span>*All career achievements relate to verified roles at Virgin Media O2, easyfundraising, and ShopWired. Scout Agent's £1.85M+ figure reflects combined forecast annual operating cost savings across Virgin Media (£1M+ across 22 journey areas) and O2 (£850k across 17 journey areas, extrapolated from initial audits); recommended changes have not yet been implemented. easyfundraising's £100k+ figure reflects estimated annual savings and cost avoidance through reduced staffing requirements, avoided recruitment, and eliminated paid Q4 overtime. 12M+ reflects annual webchat conversations across Virgin Media and O2, with Virgin Media's opening routing upgrade covering approximately 6M annual conversations.</span>
+        <span>*All career achievements relate to verified roles at Virgin Media O2, easyfundraising, and ShopWired. Scout Agent's £1.85M+ figure reflects combined forecast annual operating cost savings across Virgin Media (£1M+ across 22 journey areas) and O2 (£850k at ~£50k across 17 journey areas); recommended changes have not yet been implemented. easyfundraising's £100k+ figure reflects estimated annual savings and cost avoidance through reduced staffing requirements, avoided recruitment, and eliminated paid Q4 overtime. 12M+ reflects annual webchat conversations across Virgin Media and O2, with Virgin Media's opening routing upgrade covering approximately 6M annual conversations.</span>
         <span>Virgin Media opening triage results compare one month before deployment with a month approximately six months afterwards, alongside O2 (whose opening triage remained unchanged) for context. NLU recognition (+20pp) and Priority FAQ (87% average F1) figures reflect pre-release testing in Amazon Lex Test Workbench.</span>
         <span>The interactive Scout Agent Demo Dashboard uses 100% fictional sample data ("Apex Fibre") and the intent confusion heatmap preview uses fictional test data to illustrate architecture without exposing confidential employer information.</span>
       </div>
@@ -2051,7 +2048,7 @@ function corpus(){
   };
   add(`Josh Lloyd - Applied AI & Transformation Lead. ${END(T($1('.hero h1')))} ${END(T($1('.hero-copy p')))}`, 'Overview', $1('.hero'));
   const fb = $1('.flagship-build');
-  if (fb) add(`${T($1('h2,h3', fb))}: ${T($1('.fb-desc', fb))} Deployed across Virgin Media and O2 (14 steps, 12 agents, ~30 minutes automated audit followed by human validation): £1.85M+ combined forecast annual savings (£1M+ across 22 Virgin Media areas, £850k across 17 O2 areas extrapolated from initial audits; forecast, not yet realised).`, 'AI Builds', fb);
+  if (fb) add(`${T($1('h2,h3', fb))}: ${T($1('.fb-desc', fb))} Deployed across Virgin Media and O2 (14 steps, 12 agents, ~30 minutes automated audit followed by human validation): £1.85M+ combined forecast annual savings (£1M+ across 22 Virgin Media areas, £850k across 17 O2 areas at ~£50k per area; forecast, not yet realised).`, 'AI Builds', fb);
   $all('.fp-card').forEach(b => {
     const body = [...$all('.fp-copy', b), ...$all('.fp-pbr p', b)].map(p => T(p)).join(' ');
     add(`${T($1('.fp-co', b))} - ${T($1('h3', b))}: ${body}`, 'AI Builds', b);
@@ -2250,9 +2247,9 @@ function profileCard(){
       <div><div class="nm">Josh Lloyd</div><div class="tl">Applied AI &amp; Transformation Lead · Turning big jobs into small jobs with AI.</div></div>
     </div>
     <div class="pstats">
+      <div><b>£1.85M+</b><span>Forecast annual savings (Scout Agent)</span></div>
       <div><b>£100k+</b><span>Estimated savings &amp; avoided costs (easyfundraising)</span></div>
       <div><b>12M+</b><span>Annual conversations analysed (VMO2)</span></div>
-      <div><b>£1.85M+</b><span>Forecast annual savings (Scout Agent)</span></div>
     </div>
     <div class="acts">
       <button type="button" class="act" data-open-demo>See Example Output ↗</button>
@@ -2314,7 +2311,7 @@ function buildGraphic(key){
     <div class="tg-pills"><span>Google Antigravity</span><span>Claude Code</span><span>AI-Assisted Dev</span></div>`;
 }
 const BUILD_ONE_LINE = {
-  scout: 'Independently built 14-step, 12-agent Gemini Enterprise workflow deployed across Virgin Media (22 areas, £1M+ forecast) and O2 (17 areas, £850k extrapolated from initial audits), with £1.85M+ combined forecast annual savings (not yet realised). Automated audits take ~30 minutes, followed by human validation.',
+  scout: 'Independently built 14-step, 12-agent Gemini Enterprise workflow deployed across Virgin Media (22 areas, £1M+ forecast) and O2 (17 areas, £850k forecast at ~£50k per area), with £1.85M+ combined forecast annual savings (not yet realised). Automated audits take ~30 minutes, followed by human validation.',
   'l3-nlu': 'Led training, testing and performance evaluation of Virgin Media opening webchat routing (~6M annual conversations), compared alongside unchanged O2 triage. Now leading the equivalent upgrade on O2.',
   heatmap: 'Two independently operated Gemini agents: a five-persona synthetic utterance generator grounded in tens of thousands of individual customer messages, and an Amazon Lex Test Workbench diagnostic spreadsheet agent with an intent confusion heatmap (+20pp O2 intent recognition and 87% average Priority FAQ F1 in pre-release testing).',
   cloudwatch: 'Custom AWS CloudWatch query agent covering 12M+ annual Virgin Media and O2 chats alongside Qualtrics surveys, feeding daily Excel dashboards and monthly HTML reviews.',
@@ -2359,10 +2356,10 @@ function impactCarousel(){
     <small>Headline Outcomes · Estimated &amp; Forecast Clearly Labelled</small>
     <b class="rt">Commercial &amp; Operational Impact</b>
     <div class="tg-stats">
-      ${kpis.map((k, idx) => `<div class="tg-tile"><b${idx === 0 ? ' class="grn"' : ''}>${esc(T($1('.hstat-num', k)))}</b><span>${esc(T($1('.hstat-label', k)))}</span></div>`).join('')}
-      <div class="tg-tile"><b class="grn">5×</b><span>Verification throughput (easyfundraising)</span></div>
+      ${kpis.map((k, idx) => `<div class="tg-tile"><b${idx === 1 ? ' class="grn"' : ''}>${esc(T($1('.hstat-num', k)))}</b><span>${esc(T($1('.hstat-label', k)))}</span></div>`).join('')}
+      <div class="tg-tile"><b class="grn">5×</b><span>Good causes validated daily (easyfundraising)</span></div>
     </div>
-    <p class="rl">£100k+ in estimated annual savings and avoided costs (80% AI containment, 5× verification throughput) at easyfundraising, 20% fewer questions per chat across ~6M Virgin Media conversations, and £1.85M+ in forecast annual savings (not yet realised) from Scout Agent across Virgin Media and O2.</p>
+    <p class="rl">£1.85M+ in forecast annual savings (not yet realised: £1M+ for Virgin Media across 22 areas, £850k for O2 across 17 areas) from Scout Agent, £100k+ in estimated annual savings and avoided costs (80% AI containment, 5× good causes validated daily) at easyfundraising, and 20% fewer questions per chat across ~6M Virgin Media conversations.</p>
     <div class="acts">
       <a class="act" href="case-studies/easyfundraising.html">easyfundraising Case Study →</a>
       <a class="act ghost" href="#builds" data-close>See projects</a>
