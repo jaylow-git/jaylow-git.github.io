@@ -39,7 +39,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--cobalt);outline-off
 
 nav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 nav .nav-in{max-width:920px;margin:0 auto;padding:0 24px;height:66px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.back-link{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.back-link{display:inline-flex;align-items:center;gap:0;font-size:14px;font-weight:600;color:var(--ink-2);white-space:nowrap}
 .back-link:hover{color:var(--cobalt)}
 .nav-r{display:flex;align-items:center;gap:10px;flex-shrink:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:13.5px;font-weight:600;padding:9px 16px;border-radius:980px;background:var(--ink);color:#fff;border:1px solid var(--ink);transition:.15s;white-space:nowrap}
@@ -121,11 +121,6 @@ section.cs-sec ul{margin:12px 0 14px 20px;color:var(--ink-2);display:flex;flex-d
 .pipe-step b{display:block;font-size:15px;color:var(--ink);margin-bottom:5px;line-height:1.3}
 .pipe-step p{font-size:13.5px;color:var(--ink-2);margin:0;line-height:1.5}
 
-.human-note{
-  border-left:3px solid var(--cobalt);padding:10px 0 10px 16px;
-  font-size:14.5px;color:var(--ink-2);line-height:1.55;max-width:70ch;
-}
-
 .fin-box{
   background:var(--subtle);border:1px solid var(--line-strong);border-left:4px solid var(--cobalt);
   border-radius:var(--r-md);padding:20px 22px;margin-top:20px;
@@ -175,7 +170,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <nav aria-label="Case study navigation">
   <div class="nav-in">
-    <a href="../index.html#featured" class="back-link">← Back<span class="back-full"> to Portfolio</span></a>
+    <a href="../index.html#featured" class="back-link">←&nbsp;Back<span class="back-full">&nbsp;to Portfolio</span></a>
     <div class="nav-r">
       <a href="../cv/Josh_Lloyd_CV.pdf" target="_blank" rel="noopener" class="btn ghost">CV (PDF) ↓</a>
       <a href="../index.html#contact" class="btn">Get in touch</a>
@@ -192,7 +187,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <p class="lede">
       <strong>I identified, proposed and delivered two projects</strong> that allowed easyfundraising to support rapid business growth without expanding its support team: a generative AI support agent and a complete redesign of its manual cause verification process.
     </p>
-    <p class="lede-sub">Each project was delivered within three months.</p>
+    <p class="lede-sub">Each project individually took three months from inception to deployment.</p>
 
     <div class="kpi-bar" aria-label="Headline metrics">
       <div class="kpi">
@@ -323,7 +318,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <div class="ba-col">
             <span class="ba-tag">Before</span>
             <div class="ba-num">~200 verifications / day</div>
-            <div class="ba-who">Multiple team members</div>
+            <div class="ba-who">1 to 4 people a day, depending on cause registration volume</div>
             <div class="ba-track" role="img" aria-label="Before bar: 20 percent of after throughput">
               <span class="ba-fill b-20"></span>
             </div>
@@ -364,17 +359,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <p>I configured Zendesk to send personalised communications automatically based on verification outcomes.</p>
         </div>
       </div>
-
-      <p class="human-note">
-        Human judgement remained central to every verification decision. The automation removed repetitive administrative work without compromising the checks themselves.
-      </p>
     </section>
 
     <section class="cs-sec">
       <h2>4. The commercial impact</h2>
-      <p>
-        Together, these projects changed how the department operated.
-      </p>
       <ul>
         <li>The cause relationship team tripled its outbound telephone calls.</li>
         <li>Staff were redeployed from customer support into revenue-generating roles, including a new specialist role targeting larger charities.</li>
@@ -387,10 +375,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div class="fin-box">
         <b>£100k+ estimated annual savings and cost avoidance</b>
         <p>
-          I estimate the combined annual cost savings and cost avoidance at over £100,000. This reflects reduced staffing requirements, avoided recruitment during rapid business growth and the elimination of paid Q4 overtime.
-        </p>
-        <p>
-          The estimate excludes potential additional revenue generated through increased outbound activity and has not been adjusted for additional technology costs.
+          I estimate the combined annual savings and cost avoidance at over £100,000. This reflects reduced staffing requirements, avoided recruitment during rapid business growth and the elimination of paid Q4 overtime. The estimate excludes potential additional revenue generated through increased outbound activity.
         </p>
       </div>
     </section>
