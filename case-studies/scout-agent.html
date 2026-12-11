@@ -4,20 +4,32 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scout Agent Case Study · Josh Lloyd</title>
-<meta name="description" content="How Josh Lloyd evolved Scout Agent from a manual Copilot Studio prototype into a 14-step Gemini Enterprise multi-agent workflow used by Virgin Media O2 Product Owners.">
+<meta name="description" content="How Josh Lloyd independently designed and built Scout Agent, a 14-step, 12-agent Gemini Enterprise workflow deployed across Virgin Media and O2, forecasting £1.85M+ in annual OPEX savings.">
 <link rel="canonical" href="https://joshlloyd.work/case-studies/scout-agent.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://joshlloyd.work/case-studies/scout-agent.html">
+<meta property="og:title" content="Scout Agent: £1.85M+ in forecast annual savings through automated customer journey audits · Josh Lloyd">
+<meta property="og:description" content="A 14-step, 12-agent AI workflow deployed across 39 Virgin Media and O2 customer journey areas, generating prioritised audits, financial forecasts and developer specifications in ~30 minutes.">
+<meta property="og:image" content="https://joshlloyd.work/assets/avatar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Scout Agent Case Study · Josh Lloyd">
+<meta name="twitter:description" content="14-step, 12-agent Gemini Enterprise workflow deployed across Virgin Media and O2, forecasting £1.85M+ in annual OPEX savings.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F172A'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='28' fill='%23FFFFFF'%3EJL%3Ctspan fill='%232563EB'%3E.%3C/tspan%3E%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#FFFFFF;--paper-alt:#F6F7F9;--surface:#FFFFFF;--ink:#0F172A;--ink-2:#334155;--muted:#64748B;
+  --paper:#FFFFFF;--surface:#FFFFFF;--subtle:#F6F7F9;
+  --ink:#0F172A;--ink-2:#334155;--muted:#475569;
   --line:rgba(15,23,42,.09);--line-strong:rgba(15,23,42,.16);
-  --cobalt:#2563EB;--cobalt-dark:#1D4ED8;--cobalt-soft:rgba(37,99,235,.09);
-  --emerald:#059669;--amber:#B45309;
-  --serif:'Plus Jakarta Sans',system-ui,sans-serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
-  --r-lg:22px;--r-md:16px;--r-sm:12px;
+  --cobalt:#2563EB;--cobalt-soft:rgba(37,99,235,.07);
+  --emerald:#047857;--emerald-bg:rgba(5,150,105,.10);
+  --vm-red:#E11D48;--o2-blue:#0050FF;
+  --serif:'Plus Jakarta Sans',system-ui,sans-serif;
+  --sans:'Plus Jakarta Sans',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --r-md:16px;--r-sm:12px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
@@ -25,9 +37,10 @@ body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:
 a{color:inherit;text-decoration:none}
 a:focus-visible,button:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px;border-radius:4px}
 .wrap{max-width:920px;margin:0 auto;padding:0 24px}
-nav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+
+nav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 nav .nav-in{max-width:920px;margin:0 auto;padding:0 24px;height:66px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.back-link{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.back-link{display:inline-flex;align-items:center;gap:0;font-size:14px;font-weight:600;color:var(--ink-2);white-space:nowrap}
 .back-link:hover{color:var(--cobalt)}
 .nav-r{display:flex;align-items:center;gap:10px;flex-shrink:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:13.5px;font-weight:600;padding:9px 16px;border-radius:980px;background:var(--ink);color:#fff;border:1px solid var(--ink);transition:.15s;white-space:nowrap}
@@ -35,52 +48,171 @@ nav .nav-in{max-width:920px;margin:0 auto;padding:0 24px;height:66px;display:fle
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
 .btn.ghost:hover{border-color:var(--ink);background:var(--surface)}
 
-header.cs-hero{padding:52px 0 36px;border-bottom:1px solid var(--line)}
-.eyebrow-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+header.cs-hero{padding:52px 0 38px;border-bottom:1px solid var(--line)}
+.eyebrow-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .eyebrow{font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--cobalt)}
-.ev-pill{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:980px;background:rgba(217,119,6,.12);color:#92400E;border:1px solid rgba(217,119,6,.24)}
-h1{font-family:var(--serif);font-size:clamp(34px,5vw,52px);font-weight:600;line-height:1.06;letter-spacing:-.025em;color:var(--ink)}
-.lede{font-size:18px;line-height:1.58;color:var(--ink-2);margin-top:16px;max-width:68ch}
-.hero-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.status-chip{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:12px;font-weight:600;color:var(--emerald);background:var(--emerald-bg);
+  padding:4px 10px;border-radius:980px;
+}
+.status-chip i{width:6px;height:6px;border-radius:50%;background:var(--emerald);display:block}
+h1{font-family:var(--serif);font-size:clamp(32px,4.8vw,46px);font-weight:700;line-height:1.08;letter-spacing:-.028em;color:var(--ink)}
+.lede{font-size:17.5px;line-height:1.58;color:var(--ink-2);margin-top:16px;max-width:68ch}
+.lede-sub{font-size:15.5px;font-weight:600;color:var(--ink);margin-top:10px}
+.hero-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 
-.kpi-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:32px}
-.kpi{background:#F6F7F9;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:18px}
-.kpi b{display:block;font-family:var(--serif);font-size:28px;font-weight:700;line-height:1.1;color:var(--ink)}
-.kpi span{display:block;font-size:12.5px;font-weight:600;color:var(--ink-2);margin-top:6px}
-.kpi small{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.kpi-bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.kpi{background:var(--subtle);border:1px solid var(--line-strong);border-radius:var(--r-md);padding:16px 16px 15px}
+.kpi b{display:block;font-family:var(--serif);font-size:29px;font-weight:800;letter-spacing:-.03em;line-height:1.05;color:var(--ink);font-variant-numeric:tabular-nums}
+.kpi span{display:block;font-size:12.5px;font-weight:700;color:var(--ink);margin-top:7px;line-height:1.3}
+.kpi small{display:block;font-size:12px;color:var(--muted);margin-top:4px;line-height:1.4}
 
 main{padding:44px 0 72px}
-section.cs-sec{margin-bottom:44px}
-section.cs-sec h2{font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:-.015em;margin-bottom:14px;color:var(--ink)}
-section.cs-sec p{color:var(--ink-2);margin-bottom:14px;max-width:72ch}
-section.cs-sec ul{margin:12px 0 14px 20px;color:var(--ink-2);display:flex;flex-direction:column;gap:8px;max-width:72ch}
-section.cs-sec li strong{color:var(--ink)}
+section.cs-sec{margin-bottom:48px}
+section.cs-sec h2{font-family:var(--serif);font-size:26px;font-weight:700;letter-spacing:-.02em;margin-bottom:14px;color:var(--ink);line-height:1.2}
+section.cs-sec h3{font-family:var(--serif);font-size:18px;font-weight:700;letter-spacing:-.01em;margin:24px 0 8px;color:var(--ink);line-height:1.3}
+section.cs-sec p{color:var(--ink-2);margin-bottom:12px;max-width:70ch}
+section.cs-sec p:last-child{margin-bottom:0}
+section.cs-sec p strong{color:var(--ink);font-weight:700}
+section.cs-sec ul{margin:10px 0 14px 20px;color:var(--ink-2);display:flex;flex-direction:column;gap:7px;max-width:70ch}
 
-.evo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0}
-.evo-card{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r-md);padding:20px;display:flex;flex-direction:column;gap:8px}
+/* Visual 1: Three Versions Progression */
+.evo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+.evo-card{
+  background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r-md);
+  padding:18px;display:flex;flex-direction:column;gap:8px;min-width:0;
+}
 .evo-card.current{background:var(--ink);color:#F3F4F6;border-color:var(--ink)}
-.evo-card .ver{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--cobalt)}
+.evo-card .ver{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--cobalt)}
 .evo-card.current .ver{color:#93C5FD}
-.evo-card h3{font-family:var(--serif);font-size:19px;font-weight:600}
+.evo-card h3{font-size:17.5px;font-weight:700;margin:0;color:var(--ink)}
+.evo-card.current h3{color:#fff}
 .evo-card p{font-size:13.5px;line-height:1.5;color:var(--ink-2);margin:0}
 .evo-card.current p{color:#CBD5E1}
-.evo-card .lim{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
-.evo-card.current .lim{border-color:rgba(255,255,255,.14);color:#93C5FD}
+.evo-card .lim{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.45}
+.evo-card.current .lim{border-color:rgba(255,255,255,.15);color:#93C5FD}
+.evo-card .lim strong{color:var(--ink)}
+.evo-card.current .lim strong{color:#fff}
 
-.callout{background:var(--surface);border:1px solid var(--line-strong);border-left:4px solid var(--cobalt);border-radius:var(--r-md);padding:20px 22px;margin:20px 0}
-.callout.warn{border-left-color:var(--amber);background:#FFFBEB}
-.callout b{display:block;font-size:15px;color:var(--ink);margin-bottom:6px}
-.callout p{margin:0;font-size:14.5px;color:var(--ink-2)}
+/* Visual 2: 6 weeks vs 1 week strip */
+.speed-strip{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;
+}
+.speed-item{
+  background:var(--subtle);border:1px solid var(--line-strong);border-radius:var(--r-sm);
+  padding:15px 18px;display:flex;align-items:baseline;gap:14px;
+}
+.speed-item.fast{border-color:rgba(37,99,235,.32);background:var(--cobalt-soft)}
+.speed-item b{font-size:24px;font-weight:800;letter-spacing:-.03em;color:var(--ink);white-space:nowrap;flex-shrink:0}
+.speed-item.fast b{color:var(--cobalt)}
+.speed-item span{font-size:13.5px;color:var(--ink-2);line-height:1.4}
 
-.arch-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0}
-.arch-item{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);padding:15px 16px}
-.arch-item span{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--cobalt);display:block;margin-bottom:4px}
-.arch-item b{display:block;font-size:14.5px;color:var(--ink);margin-bottom:4px}
-.arch-item p{font-size:13px;color:var(--muted);margin:0;line-height:1.45}
+/* Visual 3: Data Preparation Architecture */
+.viz-panel{
+  background:var(--subtle);border:1px solid var(--line-strong);border-radius:var(--r-md);
+  padding:20px 22px;margin:20px 0;
+}
+.viz-label{
+  font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:14px;display:block;
+}
+.arch-sources{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.arch-box{
+  background:#fff;border:1px solid var(--line-strong);border-radius:10px;padding:12px 14px;
+}
+.arch-box b{display:block;font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.25}
+.arch-box span{display:block;font-size:12px;color:var(--muted);margin-top:3px;line-height:1.4}
+.arch-conn{
+  height:20px;display:flex;justify-content:center;align-items:center;position:relative;
+}
+.arch-conn::before{content:"";width:1px;height:100%;background:#94A3B8;display:block}
+.arch-conn::after{
+  content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #64748B;
+}
+.arch-conn.blue::before{background:rgba(37,99,235,.55)}
+.arch-conn.blue::after{border-top-color:var(--cobalt)}
+.arch-map{
+  background:#fff;border:1.5px solid var(--cobalt);border-radius:12px;padding:14px 16px;
+}
+.arch-map b{display:block;font-size:14.5px;font-weight:700;color:var(--cobalt);margin-bottom:8px}
+.arch-map-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px;list-style:none;margin:0}
+.arch-map-items li{font-size:12.5px;color:var(--ink-2);padding-left:12px;position:relative;line-height:1.4}
+.arch-map-items li::before{content:"";position:absolute;left:0;top:7px;width:4px;height:4px;border-radius:50%;background:var(--cobalt)}
+.arch-out{
+  background:var(--ink);color:#fff;border-radius:10px;padding:11px 16px;text-align:center;
+  font-size:14px;font-weight:700;letter-spacing:-.01em;
+}
+
+/* Visual 4: Simplified 8-Stage Workflow Diagram */
+.wf-pair{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch}
+.wf-harr{display:flex;align-items:center;justify-content:center;color:var(--cobalt);font-weight:700;font-size:15px}
+.wf-stage{
+  background:#fff;border:1px solid var(--line-strong);border-radius:10px;padding:12px 14px;min-width:0;
+}
+.wf-stage.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.wf-stage.hi{border-color:rgba(37,99,235,.4);background:rgba(37,99,235,.03)}
+.wf-num{font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--cobalt);display:block;margin-bottom:2px}
+.wf-stage.dark .wf-num{color:#93C5FD}
+.wf-stage b{display:block;font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.25}
+.wf-stage.dark b{color:#fff}
+.wf-stage p{font-size:12.5px;color:var(--muted);margin:3px 0 0;line-height:1.4;max-width:none}
+.wf-stage.dark p{color:#CBD5E1}
+.wf-branches-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.wf-branch{
+  background:var(--subtle);border:1px solid var(--line);border-radius:8px;padding:8px 10px;
+  font-size:12px;font-weight:600;color:var(--ink);line-height:1.3;
+}
+.wf-branches-2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.wf-branch small{display:block;font-weight:400;font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.35}
+
+/* Visual 5: Dual-Brand Commercial Opportunity */
+.comm-top{
+  display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid var(--line);
+}
+.comm-top b{font-size:34px;font-weight:800;letter-spacing:-.035em;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.comm-top span{font-size:14px;font-weight:600;color:var(--ink-2)}
+.brand-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.brand-card{
+  background:#fff;border:1px solid var(--line-strong);border-top:3px solid var(--vm-red);
+  border-radius:var(--r-sm);padding:16px 18px;
+}
+.brand-card.o2{border-top-color:var(--o2-blue)}
+.brand-card small{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--vm-red);display:block}
+.brand-card.o2 small{color:var(--o2-blue)}
+.brand-card b{display:block;font-size:28px;font-weight:800;letter-spacing:-.03em;color:var(--ink);margin-top:4px;line-height:1.08}
+.brand-card span{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+
+.formula-strip{
+  margin-top:14px;padding:12px 16px;background:#fff;border:1px solid var(--line);border-radius:10px;
+}
+.formula-eq{
+  font-family:var(--mono);font-size:12.5px;font-weight:600;color:var(--ink);line-height:1.5;
+}
+.formula-eq span{color:var(--cobalt)}
+.formula-note{font-size:12px;color:var(--muted);margin-top:4px;display:block}
+
+/* Visual 6: Audit Turnaround Comparison */
+.turn-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.turn-card{background:#fff;border:1px solid var(--line-strong);border-radius:var(--r-sm);padding:16px 18px}
+.turn-card.with{border-color:rgba(37,99,235,.35)}
+.turn-card small{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block}
+.turn-card.with small{color:var(--cobalt)}
+.turn-card b{display:block;font-size:28px;font-weight:800;letter-spacing:-.03em;color:var(--ink);margin-top:4px;line-height:1.08}
+.turn-card.with b{color:var(--cobalt)}
+.turn-card p{font-size:13px;color:var(--muted);margin:5px 0 0;line-height:1.45;max-width:none}
+.adopt-bar{
+  margin-top:14px;padding:12px 16px;background:var(--ink);color:#fff;border-radius:10px;
+  display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.adopt-bar b{font-size:14.5px;font-weight:700}
+.adopt-bar span{font-size:13px;color:#CBD5E1}
 
 .next-strip{border-top:1px solid var(--line);padding-top:34px;margin-top:48px}
 .next-strip h3{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:14px}
-.next-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.next-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .next-card{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r-md);padding:18px 20px;transition:.15s}
 .next-card:hover{border-color:var(--cobalt);transform:translateY(-2px)}
 .next-card small{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;color:var(--cobalt);display:block;margin-bottom:4px}
@@ -91,17 +223,25 @@ footer{border-top:1px solid var(--line);padding:26px 0 44px;font-size:12.5px;col
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 @media(max-width:780px){
-  .kpi-bar,.evo-grid,.arch-list,.next-grid{grid-template-columns:1fr}
+  .kpi-bar{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .evo-grid,.speed-strip,.arch-sources,.wf-pair,.brand-grid,.turn-grid,.next-grid{grid-template-columns:1fr}
+  .wf-harr{display:none}
+  .wf-branches-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wf-branches-2,.arch-map-items{grid-template-columns:1fr}
 }
 @media(max-width:600px){
   .wrap{padding:0 18px}
   nav .nav-in{padding:0 18px;height:58px;gap:8px}
-  .back-link{font-size:13px;gap:5px}
+  .back-link{font-size:13px}
   .back-full{display:none}
   .nav-r{gap:6px}
   .nav-r .btn{font-size:12px;padding:7px 12px}
-  header.cs-hero{padding:36px 0 28px}
-  .ev-pill{border-radius:10px;line-height:1.35}
+  header.cs-hero{padding:34px 0 28px}
+  .viz-panel{padding:16px}
+  .speed-item{flex-direction:column;gap:4px}
+}
+@media(max-width:360px){
+  .kpi-bar,.wf-branches-4{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -109,7 +249,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <nav aria-label="Case study navigation">
   <div class="nav-in">
-    <a href="../index.html#builds" class="back-link">← Back<span class="back-full"> to Portfolio</span></a>
+    <a href="../index.html#builds" class="back-link">←&nbsp;Back<span class="back-full">&nbsp;to Portfolio</span></a>
     <div class="nav-r">
       <a href="../cv/Josh_Lloyd_CV.pdf" target="_blank" rel="noopener" class="btn ghost">CV (PDF) ↓</a>
       <a href="../index.html#contact" class="btn">Get in touch</a>
@@ -120,38 +260,40 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <header class="cs-hero">
   <div class="wrap">
     <div class="eyebrow-row">
-      <span class="eyebrow">Virgin Media O2</span>
-      <span class="ev-pill">Deployed · Forecast Not Yet Realised</span>
+      <span class="eyebrow">VIRGIN MEDIA O2 | AGENTIC AI &amp; ENTERPRISE AUTOMATION</span>
+      <span class="status-chip"><i aria-hidden="true"></i>Deployed across Virgin Media &amp; O2</span>
     </div>
-    <h1>Scout Agent: from days of manual chat audits to a 14-step multi-agent workflow.</h1>
+    <h1>Scout Agent: £1.85M+ in forecast annual savings through automated customer journey audits</h1>
     <p class="lede">
-      How I iterated across three platforms to build a self-checking Gemini Enterprise workflow that audits Virgin Media's virtual assistant journeys, verifies its own commercial maths, builds an interactive HTML brief, and outputs ticket-ready developer specs.
+      <strong>I independently designed and built</strong> a 14-step, 12-agent AI workflow that audits customer journeys, identifies improvements, forecasts operating cost savings and generates detailed developer specifications.
     </p>
+    <p class="lede-sub">Originally built for Virgin Media, I adapted and deployed Scout for O2 in just one week.</p>
+
     <div class="hero-acts">
-      <a href="../demos/scout-agent-demo.html" target="_blank" rel="noopener" class="btn">Launch Fictional Sample Output ↗</a>
-      <a href="../index.html#builds" class="btn ghost">View 3D Walkthrough on Home</a>
+      <a href="../demos/scout-agent-demo.html" target="_blank" rel="noopener" class="btn">Launch fictional sample output ↗</a>
+      <a href="../index.html#builds" class="btn ghost">View 3D walkthrough</a>
     </div>
 
-    <div class="kpi-bar">
+    <div class="kpi-bar" aria-label="Headline metrics">
       <div class="kpi">
-        <b>14 Steps</b>
-        <span>12 specialist agents</span>
-        <small>End-to-end Gemini Enterprise workflow with a human PO gate.</small>
+        <b>£1.85M+</b>
+        <span>Forecast annual OPEX savings</span>
+        <small>Combined opportunity across Virgin Media and O2.</small>
       </div>
       <div class="kpi">
-        <b>Days → Mins</b>
-        <span>Audit turnaround</span>
-        <small>Replaced manual JSON trawling with a one-sentence request.</small>
+        <b>30 mins</b>
+        <span>Automated audit turnaround</span>
+        <small>Comparable manual analysis estimated at two weeks or more.</small>
       </div>
       <div class="kpi">
-        <b>2 / 2 POs</b>
-        <span>Active adoption</span>
-        <small>Tested by both webchat POs and Head of Department; now used by both.</small>
+        <b>39 areas</b>
+        <span>Dual-brand coverage</span>
+        <small>22 Virgin Media and 17 O2 customer journey areas.</small>
       </div>
       <div class="kpi">
-        <b>£1M+/yr*</b>
-        <span>Forecast opportunity</span>
-        <small>~£50k forecast/area across 22 areas. Not yet realised.</small>
+        <b>12 agents</b>
+        <span>14-step automated workflow</span>
+        <small>From data retrieval to developer specifications.</small>
       </div>
     </div>
   </div>
@@ -161,115 +303,296 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="wrap">
 
     <section class="cs-sec">
-      <h2>1. The Problem</h2>
+      <h2>1. Why Scout was needed</h2>
       <p>
-        Virgin Media's virtual assistant spans dozens of customer journeys across billing, faults, packages, and account changes. Auditing a single area meant downloading raw AWS Connect flow JSON files, cross-referencing performance spreadsheets, checking whether customer-facing copy still matched the live website, spotting technical debt or accessibility issues, and translating findings into clear developer tickets.
+        My role involves analysing the performance of Virgin Media and O2's virtual assistants, using conversation volumes, containment, customer satisfaction, trust scores and NLU testing to identify improvements.
       </p>
       <p>
-        That manual process took days per area, relied heavily on specialist insight time, and made it hard for Product Owners to quickly compare which fixes carried the highest commercial upside and lowest delivery risk.
+        However, performance data alone cannot reveal every underlying problem. Inefficient routing, outdated conversation flows and longstanding technical issues can go unnoticed without examining the underlying configuration.
+      </p>
+      <p>
+        A comprehensive audit of a single customer journey would take an estimated two weeks or more, making this depth of analysis impractical on a regular basis.
+      </p>
+      <p>
+        My Head of Conversational Commerce AI proposed an AI auditing tool and produced a mock-up of the desired output. I was given the freedom to decide how to build it.
       </p>
     </section>
 
     <section class="cs-sec">
-      <h2>2. My Role</h2>
+      <h2>2. Building Scout</h2>
       <p>
-        I conceived, designed, built, evaluated, and iterated Scout Agent end to end using AI-assisted development and multi-agent orchestration (without writing traditional production application code). I owned the prompt architecture, read-only data design, QA guardrails, stakeholder testing with both webchat Product Owners (Virgin Media and O2) and the Head of Conversational Commerce AI, and the final workflow handoff.
+        <strong>I independently designed and developed three versions of Scout</strong> over approximately six weeks, alongside my other responsibilities. Each version addressed limitations identified in the previous one.
       </p>
-    </section>
 
-    <section class="cs-sec">
-      <h2>3. Iteration: V1 → V2 → V3</h2>
-      <p>
-        Scout Agent did not start as a 14-step workflow. Each version solved a specific friction point uncovered by real usage:
-      </p>
-      <div class="evo-grid">
+      <div class="evo-grid" aria-label="Three versions of Scout Agent">
         <div class="evo-card">
-          <span class="ver">Version 1 · Copilot Studio</span>
-          <h3>Manual 4-lens check</h3>
-          <p>Users manually uploaded JSON flow files and received an evaluation across four specialist lenses.</p>
-          <div class="lim">Limitation: No Top 10 ranking, no commercial forecasting, no HTML output, and no developer tickets.</div>
+          <span class="ver">VERSION 1 | MICROSOFT COPILOT</span>
+          <h3>Proving the concept</h3>
+          <p>Built an AI assistant that analysed manually uploaded conversation flow files across customer experience, website accuracy, technical debt and accessibility.</p>
+          <div class="lim"><strong>Limitation:</strong> Required manual file uploads and lacked automated prioritisation and commercial forecasting.</div>
         </div>
         <div class="evo-card">
-          <span class="ver">Version 2 · Gemini Multi-Agent Chat</span>
-          <h3>Sub-agents with manual handoffs</h3>
-          <p>Stored mapping files in agent knowledge. Users asked "how can we improve billing?", uploaded JSON files 10 at a time, and got a ranked Top 10 with forecasting.</p>
-          <div class="lim">Limitation: Users had to manually prompt every handoff from one sub-agent to the next.</div>
+          <span class="ver">VERSION 2 | GEMINI</span>
+          <h3>Introducing specialist agents</h3>
+          <p>Moved to Gemini as more capable models became available. Separated the auditing tasks into specialist agents and introduced ranked recommendations and financial forecasting.</p>
+          <div class="lim"><strong>Limitation:</strong> Users still needed to upload files and manually prompt each agent to continue.</div>
         </div>
         <div class="evo-card current">
-          <span class="ver">Version 3 · Gemini Enterprise Workflow</span>
-          <h3>Automated pipeline + QA + Dev Specs</h3>
-          <p>Automatically pulls read-only files from SharePoint, runs 4 parallel audits, red-teams evidence and maths, generates an interactive HTML dashboard, and writes dev specs on demand.</p>
-          <div class="lim">Result: One-sentence trigger, trusted by both webchat POs in live roadmap planning.</div>
+          <span class="ver">VERSION 3 | GEMINI ENTERPRISE</span>
+          <h3>Automating the entire workflow</h3>
+          <p>Built a 14-step workflow that automatically retrieves relevant files from SharePoint, coordinates specialist agents, checks recommendations and financial calculations, generates interactive reports and produces developer specifications.</p>
+          <div class="lim"><strong>Result:</strong> A Product Owner can type a single word, such as "billing", and receive a comprehensive audit approximately 30 minutes later.</div>
+        </div>
+      </div>
+
+      <div class="speed-strip" aria-label="Development and deployment timeline">
+        <div class="speed-item">
+          <b>6 weeks</b>
+          <span>Designed, built and deployed the original Virgin Media solution alongside other responsibilities.</span>
+        </div>
+        <div class="speed-item fast">
+          <b>1 week</b>
+          <span>Adapted and deployed the workflow for O2.</span>
         </div>
       </div>
     </section>
 
     <section class="cs-sec">
-      <h2>4. Architecture &amp; How It Works</h2>
+      <h2>3. Making the data usable</h2>
       <p>
-        The deployed V3 workflow orchestrates 12 specialist agents across 14 steps so each model holds a narrow, auditable responsibility instead of one overloaded prompt:
+        One of the biggest technical challenges was connecting customer journey performance data with the underlying conversation flows. The information Scout needed was spread across AWS CloudWatch, exported flow JSON files and unstructured DynamoDB data.
       </p>
-      <div class="arch-list">
-        <div class="arch-item">
-          <span>Steps 01 - 03 · Ingestion</span>
-          <b>Read-Only SharePoint Pull</b>
-          <p>Reads the user's plain-English topic, resolves the relevant journeys from a mapping table, and fetches flow JSON and performance data via read-only SharePoint access.</p>
+      <p>
+        <strong>I created a mapping file</strong> that brings together conversation flows, their relationships, customer-facing prompts, conversation volumes and containment rates. This allows Scout to understand how customer journeys work and calculate the potential commercial impact of proposed changes without having to reconcile multiple fragmented data sources during each audit.
+      </p>
+      <p>
+        When adapting Scout for O2, I experimented with generating the mapping files within the workflow itself. This encountered rate limits, so I retained the pre-built mapping file approach.
+      </p>
+
+      <figure class="viz-panel" aria-label="Data preparation architecture showing AWS CloudWatch, DynamoDB and Exported flow JSON converging into a custom mapping file feeding Scout Agent">
+        <span class="viz-label">Data preparation architecture</span>
+        <div class="arch-sources">
+          <div class="arch-box">
+            <b>AWS CloudWatch</b>
+            <span>Conversation volumes and containment rates.</span>
+          </div>
+          <div class="arch-box">
+            <b>DynamoDB</b>
+            <span>Unstructured prompt data.</span>
+          </div>
+          <div class="arch-box">
+            <b>Exported flow JSON</b>
+            <span>Customer journey configuration.</span>
+          </div>
         </div>
-        <div class="arch-item">
-          <span>Steps 04 - 07 · 4 Specialist Audits</span>
-          <b>CX, Live Web, Tech Debt &amp; WCAG</b>
-          <p>Four independent auditors inspect customer friction, verify claims against the live website, flag structural tech debt, and flag potential WCAG accessibility issues.</p>
+        <div class="arch-conn" aria-hidden="true"></div>
+        <div class="arch-map">
+          <b>Custom mapping file</b>
+          <ul class="arch-map-items">
+            <li>Conversation flows and relationships</li>
+            <li>Customer-facing prompts</li>
+            <li>Conversation volumes</li>
+            <li>Containment rates</li>
+          </ul>
         </div>
-        <div class="arch-item">
-          <span>Steps 08 - 10 · Synthesis &amp; QA</span>
-          <b>Red-Team &amp; Commercial Maths Checks</b>
-          <p>Consolidates findings into a Top 10 priority list, then runs dedicated Red-Team QA (catching unsupported claims and double-counting) and an AI maths sanity check before anything reaches a human.</p>
-        </div>
-        <div class="arch-item">
-          <span>Steps 11 - 14 · Output &amp; PO Gate</span>
-          <b>HTML Dashboard → Dev Spec Builder</b>
-          <p>Generates an interactive HTML report for Product Owners. Once a PO selects which recommendations to pursue, Step 14 pulls full technical context from earlier steps to draft developer tickets.</p>
-        </div>
-      </div>
+        <div class="arch-conn blue" aria-hidden="true"></div>
+        <div class="arch-out">Scout Agent</div>
+      </figure>
     </section>
 
     <section class="cs-sec">
-      <h2>5. Evaluation, Guardrails &amp; PO Feedback</h2>
+      <h2>4. How Scout works</h2>
       <p>
-        Two design decisions mattered most for moving Scout Agent from an impressive demo to a tool Product Owners actually trust:
+        Scout coordinates 12 specialist AI agents across 14 steps, taking a simple audit request and turning it into a prioritised list of improvements with supporting evidence, financial forecasts and developer specifications.
+      </p>
+
+      <figure class="viz-panel" aria-label="Simplified view of the 14-step, 12-agent workflow">
+        <span class="viz-label">Simplified view of the 14-step, 12-agent workflow</span>
+
+        <div class="wf-pair">
+          <div class="wf-stage">
+            <span class="wf-num">01</span>
+            <b>User request</b>
+            <p>A Product Owner enters a journey area, such as "billing".</p>
+          </div>
+          <div class="wf-harr" aria-hidden="true">→</div>
+          <div class="wf-stage">
+            <span class="wf-num">02</span>
+            <b>Retrieve relevant data</b>
+            <p>Scout identifies the relevant customer journeys and retrieves configuration and performance files through read-only SharePoint access.</p>
+          </div>
+        </div>
+
+        <div class="arch-conn" aria-hidden="true"></div>
+
+        <div class="wf-stage hi">
+          <span class="wf-num">03 · Four parallel branches</span>
+          <b>Four specialist audits</b>
+          <div class="wf-branches-4">
+            <div class="wf-branch">Customer experience</div>
+            <div class="wf-branch">Live website accuracy</div>
+            <div class="wf-branch">Technical debt</div>
+            <div class="wf-branch">Accessibility (WCAG)</div>
+          </div>
+        </div>
+
+        <div class="arch-conn blue" aria-hidden="true"></div>
+
+        <div class="wf-stage">
+          <span class="wf-num">04</span>
+          <b>Prioritise recommendations</b>
+          <p>Combine the findings into a ranked top 10 of recommended improvements and forecast their commercial impact.</p>
+        </div>
+
+        <div class="arch-conn" aria-hidden="true"></div>
+
+        <div class="wf-stage hi">
+          <span class="wf-num">05 · Two parallel checks</span>
+          <b>Evidence and financial checks</b>
+          <div class="wf-branches-2">
+            <div class="wf-branch">Red-team review<small>Scrutinises the evidence and recommendations.</small></div>
+            <div class="wf-branch">Financial QA<small>Checks calculations and potential double-counting.</small></div>
+          </div>
+        </div>
+
+        <div class="arch-conn blue" aria-hidden="true"></div>
+
+        <div class="wf-pair">
+          <div class="wf-stage">
+            <span class="wf-num">06</span>
+            <b>Interactive HTML report</b>
+            <p>Generate a report containing prioritised recommendations, supporting evidence and forecast operating cost savings.</p>
+          </div>
+          <div class="wf-harr" aria-hidden="true">→</div>
+          <div class="wf-stage">
+            <span class="wf-num">07</span>
+            <b>Product Owner review</b>
+            <p>The Product Owner validates the findings and selects which recommendations to pursue.</p>
+          </div>
+        </div>
+
+        <div class="arch-conn" aria-hidden="true"></div>
+
+        <div class="wf-stage dark">
+          <span class="wf-num">08</span>
+          <b>Developer specifications</b>
+          <p>Generate detailed technical instructions for the selected recommendations.</p>
+        </div>
+      </figure>
+
+      <h3>From recommendation to developer specification</h3>
+      <p>
+        Scout goes beyond identifying what should be improved. Once a Product Owner selects a recommendation, it retrieves the relevant technical context and identifies:
       </p>
       <ul>
-        <li><strong>Built-in QA before human review:</strong> Once the Top 10 ranking and forecasting were working, I added dedicated Red-Team and Maths QA agents before generating the HTML report. That caught unsupported claims and prevented the same customer volume from being double-counted across two recommendations before PO review.</li>
-        <li><strong>Read-only by design:</strong> The workflow only reads exported flow JSON and performance files from SharePoint. It never modifies live configuration or writes back to production systems, avoiding any risk of unintended production changes.</li>
-        <li><strong>Step 14 came directly from PO feedback:</strong> During testing, when a PO asked <em>"what attribute do we need to change for point 3?"</em>, the HTML-generating agent did not know because it only saw the summarised QA output. I added a final Dev Spec Builder agent that pulls from earlier technical steps and mapping files so POs get exact, ticket-ready detail without re-running the audit.</li>
+        <li>The exact Amazon Connect flow affected.</li>
+        <li>The specific block, attribute, prompt or routing logic requiring a change.</li>
+        <li>What needs to change and how.</li>
       </ul>
-      <div class="callout warn">
-        <b>Understanding the forecast (£1M+/yr)</b>
-        <p>The £1M+/yr figure is a <strong>forecast opportunity, not yet realised savings</strong>. It reflects ~£50k average forecast operating cost opportunity per area across 22 Virgin Media journey areas. Recommendations still require Product Owner prioritisation and engineering delivery to convert into realised savings.</p>
-      </div>
+      <p>
+        During testing, a Product Owner asked which attribute needed changing for a particular recommendation. The report-generating agent could not answer because it only had access to summarised findings.
+      </p>
+      <p>
+        <strong>I added a final specialist agent</strong> that retrieves the original technical context from earlier stages, allowing Scout to generate detailed developer specifications without rerunning the audit.
+      </p>
+
+      <h3>Human oversight and production safety</h3>
+      <p>
+        Scout has read-only access to its source files and never modifies live systems.
+      </p>
+      <p>
+        Dedicated evidence and financial QA agents review recommendations before the report is produced. Product Owners remain responsible for validating findings and deciding which changes enter development.
+      </p>
     </section>
 
     <section class="cs-sec">
-      <h2>6. Outcomes &amp; Lessons Learned</h2>
-      <ul>
-        <li><strong>Adopted by the real users:</strong> Webchat has two Product Owners (one for Virgin Media, one for O2). Both tested the workflow alongside the Head of Conversational Commerce AI, and both POs now actively use it.</li>
-        <li><strong>Narrow agents beat giant prompts:</strong> Separating auditing, red-teaming, maths verification, HTML formatting, and developer ticket writing made failures easy to spot and fix without breaking unrelated stages.</li>
-        <li><strong>Context loss is a hidden multi-agent failure mode:</strong> Summarising between stages saves tokens, but if a downstream user asks for implementation detail, the final agent needs structured access back to the raw upstream technical findings.</li>
-      </ul>
+      <h2>5. Commercial impact</h2>
+      <p>
+        Scout calculates potential operating cost savings using actual conversation volumes, existing containment rates and a known £4 cost per conversation transferred to a human adviser.
+      </p>
+      <p>
+        For example, when Scout identifies an opportunity to introduce self-service into part of a customer journey, it can use the performance of existing self-service journeys to estimate how many additional transfers could be avoided.
+      </p>
+
+      <figure class="viz-panel" aria-label="Combined commercial opportunity of £1.85M+ forecast annual OPEX savings across Virgin Media and O2">
+        <div class="comm-top">
+          <b>£1.85M+</b>
+          <span>Combined forecast annual OPEX savings</span>
+        </div>
+        <div class="brand-grid">
+          <div class="brand-card">
+            <small>Virgin Media</small>
+            <b>£1M+</b>
+            <span>22 audited customer journey areas.</span>
+          </div>
+          <div class="brand-card o2">
+            <small>O2</small>
+            <b>£850k</b>
+            <span>17 customer journey areas.</span>
+          </div>
+        </div>
+        <div class="formula-strip">
+          <div class="formula-eq">Conversation volume <span>×</span> estimated additional containment <span>×</span> £4 per avoided transfer</div>
+          <span class="formula-note">Simplified illustration of the forecasting methodology, not a universal calculation for every recommendation.</span>
+        </div>
+      </figure>
+
+      <p>
+        Across Virgin Media's 22 audited areas, Scout typically identifies annual operating cost opportunities of approximately £30k to £70k per area, with some recommendations falling outside this range.
+      </p>
+      <p>
+        Initial O2 audits have identified opportunities of a similar scale. The £850k O2 estimate is based on approximately £50k per area across its 17 customer journey areas.
+      </p>
+      <p>
+        Experienced colleagues have reviewed Scout's recommendations and forecasts, and the findings are informing product roadmaps and development priorities. The £1.85M+ represents forecast savings; the recommended changes have not yet been implemented.
+      </p>
+    </section>
+
+    <section class="cs-sec">
+      <h2>6. Deployment and adoption</h2>
+      <p>
+        Both webchat Product Owners now run Scout independently across Virgin Media and O2, using its recommendations to inform product roadmaps and development priorities.
+      </p>
+      <p>
+        Scout has also identified the potential financial impact of previously known issues, allowing the business to expedite fixes based on their commercial value. Rather than spending weeks searching for potential improvements, Product Owners can now spend hours reviewing and validating specific findings.
+      </p>
+      <p>
+        <strong>I independently designed and built the complete solution</strong>, including the agent architecture, instructions, data mapping, automated workflow, interactive HTML reporting and developer specification functionality. No dedicated engineering or external development team was required to build Scout.
+      </p>
+
+      <figure class="viz-panel" aria-label="Audit turnaround comparison without Scout versus with Scout">
+        <span class="viz-label">Audit turnaround</span>
+        <div class="turn-grid">
+          <div class="turn-card">
+            <small>Without Scout</small>
+            <b>2+ weeks</b>
+            <p>Estimated time required to manually conduct a comparable comprehensive audit.</p>
+          </div>
+          <div class="turn-card with">
+            <small>With Scout</small>
+            <b>~30 minutes</b>
+            <p>Automated audit generation, followed by human review and validation.</p>
+          </div>
+        </div>
+        <div class="adopt-bar">
+          <b>2/2 Product Owners actively using Scout</b>
+          <span>Both Product Owners operate the solution independently.</span>
+        </div>
+      </figure>
     </section>
 
     <div class="next-strip">
       <h3>Explore the other case studies</h3>
       <div class="next-grid">
-        <a href="nlu-evaluation.html" class="next-card">
-          <small>Virgin Media O2 · Live Baseline &amp; Evaluation</small>
-          <b>5-Persona NLU Testing &amp; VM Triage Upgrade</b>
-          <span>20% fewer questions per chat across ~6M chats/yr, +20% O2 matching, 87% F1, and the Containment Paradox.</span>
+        <a href="opening-triage.html" class="next-card">
+          <small>Virgin Media · ~6M Chats/Yr</small>
+          <b>Smarter Opening Chat Triage</b>
+          <span>20% fewer questions per chat, 5pp abandonment drop, Over 4× payment routing, and the Containment Paradox.</span>
         </a>
         <a href="easyfundraising.html" class="next-card">
-          <small>easyfundraising · Realised Production ROI</small>
-          <b>easyfundraising GenAI Agent &amp; 5× Ops Redesign</b>
-          <span>80% AI containment, £100k+/yr realised FTE savings, 3× team output, and 5× registration throughput.</span>
+          <small>easyfundraising | AI &amp; Process Transformation</small>
+          <b>easyfundraising GenAI &amp; Cause Verification</b>
+          <span>80% AI containment, £100k+ estimated annual savings and cost avoidance, 5× verification throughput and 3× outbound calls.</span>
         </a>
       </div>
     </div>
