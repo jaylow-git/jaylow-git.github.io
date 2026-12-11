@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://joshlloyd.work/case-studies/scout-agent.html">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://joshlloyd.work/case-studies/scout-agent.html">
-<meta property="og:title" content="Scout Agent: £1.85M+ in forecast annual savings through automated customer journey audits · Josh Lloyd">
+<meta property="og:title" content="Scout Agent: identifying £1.85M+ in annual savings opportunities with AI · Josh Lloyd">
 <meta property="og:description" content="A 14-step, 12-agent AI workflow deployed across 39 Virgin Media and O2 customer journey areas, generating prioritised audits, financial forecasts and developer specifications in ~30 minutes.">
 <meta property="og:image" content="https://joshlloyd.work/assets/avatar.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -108,7 +108,7 @@ section.cs-sec ul{margin:10px 0 14px 20px;color:var(--ink-2);display:flex;flex-d
 .speed-item.fast b{color:var(--cobalt)}
 .speed-item span{font-size:13.5px;color:var(--ink-2);line-height:1.4}
 
-/* Visual 3: Data Preparation Architecture */
+/* Visual 3: Symmetrical Compact Data Preparation Architecture */
 .viz-panel{
   background:var(--subtle);border:1px solid var(--line-strong);border-radius:var(--r-md);
   padding:20px 22px;margin:20px 0;
@@ -117,32 +117,40 @@ section.cs-sec ul{margin:10px 0 14px 20px;color:var(--ink-2);display:flex;flex-d
   font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.06em;
   text-transform:uppercase;color:var(--muted);margin-bottom:14px;display:block;
 }
-.arch-sources{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.arch-diagram{max-width:680px;margin:0 auto}
+.arch-sources{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .arch-box{
-  background:#fff;border:1px solid var(--line-strong);border-radius:10px;padding:12px 14px;
+  background:#fff;border:1px solid var(--line-strong);border-radius:10px;padding:11px 12px;text-align:center;
 }
-.arch-box b{display:block;font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.25}
-.arch-box span{display:block;font-size:12px;color:var(--muted);margin-top:3px;line-height:1.4}
+.arch-box b{display:block;font-size:13px;font-weight:700;color:var(--ink);line-height:1.25}
+.arch-box span{display:block;font-size:12px;color:var(--muted);margin-top:3px;line-height:1.35}
+.arch-converge{width:100%;height:32px;display:block;overflow:visible}
+.arch-converge-mobile{display:none}
 .arch-conn{
-  height:20px;display:flex;justify-content:center;align-items:center;position:relative;
+  height:22px;display:flex;justify-content:center;align-items:center;position:relative;
 }
-.arch-conn::before{content:"";width:1px;height:100%;background:#94A3B8;display:block}
+.arch-conn::before{content:"";width:1.5px;height:100%;background:#94A3B8;display:block}
 .arch-conn::after{
   content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);
-  border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #64748B;
+  border-left:4.5px solid transparent;border-right:4.5px solid transparent;border-top:6px solid #64748B;
 }
-.arch-conn.blue::before{background:rgba(37,99,235,.55)}
+.arch-conn.blue::before{background:rgba(37,99,235,.65)}
 .arch-conn.blue::after{border-top-color:var(--cobalt)}
 .arch-map{
-  background:#fff;border:1.5px solid var(--cobalt);border-radius:12px;padding:14px 16px;
+  background:#fff;border:1.5px solid var(--cobalt);border-radius:12px;padding:14px 18px;
+  text-align:center;max-width:560px;margin:0 auto;
 }
-.arch-map b{display:block;font-size:14.5px;font-weight:700;color:var(--cobalt);margin-bottom:8px}
-.arch-map-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px;list-style:none;margin:0}
-.arch-map-items li{font-size:12.5px;color:var(--ink-2);padding-left:12px;position:relative;line-height:1.4}
-.arch-map-items li::before{content:"";position:absolute;left:0;top:7px;width:4px;height:4px;border-radius:50%;background:var(--cobalt)}
+.arch-map b{display:block;font-size:14px;font-weight:700;color:var(--cobalt);margin-bottom:8px}
+.arch-map-items{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;list-style:none;margin:0;
+}
+.arch-map-items li{
+  font-size:12.5px;color:var(--ink-2);line-height:1.35;
+  background:var(--subtle);border:1px solid var(--line);border-radius:980px;padding:4px 11px;
+}
 .arch-out{
-  background:var(--ink);color:#fff;border-radius:10px;padding:11px 16px;text-align:center;
-  font-size:14px;font-weight:700;letter-spacing:-.01em;
+  background:var(--ink);color:#fff;border-radius:10px;padding:10px 24px;text-align:center;
+  font-size:14px;font-weight:700;letter-spacing:-.01em;max-width:220px;margin:0 auto;
 }
 
 /* Visual 4: Simplified 8-Stage Workflow Diagram */
@@ -227,7 +235,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .evo-grid,.speed-strip,.arch-sources,.wf-pair,.brand-grid,.turn-grid,.next-grid{grid-template-columns:1fr}
   .wf-harr{display:none}
   .wf-branches-4{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .wf-branches-2,.arch-map-items{grid-template-columns:1fr}
+  .wf-branches-2{grid-template-columns:1fr}
+  .arch-converge{display:none}
+  .arch-converge-mobile{display:flex}
+  .arch-sources{gap:8px}
 }
 @media(max-width:600px){
   .wrap{padding:0 18px}
@@ -263,7 +274,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <span class="eyebrow">VIRGIN MEDIA O2 | AGENTIC AI &amp; ENTERPRISE AUTOMATION</span>
       <span class="status-chip"><i aria-hidden="true"></i>Deployed across Virgin Media &amp; O2</span>
     </div>
-    <h1>Scout Agent: £1.85M+ in forecast annual savings through automated customer journey audits</h1>
+    <h1>Scout Agent: identifying £1.85M+ in annual savings opportunities with AI</h1>
     <p class="lede">
       <strong>I independently designed and built</strong> a 14-step, 12-agent AI workflow that audits customer journeys, identifies improvements, forecasts operating cost savings and generates detailed developer specifications.
     </p>
@@ -277,8 +288,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="kpi-bar" aria-label="Headline metrics">
       <div class="kpi">
         <b>£1.85M+</b>
-        <span>Forecast annual OPEX savings</span>
-        <small>Combined opportunity across Virgin Media and O2.</small>
+        <span>Forecast annual savings</span>
+        <small>Across Virgin Media and O2.</small>
       </div>
       <div class="kpi">
         <b>30 mins</b>
@@ -286,14 +297,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <small>Comparable manual analysis estimated at two weeks or more.</small>
       </div>
       <div class="kpi">
-        <b>39 areas</b>
-        <span>Dual-brand coverage</span>
-        <small>22 Virgin Media and 17 O2 customer journey areas.</small>
+        <b>12 agents</b>
+        <span>14-step workflow</span>
+        <small>From audit to developer specifications.</small>
       </div>
       <div class="kpi">
-        <b>12 agents</b>
-        <span>14-step automated workflow</span>
-        <small>From data retrieval to developer specifications.</small>
+        <b>1 week</b>
+        <span>Second brand deployment</span>
+        <small>Adapted and deployed for O2.</small>
       </div>
     </div>
   </div>
@@ -371,32 +382,37 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
       <figure class="viz-panel" aria-label="Data preparation architecture showing AWS CloudWatch, DynamoDB and Exported flow JSON converging into a custom mapping file feeding Scout Agent">
         <span class="viz-label">Data preparation architecture</span>
-        <div class="arch-sources">
-          <div class="arch-box">
-            <b>AWS CloudWatch</b>
-            <span>Conversation volumes and containment rates.</span>
+        <div class="arch-diagram">
+          <div class="arch-sources">
+            <div class="arch-box">
+              <b>AWS CloudWatch</b>
+              <span>Performance data</span>
+            </div>
+            <div class="arch-box">
+              <b>DynamoDB</b>
+              <span>Unstructured prompts</span>
+            </div>
+            <div class="arch-box">
+              <b>Exported flow JSON</b>
+              <span>Journey configuration</span>
+            </div>
           </div>
-          <div class="arch-box">
-            <b>DynamoDB</b>
-            <span>Unstructured prompt data.</span>
+          <svg class="arch-converge" viewBox="0 0 600 34" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 100 0 L 100 15 L 500 15 L 500 0 M 300 0 L 300 28" fill="none" stroke="#94A3B8" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+            <polygon points="295,25 305,25 300,33" fill="#64748B"/>
+          </svg>
+          <div class="arch-conn arch-converge-mobile" aria-hidden="true"></div>
+          <div class="arch-map">
+            <b>Custom mapping file</b>
+            <ul class="arch-map-items">
+              <li>Conversation flows and relationships</li>
+              <li>Customer-facing prompts</li>
+              <li>Conversation volumes and containment rates</li>
+            </ul>
           </div>
-          <div class="arch-box">
-            <b>Exported flow JSON</b>
-            <span>Customer journey configuration.</span>
-          </div>
+          <div class="arch-conn blue" aria-hidden="true"></div>
+          <div class="arch-out">Scout Agent</div>
         </div>
-        <div class="arch-conn" aria-hidden="true"></div>
-        <div class="arch-map">
-          <b>Custom mapping file</b>
-          <ul class="arch-map-items">
-            <li>Conversation flows and relationships</li>
-            <li>Customer-facing prompts</li>
-            <li>Conversation volumes</li>
-            <li>Containment rates</li>
-          </ul>
-        </div>
-        <div class="arch-conn blue" aria-hidden="true"></div>
-        <div class="arch-out">Scout Agent</div>
       </figure>
     </section>
 
@@ -506,7 +522,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </section>
 
     <section class="cs-sec">
-      <h2>5. Commercial impact</h2>
+      <h2>5. Commercial opportunity</h2>
       <p>
         Scout calculates potential operating cost savings using actual conversation volumes, existing containment rates and a known £4 cost per conversation transferred to a human adviser.
       </p>
@@ -554,10 +570,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         Both webchat Product Owners now run Scout independently across Virgin Media and O2, using its recommendations to inform product roadmaps and development priorities.
       </p>
       <p>
-        Scout has also identified the potential financial impact of previously known issues, allowing the business to expedite fixes based on their commercial value. Rather than spending weeks searching for potential improvements, Product Owners can now spend hours reviewing and validating specific findings.
+        Scout has also quantified the potential savings associated with previously known issues, allowing the business to prioritise those fixes.
       </p>
       <p>
-        <strong>I independently designed and built the complete solution</strong>, including the agent architecture, instructions, data mapping, automated workflow, interactive HTML reporting and developer specification functionality. No dedicated engineering or external development team was required to build Scout.
+        Product Owners can now spend hours validating specific recommendations rather than weeks searching for potential improvements.
       </p>
 
       <figure class="viz-panel" aria-label="Audit turnaround comparison without Scout versus with Scout">
