@@ -13,7 +13,7 @@
 <link rel="canonical" href="https://joshlloyd.work/">
 <meta property="og:site_name" content="Josh Lloyd">
 <meta property="og:title" content="Josh Lloyd · Applied AI &amp; Transformation Lead">
-<meta property="og:description" content="Turning big jobs into small jobs with AI. Realised £100k+/yr &amp; 80% GenAI containment at easyfundraising, 20% fewer questions per chat across ~6M VM chats/yr, and £1M+/yr forecast potential savings from Scout Agent at VMO2.">
+<meta property="og:description" content="Turning big jobs into small jobs with AI. £100k+ in estimated annual savings and avoided costs at easyfundraising (80% AI containment), 20% fewer questions per chat across 6M annual Virgin Media conversations, and £1.85M+ in forecast annual savings from Scout Agent across Virgin Media and O2.">
 <meta property="og:image" content="https://joshlloyd.work/assets/avatar.jpg">
 <meta property="profile:first_name" content="Josh">
 <meta property="profile:last_name" content="Lloyd">
@@ -31,7 +31,7 @@
     "name": "Josh Lloyd",
     "url": "https://joshlloyd.work/",
     "jobTitle": "Voice of Customer Insight Lead (AI & Strategy)",
-    "description": "Applied AI & Transformation Lead with 15 years across UK tech support, operations, and leadership. Builds multi-agent AI workflows, synthetic NLU testing tools, and dual-brand reporting suites across 12M+ annual interactions.",
+    "description": "Applied AI & Transformation Lead with 15 years across UK tech support, operations, and leadership. Builds multi-agent AI workflows, synthetic NLU testing tools, and dual-brand reporting suites across 12M+ annual conversations.",
     "worksFor": { "@type": "Organization", "name": "Virgin Media O2" },
     "email": "mailto:human@joshlloyd.work",
     "address": { "@type": "PostalAddress", "addressLocality": "Birmingham", "addressCountry": "GB" },
@@ -366,7 +366,7 @@ section.scout-band{
 .tri-track{display:flex;align-items:center;gap:8px}
 .tri-bar{height:11px;border-radius:980px;display:block}
 .tri-bar.before{width:96%;background:#F59E0B}
-.tri-bar.after{width:16%;background:#2563EB}
+.tri-bar.after{width:14.4%;background:#2563EB}
 .tri-after-lbl{font-size:12px;font-weight:600;color:var(--cobalt);white-space:nowrap}
 
 /* Open blue metrics under Row 1 visuals */
@@ -374,21 +374,28 @@ section.scout-band{
 .fp-bm b{display:block;font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1.06;color:var(--cobalt)}
 .fp-bm span{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
 
-/* Compact 4-tile F1 Heatmap inside visual box */
-.hm-mini-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.hm-mini-cell{
-  border:1.5px solid transparent;border-radius:8px;padding:8px 6px;cursor:pointer;text-align:center;
-  font-family:var(--mono);font-size:12.5px;font-weight:700;transition:opacity .12s;
+/* Compact Intent Confusion Heatmap Preview inside visual box */
+.cm-mini-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.cm-mini-leg{display:flex;gap:8px;font-size:10px;color:var(--muted)}
+.cm-mini-leg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:3px;vertical-align:middle}
+.cm-mini-table{width:100%;border-collapse:separate;border-spacing:3px;table-layout:fixed}
+.cm-mini-table th{font-size:9.5px;font-weight:600;color:var(--muted);padding:1px 2px 3px;text-align:center;line-height:1.15;overflow:hidden;text-overflow:ellipsis}
+.cm-mini-table th.r-lbl{text-align:left;color:var(--ink-2);font-weight:600;padding:2px 4px 2px 0;width:27%}
+.cm-mini-table td{
+  text-align:center;font-family:var(--mono);font-size:10.5px;font-weight:700;
+  border-radius:4px;padding:3px 2px;line-height:1.2;
 }
-.hm-mini-cell.hm-hi{background:#DCFCE7;color:#14532D}
-.hm-mini-cell.hm-mid{background:#FEF3C7;color:#78350F}
-.hm-mini-cell.hm-lo{background:#FEE2E2;color:#991B1B;border-color:#DC2626}
-.hm-mini-cell.sel{border-color:#DC2626;box-shadow:0 0 0 1px rgba(220,38,38,.2)}
-.hm-mini-cell.hm-hi.sel{border-color:#15803D;box-shadow:0 0 0 1px rgba(21,128,61,.2)}
-.hm-mini-cell.hm-mid.sel{border-color:#B45309;box-shadow:0 0 0 1px rgba(180,83,9,.2)}
-.hm-mini-cell small{display:block;font-family:var(--sans);font-size:11px;font-weight:500;opacity:.9;margin-top:1px}
-.hm-mini-ro{font-size:12px;color:var(--muted);line-height:1.35}
-.hm-mini-ro b{color:var(--ink);font-weight:600}
+.cm-mini-table td.d1{background:#DBEAFE;color:#1E3A8A}
+.cm-mini-table td.d2{background:#BFDBFE;color:#1E3A8A}
+.cm-mini-table td.d3{background:#93C5FD;color:#0F172A}
+.cm-mini-table td.d4{background:#60A5FA;color:#0F172A}
+.cm-mini-table td.e0{background:#FFFFFF;color:#94A3B8;font-weight:500}
+.cm-mini-table td.e1{background:#FFFBEB;color:#92400E}
+.cm-mini-table td.e2{background:#FEF3C7;color:#92400E}
+.cm-mini-table td.e3{background:#FED7AA;color:#9A3412}
+.cm-mini-table td.e4{background:#FECACA;color:#991B1B}
+.cm-mini-table td.n1{background:#F1F5F9;color:#475569}
+.cm-mini-table td.n2{background:#E2E8F0;color:#334155}
 
 /* Horizontal 4-box Reporting Flow inside visual box */
 .rep-strip{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:center;gap:6px}
@@ -1218,21 +1225,21 @@ body.twin-open .fab{opacity:0;pointer-events:none}
         <div class="hstat">
           <div class="hstat-main">
             <div class="hstat-num">£100k+</div>
-            <div class="hstat-label">Annual savings delivered</div>
+            <div class="hstat-label">Estimated annual savings and avoided costs</div>
           </div>
           <a href="case-studies/easyfundraising.html" class="hstat-link">easyfundraising →</a>
         </div>
         <div class="hstat">
           <div class="hstat-main">
             <div class="hstat-num">12M+</div>
-            <div class="hstat-label">Customer interactions analysed</div>
+            <div class="hstat-label">Annual customer conversations analysed</div>
           </div>
           <a href="case-studies/nlu-evaluation.html" class="hstat-link">Virgin Media O2 →</a>
         </div>
         <div class="hstat">
           <div class="hstat-main">
-            <div class="hstat-num">£1M+</div>
-            <div class="hstat-label">Potential annual savings (forecast)</div>
+            <div class="hstat-num">£1.85M+</div>
+            <div class="hstat-label">Forecast annual savings</div>
           </div>
           <a href="case-studies/scout-agent.html" class="hstat-link">Scout Agent →</a>
         </div>
@@ -1248,7 +1255,7 @@ body.twin-open .fab{opacity:0;pointer-events:none}
           <div>
             <h2>My latest project: Scout Agent</h2>
             <p class="fb-desc">
-              Auditing chat journeys used to take days. Now Virgin Media Product Owners type one sentence into a Gemini Enterprise workflow I built, and it is done in minutes. It audits our virtual assistant, checks its own maths, builds an interactive webpage of fixes, and generates developer tickets in a couple of clicks. Click Start Workflow below to see how it works.
+              A comprehensive customer journey audit would take weeks. Now, Virgin Media and O2 Product Owners can type a single sentence into a Gemini Enterprise workflow I built and receive an audit in approximately 30 minutes. Scout identifies improvements, forecasts savings, checks its own calculations and generates detailed developer specifications. Click Start Workflow below to see how it works.
             </p>
           </div>
           <div class="sb-actions">
@@ -1258,7 +1265,7 @@ body.twin-open .fab{opacity:0;pointer-events:none}
         </div>
 
         <div class="sb-stage-wrap">
-          <iframe id="scout3dFrame" class="scout-3d-frame" src="demos/scout-3d-stage.html" title="Scout Agent 3D Interactive Workflow" loading="lazy"></iframe>
+          <iframe id="scout3dFrame" class="scout-3d-frame" src="demos/scout-3d-stage.html?v=2" title="Scout Agent 3D Interactive Workflow" loading="lazy"></iframe>
         </div>
       </article>
     </div>
@@ -1279,14 +1286,14 @@ body.twin-open .fab{opacity:0;pointer-events:none}
         <div class="fp-wide-l">
           <h3>GenAI support launch &amp; 5× verification redesign</h3>
           <p class="fp-copy">
-            Launched Zendesk AI support with human-only authentication, and rebuilt cause verification to handle 5× the volume.
+            Independently launched Zendesk AI support and redesigned cause verification, reducing staffing requirements and tripling outbound calls.
           </p>
           <a href="case-studies/easyfundraising.html" class="cs-link">Read case study →</a>
         </div>
         <div class="fp-wide-stats">
-          <div class="fp-stat"><b class="grn">£100k+</b><span>annual savings</span></div>
+          <div class="fp-stat"><b class="grn">£100k+</b><span>Estimated annual savings and avoided costs</span></div>
           <div class="fp-stat"><b class="grn">80%</b><span>AI containment</span></div>
-          <div class="fp-stat"><b>5×</b><span>good causes validated daily</span></div>
+          <div class="fp-stat"><b>5×</b><span>Verification throughput</span></div>
         </div>
       </article>
 
@@ -1297,7 +1304,7 @@ body.twin-open .fab{opacity:0;pointer-events:none}
         <article class="fp-card rv" data-build="l3-nlu">
           <div class="fp-head-row">
             <h3>Smarter opening chat triage</h3>
-            <span class="fp-co">Virgin Media O2</span>
+            <span class="fp-co">Virgin Media</span>
           </div>
           <div class="fp-viz-box" aria-label="Before and after comparison showing roughly 85% fewer customers stuck at the start">
             <span class="fp-viz-lbl">Customers stuck at the start</span>
@@ -1305,11 +1312,11 @@ body.twin-open .fab{opacity:0;pointer-events:none}
             <div class="tri-row"><span>After</span><div class="tri-track"><span class="tri-bar after"></span><span class="tri-after-lbl">~85% fewer</span></div></div>
           </div>
           <div class="fp-blue-metrics">
-            <div class="fp-bm"><b>−20%</b><span>questions per chat</span></div>
-            <div class="fp-bm"><b>4×</b><span>more reach the payment journey</span></div>
+            <div class="fp-bm"><b>-20%</b><span>Questions per chat</span></div>
+            <div class="fp-bm"><b>-5pp</b><span>Overall abandonment</span></div>
           </div>
           <p class="fp-copy">
-            Rewrote opening-chat NLU so customers land in the right journey first time. Now leading the same upgrade on O2.
+            Led the training and evaluation of improved webchat routing across approximately 6 million annual Virgin Media conversations. Now leading the equivalent upgrade on O2.
           </p>
           <a href="case-studies/opening-triage.html" class="cs-link">Read case study →</a>
         </article>
@@ -1320,16 +1327,48 @@ body.twin-open .fab{opacity:0;pointer-events:none}
             <h3>5-Persona NLU &amp; F1 heatmap</h3>
             <span class="fp-co">Virgin Media O2</span>
           </div>
-          <div class="fp-viz-box" aria-label="Interactive illustrative NLU F1 heatmap">
-            <div class="hm-mini-row" id="hmGrid"></div>
-            <div class="hm-mini-ro" id="hmReadout" aria-live="polite">Weak intent flagged before release: <b>Broadband_Fault</b></div>
+          <div class="fp-viz-box" aria-label="Compact preview of the intent confusion heatmap using fictional data">
+            <div class="cm-mini-head">
+              <span class="fp-viz-lbl">Intent confusion heatmap | Fictional data</span>
+              <span class="cm-mini-leg" aria-hidden="true"><span><i style="background:#93C5FD"></i>Match</span><span><i style="background:#FECACA"></i>Overlap</span></span>
+            </div>
+            <table class="cm-mini-table" aria-label="Fictional intent confusion matrix">
+              <thead>
+                <tr>
+                  <th class="r-lbl" scope="col">Intended</th>
+                  <th scope="col">Pay bill</th>
+                  <th scope="col">Pay plan</th>
+                  <th scope="col">View bill</th>
+                  <th scope="col">Faults</th>
+                  <th scope="col">No match</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th class="r-lbl" scope="row">Pay bill</th>
+                  <td class="d2">82%</td><td class="e3">12%</td><td class="e2">4%</td><td class="e1">1%</td><td class="n1">1%</td>
+                </tr>
+                <tr>
+                  <th class="r-lbl" scope="row">Payment plan</th>
+                  <td class="e4">16%</td><td class="d1">76%</td><td class="e2">4%</td><td class="e1">1%</td><td class="n2">3%</td>
+                </tr>
+                <tr>
+                  <th class="r-lbl" scope="row">View bill</th>
+                  <td class="e2">5%</td><td class="e2">3%</td><td class="d3">90%</td><td class="e0">0%</td><td class="n1">2%</td>
+                </tr>
+                <tr>
+                  <th class="r-lbl" scope="row">Broadband fault</th>
+                  <td class="e1">1%</td><td class="e0">0%</td><td class="e1">1%</td><td class="d4">94%</td><td class="n2">4%</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
           <div class="fp-blue-metrics">
-            <div class="fp-bm"><b>+20%</b><span>intent recognition (O2)</span></div>
-            <div class="fp-bm"><b>87%</b><span>F1 on O2 priority FAQs</span></div>
+            <div class="fp-bm"><b>+20pp</b><span>O2 intent recognition in testing</span></div>
+            <div class="fp-bm"><b>87%</b><span>Average F1 in Priority FAQ testing</span></div>
           </div>
           <p class="fp-copy">
-            Two Gemini agents stress-test the bot with 5 customer personas and plot F1 scores to flag weak intents.
+            Built two AI agents to generate realistic synthetic customer messages and diagnose where NLU models confuse different intents.
           </p>
           <a href="case-studies/nlu-evaluation.html" class="cs-link">Read case study →</a>
         </article>
@@ -1358,10 +1397,10 @@ body.twin-open .fab{opacity:0;pointer-events:none}
           </div>
         </article>
 
-        <!-- Card 4: Working A/B Webchat Prototypes -->
+        <!-- Card 4: Webchat prototyping & usability testing -->
         <article class="fp-card rv" data-build="prototypes">
           <div class="fp-head-row">
-            <h3>Working A/B webchat prototypes</h3>
+            <h3>Webchat prototyping &amp; usability testing</h3>
             <span class="fp-co">Virgin Media O2</span>
           </div>
           <div class="fp-viz-box" aria-label="Side-by-side Variant A baseline vs Variant B AI Studio prototype">
@@ -1379,9 +1418,9 @@ body.twin-open .fab{opacity:0;pointer-events:none}
             </div>
           </div>
           <div class="fp-pbr">
-            <p><strong>Question:</strong> Would a full-screen chat UI serve customers better than the current plain text bubbles?</p>
-            <p><strong>Build:</strong> Working prototypes of both versions in Google AI Studio, tested with Virgin Media broadband customers in UserZoom through surveys and think-aloud interviews where each customer tried both.</p>
-            <p><strong>Result:</strong> The full-screen UI won a clear majority, the sessions shaped fixes before build, and the findings backed the business case for the version now in development.</p>
+            <p><strong>Question:</strong> Would a full-screen chat interface improve the customer experience compared with the existing floating chat window?</p>
+            <p><strong>Build:</strong> Created working prototypes of both designs in Google AI Studio and conducted comparative usability testing with Virgin Media broadband customers through UserZoom, using surveys and think-aloud interviews.</p>
+            <p><strong>Result:</strong> A clear majority preferred the full-screen design and rated it easier to use. The findings supported the business case for the new version, now in development.</p>
           </div>
         </article>
 
@@ -1508,7 +1547,7 @@ body.twin-open .fab{opacity:0;pointer-events:none}
 
       <div class="exp-list">
 
-        <article class="exp-card featured rv" data-mono="VMO2" data-kpis="£1M+/yr forecast|12M+/yr volume|−20% questions/chat (~6M/yr)">
+        <article class="exp-card featured rv" data-mono="VMO2" data-kpis="£1.85M+ forecast|12M+/yr volume|-20% questions/chat">
           <details>
             <summary class="exp-bar">
               <div class="exp-col-l">
@@ -1517,7 +1556,7 @@ body.twin-open .fab{opacity:0;pointer-events:none}
               </div>
               <div class="exp-col-m">
                 <h3>Voice of Customer Insight Lead (AI &amp; Strategy)</h3>
-                <p class="exp-lead">Own VoC measurement, virtual assistant testing, and internal AI tooling across <strong>12M+ annual chats</strong>, including Scout Agent (<strong>£1M+/yr</strong> forecast savings, not yet realised) and Virgin Media's opening triage upgrade.</p>
+                <p class="exp-lead">Own VoC measurement, virtual assistant testing and internal AI tooling across <strong>12M+ annual chats</strong>, including Scout Agent (<strong>£1.85M+ forecast annual savings</strong> across Virgin Media and O2) and conversational AI optimisation.</p>
               </div>
               <div class="exp-col-r">
                 <span class="exp-badge">Current Role</span>
@@ -1526,18 +1565,17 @@ body.twin-open .fab{opacity:0;pointer-events:none}
             </summary>
             <div class="exp-body">
               <ul class="exp-more-list">
-                <li><strong>Scout Agent (14-Step / 12-Agent Workflow):</strong> Built and deployed a Gemini Enterprise workflow across 22 areas (~£50k forecast/area, <strong>£1M+/yr forecast, not yet realised</strong>) from SharePoint JSON audits to PO-approved AWS Connect developer tickets.</li>
-                <li><strong>VM Triage NLU (~6M chats/yr):</strong> Upgraded opening triage from broad categories to specific issues, cutting questions per chat 20%, dropping abandonment ~5pp, slashing customers stuck at the start ~85%, and lifting key payment routing 4×+ vs. O2 baseline. Now leading O2's upgrade.</li>
+                <li><strong>Scout Agent (14-Step / 12-Agent Workflow):</strong> Built in approximately six weeks for Virgin Media (22 journey areas, £1M+ forecast) and adapted for O2 in one week (17 areas, £850k extrapolated from initial audits), identifying <strong>£1.85M+ in combined forecast annual savings</strong> (not yet realised). Generates automated audits in ~30 minutes, followed by human review and developer specifications.</li>
+                <li><strong>Opening Webchat Triage (~6M Virgin Media chats/yr):</strong> Led training, testing and evaluation of improved webchat routing: 20% fewer questions per chat, approximately 85% fewer customers abandoning within opening triage, a 5 percentage point reduction in overall abandonment and a more than fourfold increase in traffic reaching key payment journeys. Now leading the equivalent upgrade on O2.</li>
                 <li><strong>Dual-Brand Reporting Suite:</strong> Built a query-writing agent covering <strong>12M+ annual chats</strong>, feeding day-to-day Excel dashboards and interactive HTML presentations for monthly data reviews.</li>
-                <li><strong>5-Persona NLU &amp; F1 Heatmap:</strong> Built two Gemini agents (5 personas mapped from 100k+ chats + AWS Workbench F1 clash heatmap), lifting O2 triage matching <strong>+20%</strong> and hitting <strong>87% F1</strong> on O2 Priority FAQs.</li>
-                <li><strong>Root Cause &amp; Executive Infographics:</strong> Found a faults breakdown affecting tens of thousands/month (~20% containment drop) and built director-level HTML infographics showcasing Product Owner work.</li>
-                <li><strong>Working A/B Webchat Prototypes:</strong> Build working prototypes in Google AI Studio and A/B test them in UserZoom; the winning design backed the business case and is now in build.</li>
+                <li><strong>NLU Evaluation &amp; Synthetic Data:</strong> Built two independently operated Gemini agents (five writing personas derived from tens of thousands of individual customer messages, plus an Amazon Lex Test Workbench diagnostic spreadsheet with an intent confusion heatmap), delivering a <strong>20 percentage point</strong> improvement in O2 intent recognition during testing and <strong>87% average F1</strong> during O2 Priority FAQ testing.</li>
+                <li><strong>Webchat Prototyping &amp; Usability Testing:</strong> Created working prototypes in Google AI Studio and ran comparative usability testing (surveys and think-aloud interviews) with Virgin Media broadband customers in UserZoom; a clear majority preferred the full-screen design, supporting the business case now in development.</li>
               </ul>
             </div>
           </details>
         </article>
 
-        <article class="exp-card rv" data-mono="EF" data-kpis="80% containment (EF)|£100k+/yr saved|5× throughput">
+        <article class="exp-card rv" data-mono="EF" data-kpis="80% containment|£100k+ estimated savings|5× throughput">
           <details>
             <summary class="exp-bar">
               <div class="exp-col-l">
@@ -1546,7 +1584,7 @@ body.twin-open .fab{opacity:0;pointer-events:none}
               </div>
               <div class="exp-col-m">
                 <h3>Customer Service Manager (AI Implementation Lead)</h3>
-                <p class="exp-lead">Managed customer service and outbound charity sales during rapid post-investment growth, leading both the GenAI support launch (<strong>80% containment</strong>, <strong>£100k+/yr realised</strong>) and a separate <strong>5×</strong> verification redesign.</p>
+                <p class="exp-lead">Managed customer service and outbound charity sales during rapid post-investment growth, leading the GenAI support launch (<strong>80% containment</strong>), <strong>£100k+ in estimated annual savings and avoided costs</strong>, and a <strong>5×</strong> verification redesign.</p>
               </div>
               <div class="exp-col-r">
                 <span class="exp-arrow" aria-hidden="true">→</span>
@@ -1554,11 +1592,10 @@ body.twin-open .fab{opacity:0;pointer-events:none}
             </summary>
             <div class="exp-body">
               <ul class="exp-more-list">
-                <li><strong>GenAI Agent Rollout:</strong> Built and launched Zendesk Advanced AI (Gen3 early access) reaching 80% containment, keeping authentication and password resets strictly human-only.</li>
-                <li><strong>Cost &amp; Output Impact:</strong> Cut FTE costs by 25% (<strong>£100k+/yr saved</strong>) and tripled team output by offloading tier-one queries to AI.</li>
-                <li><strong>Process Redesign (5× Throughput):</strong> Redesigned good cause registration and approval workflows from ~200 to ~1,000 registrations/day.</li>
-                <li><strong>Knowledge Base &amp; Adoption:</strong> Created the entire public knowledge base from scratch, trained staff on AI ticket drafting, ran prompting workshops, and built the voice/chat QA scorecard.</li>
-                <li><strong>VoC &amp; Leadership:</strong> Managed both support and outbound sales teams, consolidated multi-channel VoC insights for leadership, and wrote user stories for developers.</li>
+                <li><strong>GenAI Support Agent:</strong> Independently identified, proposed and delivered the Zendesk Advanced AI rollout after evaluating Intercom, Zendesk and Amazon solutions. Built the public knowledge base from scratch, kept authentication and password resets human-only, and improved containment from 60% to <strong>80%</strong> across combined live chat and email enquiries within three months.</li>
+                <li><strong>Commercial &amp; Capacity Impact:</strong> Delivered <strong>£100k+ in estimated annual savings and cost avoidance</strong> through reduced staffing requirements, avoided recruitment and eliminated paid Q4 overtime, while tripling outbound telephone calls.</li>
+                <li><strong>Cause Verification Redesign (5× Throughput):</strong> Independently proposed and designed a replacement bulk workflow within three months, increasing throughput from approximately 200 to 1,000 good causes verified daily and consolidating daily work to one specialist.</li>
+                <li><strong>Adoption &amp; Leadership:</strong> Trained staff on AI ticket drafting, ran prompting workshops, built voice and chat QA scorecards, and managed both customer support and outbound charity sales teams.</li>
               </ul>
               <a href="case-studies/easyfundraising.html" class="cs-link">Read the easyfundraising case study →</a>
             </div>
@@ -1704,7 +1741,7 @@ body.twin-open .fab{opacity:0;pointer-events:none}
             <span>KPI Framework Design</span>
             <span>Operating Cost (OPEX) &amp; Containment Forecasting</span>
             <span>Process Mapping &amp; Redesign</span>
-            <span>UserZoom<em>A/B &amp; Think-Aloud</em></span>
+            <span>UserZoom<em>Usability &amp; Think-Aloud</em></span>
             <span>Tableau</span>
             <span>Excel<em>Advanced</em></span>
             <span>Qualtrics</span>
@@ -1782,9 +1819,9 @@ body.twin-open .fab{opacity:0;pointer-events:none}
     <details class="fp-acc">
       <summary>Read the small print</summary>
       <div class="fineprint">
-        <span>*All career achievements relate to verified roles at Virgin Media O2, easyfundraising, and ShopWired. The £1M+/yr figure reflects Scout Agent's forecast (not yet realised) across 22 Virgin Media areas (~£50k average operating cost / OPEX savings forecast per area; recommendations have not yet been actioned); easyfundraising's £100k+/yr reflects realised annualised FTE cost avoidance from the 25% tier-one reduction; 12M+/yr reflects annualised webchat volume (~1M/mo), with VM's broad-to-specific (L1 to L3) triage upgrade affecting ~6M chats/yr.</span>
-        <span>VM triage NLU outcomes were compared against O2 as an unchanged same-platform baseline; figures are rounded or expressed directionally for commercial confidentiality. Happy to walk through methodology on a call.</span>
-        <span>The interactive Scout Agent Demo Dashboard uses 100% fictional sample data ("Apex Fibre") to illustrate workflow architecture without exposing any confidential employer information.</span>
+        <span>*All career achievements relate to verified roles at Virgin Media O2, easyfundraising, and ShopWired. Scout Agent's £1.85M+ figure reflects combined forecast annual operating cost savings across Virgin Media (£1M+ across 22 journey areas) and O2 (£850k across 17 journey areas, extrapolated from initial audits); recommended changes have not yet been implemented. easyfundraising's £100k+ figure reflects estimated annual savings and cost avoidance through reduced staffing requirements, avoided recruitment, and eliminated paid Q4 overtime. 12M+ reflects annual webchat conversations across Virgin Media and O2, with Virgin Media's opening routing upgrade covering approximately 6M annual conversations.</span>
+        <span>Virgin Media opening triage results compare one month before deployment with a month approximately six months afterwards, alongside O2 (whose opening triage remained unchanged) for context. NLU recognition (+20pp) and Priority FAQ (87% average F1) figures reflect pre-release testing in Amazon Lex Test Workbench.</span>
+        <span>The interactive Scout Agent Demo Dashboard uses 100% fictional sample data ("Apex Fibre") and the intent confusion heatmap preview uses fictional test data to illustrate architecture without exposing confidential employer information.</span>
       </div>
     </details>
     <div class="foot-row">
@@ -1894,40 +1931,6 @@ if (scout3dEl) {
   }, { threshold: 0.35 });
   sObs.observe(scout3dEl);
 }
-
-/* ===== Compact Interactive 4-Tile NLU F1 Heatmap (Illustrative Sample Data) ===== */
-const HM_DATA = [
-  { intent: 'Payment_Date', label: 'Payment', f1: 0.92, note: 'Clean intent separation; ready for self-serve deep link.' },
-  { intent: 'Bill_Breakdown', label: 'Billing', f1: 0.83, note: 'Moderate recall dip; overlaps with Direct_Debit.' },
-  { intent: 'Broadband_Fault', label: 'Faults', f1: 0.64, note: 'Weak intent flagged before release: Broadband_Fault' },
-  { intent: 'Paperless_Switch', label: 'Paperless', f1: 0.94, note: 'Strong recognition accuracy across all 5 personas.' }
-];
-(function buildHeatmap(){
-  const grid = document.getElementById('hmGrid');
-  const ro = document.getElementById('hmReadout');
-  if (!grid || !ro) return;
-  const cls = v => v >= 0.88 ? 'hm-hi' : (v >= 0.75 ? 'hm-mid' : 'hm-lo');
-  let defaultBtn = null;
-  HM_DATA.forEach(row => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'hm-mini-cell ' + cls(row.f1);
-    b.setAttribute('aria-pressed', 'false');
-    b.innerHTML = `${row.f1.toFixed(2)}<small>${row.label}</small>`;
-    const show = () => {
-      grid.querySelectorAll('.hm-mini-cell').forEach(c => { c.classList.remove('sel'); c.setAttribute('aria-pressed', 'false'); });
-      b.classList.add('sel');
-      b.setAttribute('aria-pressed', 'true');
-      ro.innerHTML = row.intent === 'Broadband_Fault'
-        ? `Weak intent flagged before release: <b>${row.intent}</b>`
-        : `<b>${row.intent}</b> (F1 ${row.f1.toFixed(2)}) · ${row.note}`;
-    };
-    b.addEventListener('click', show);
-    if (row.intent === 'Broadband_Fault') defaultBtn = show;
-    grid.appendChild(b);
-  });
-  if (defaultBtn) defaultBtn();
-})();
 
 /* ===== Accessible Dialog Focus Trap ===== */
 function trapFocus(container, e){
@@ -2048,8 +2051,11 @@ function corpus(){
   };
   add(`Josh Lloyd - Applied AI & Transformation Lead. ${END(T($1('.hero h1')))} ${END(T($1('.hero-copy p')))}`, 'Overview', $1('.hero'));
   const fb = $1('.flagship-build');
-  if (fb) add(`${T($1('h2,h3', fb))}: ${T($1('.fb-desc', fb))} 14-step 12-agent workflow: read-only SharePoint JSON ingest, 4 specialist audits, red-team evidence and anti-double-counting QA, AI commercial maths sanity check, executive HTML dashboard, human-in-the-loop PO gate, and ticket-ready AWS Connect developer specs.`, 'AI Builds', fb);
-  $all('.fp-card').forEach(b => add(`${T($1('.fp-tag', b))} - ${T($1('h3', b))}: ${$all('.fp-copy', b).map(p => T(p)).join(' ')}`, 'AI Builds', b));
+  if (fb) add(`${T($1('h2,h3', fb))}: ${T($1('.fb-desc', fb))} Deployed across Virgin Media and O2 (14 steps, 12 agents, ~30 minutes automated audit followed by human validation): £1.85M+ combined forecast annual savings (£1M+ across 22 Virgin Media areas, £850k across 17 O2 areas extrapolated from initial audits; forecast, not yet realised).`, 'AI Builds', fb);
+  $all('.fp-card').forEach(b => {
+    const body = [...$all('.fp-copy', b), ...$all('.fp-pbr p', b)].map(p => T(p)).join(' ');
+    add(`${T($1('.fp-co', b))} - ${T($1('h3', b))}: ${body}`, 'AI Builds', b);
+  });
   $all('.play-card').forEach(p => add(`${T($1('.b-tag', p))} - ${T($1('h3', p))}: ${T($1('p', p))} ${$all('li', p).map(li => T(li)).join(' ')}`, 'AI Builds', p));
   $all('.hero-stats .hstat').forEach(c => add(`${T($1('.hstat-num', c))} ${T($1('.hstat-label', c))}`, 'Impact', c));
   $all('.exp-card').forEach(g => {
@@ -2097,11 +2103,11 @@ function tok(s, keep){
 
 const SYN = {};
 Object.entries({
-  roi:'containment opex fte savings cost reduction impact throughput 1m 100k',
-  financial:'opex fte savings 1m 100k cost avoidance roi',
-  financials:'opex fte savings 1m 100k cost avoidance roi',
-  pounds:'opex fte savings 1m 100k cost',
-  million:'1m 12m 6m opex interactions savings',
+  roi:'containment opex savings cost reduction impact throughput 1.85m 1m 100k',
+  financial:'opex savings 1.85m 1m 100k cost avoidance roi',
+  financials:'opex savings 1.85m 1m 100k cost avoidance roi',
+  pounds:'opex savings 1.85m 1m 100k cost',
+  million:'1.85m 1m 12m 6m opex conversations savings',
   volume:'12m 6m interactions annual monthly scale',
   scale:'12m 6m interactions annual monthly volume',
   interactions:'12m 6m annual monthly webchat volume',
@@ -2127,17 +2133,17 @@ Object.entries({
   nlu:'nlu triage l1 l3 lex workbench f1 heatmap intent',
   abandon:'triage abandon thousands effort percentage',
   effort:'triage effort questions 20 control 6m',
-  persona:'persona utterance synthetic 100000 workbench f1',
-  utterance:'persona utterance synthetic 100000 workbench f1',
-  synthetic:'persona utterance synthetic 100000 workbench',
-  workbench:'workbench lex f1 heatmap persona utterance',
+  persona:'persona utterance synthetic thousands workbench f1 confusion',
+  utterance:'persona utterance synthetic thousands workbench f1 confusion',
+  synthetic:'persona utterance synthetic thousands workbench',
+  workbench:'workbench lex f1 heatmap confusion persona utterance',
   qualtrics:'qualtrics trust satisfaction intent brand reporting',
   reporting:'reporting suite cloudwatch qualtrics fallback 12m',
   velocity:'velocity resolution triage outlier',
   faq:'faq priority 87 f1 containment',
   fallback:'fallback nlu reporting',
-  o2:'o2 intent matching 20 priority 87 control',
-  vm:'virgin media triage l3 6m effort abandon',
+  o2:'o2 intent recognition 20pp priority 87 850k 17',
+  vm:'virgin media triage l3 6m effort abandon 1m 22',
   chatbot:'webchat conversational genai agent nlu',
   genai:'generative agent containment zendesk gemini claude',
   llm:'claude gemini openai codex genai copilot',
@@ -2147,7 +2153,7 @@ Object.entries({
   program:'claude python sql cloudwatch',
   engineer:'engineering cloudwatch python prototype',
   research:'userzoom prototype think aloud webchat',
-  prototype:'prototypes userzoom studio ab think aloud webchat',
+  prototype:'prototypes userzoom studio usability think aloud webchat',
   tool:'gemini claude studio copilot amazon zendesk tableau',
   stack:'gemini claude studio copilot amazon zendesk tableau cloudwatch',
   skill:'capabilities gemini claude amazon zendesk userzoom kpi',
@@ -2244,9 +2250,9 @@ function profileCard(){
       <div><div class="nm">Josh Lloyd</div><div class="tl">Applied AI &amp; Transformation Lead · Turning big jobs into small jobs with AI.</div></div>
     </div>
     <div class="pstats">
-      <div><b>£100k+/yr</b><span>Realised (easyfundraising)</span></div>
-      <div><b>12M+/yr</b><span>Measured (VMO2)</span></div>
-      <div><b>£1M+/yr</b><span>Forecast, not realised (VMO2)</span></div>
+      <div><b>£100k+</b><span>Estimated savings &amp; avoided costs (easyfundraising)</span></div>
+      <div><b>12M+</b><span>Annual conversations analysed (VMO2)</span></div>
+      <div><b>£1.85M+</b><span>Forecast annual savings (Scout Agent)</span></div>
     </div>
     <div class="acts">
       <button type="button" class="act" data-open-demo>See Example Output ↗</button>
@@ -2258,26 +2264,26 @@ function profileCard(){
 function buildGraphic(key){
   if (key === 'scout') return `
     <div class="tg-pipe" aria-hidden="true">
-      <div class="tg-node"><i>01</i><span>JSON</span></div>
+      <div class="tg-node"><i>01</i><span>Data</span></div>
       <div class="tg-node"><i>02</i><span>4 Audits</span></div>
       <div class="tg-node"><i>03</i><span>QA+Maths</span></div>
       <div class="tg-node"><i>04</i><span>PO→Dev</span></div>
     </div>
     <div class="tg-stats">
-      <div class="tg-tile"><b class="grn">£1M+/yr</b><span>Forecast, not yet realised (22 areas)</span></div>
-      <div class="tg-tile"><b>14 Steps</b><span>12 agents · PO gate → Dev spec</span></div>
+      <div class="tg-tile"><b class="grn">£1.85M+</b><span>Forecast annual savings (VM &amp; O2, not realised)</span></div>
+      <div class="tg-tile"><b>~30 mins</b><span>12 agents · 14 steps · followed by human review</span></div>
     </div>`;
   if (key === 'l3-nlu') return `
     <div class="tg-stats">
-      <div class="tg-tile"><b>−20%</b><span>Questions/chat (~6M VM/yr)</span></div>
-      <div class="tg-tile"><b class="grn">−5pp</b><span>Abandonment drop</span></div>
+      <div class="tg-tile"><b>-20%</b><span>Questions per chat (Virgin Media)</span></div>
+      <div class="tg-tile"><b class="grn">-5pp</b><span>Overall abandonment</span></div>
       <div class="tg-tile"><b class="grn">~85%</b><span>Fewer stuck at the start</span></div>
-      <div class="tg-tile"><b>4×+</b><span>Key journey routing</span></div>
+      <div class="tg-tile"><b>4×+</b><span>Payment journey traffic</span></div>
     </div>`;
   if (key === 'heatmap') return `
     <div class="tg-stats">
-      <div class="tg-tile"><b class="grn">+20%</b><span>O2 intent matching lift</span></div>
-      <div class="tg-tile"><b>87% F1</b><span>New Priority FAQ NLU</span></div>
+      <div class="tg-tile"><b class="grn">+20pp</b><span>O2 intent recognition in testing</span></div>
+      <div class="tg-tile"><b>87% F1</b><span>O2 Priority FAQ testing</span></div>
     </div>
     <div class="tg-hm" aria-hidden="true">
       <i class="hi"></i><i class="hi"></i><i class="md"></i><i class="hi"></i><i class="hi"></i><i class="hi"></i>
@@ -2291,15 +2297,15 @@ function buildGraphic(key){
       <div class="tg-node"><i>04</i><span>PO Pack</span></div>
     </div>
     <div class="tg-stats">
-      <div class="tg-tile"><b>12M+/yr</b><span>Interactions measured</span></div>
-      <div class="tg-tile"><b class="grn">Days/mo</b><span>Ad-hoc PO effort saved</span></div>
+      <div class="tg-tile"><b>12M+/yr</b><span>Annual conversations analysed</span></div>
+      <div class="tg-tile"><b class="grn">Days/sprint</b><span>Manual reporting saved</span></div>
     </div>`;
   if (key === 'prototypes') return `
     <div class="tg-stats">
-      <div class="tg-tile"><b>Variant A</b><span>Plain text bubbles</span></div>
-      <div class="tg-tile"><b class="grn">Variant B ✓</b><span>Dynamic hero UI in build</span></div>
+      <div class="tg-tile"><b>Variant A</b><span>Floating chat window</span></div>
+      <div class="tg-tile"><b class="grn">Variant B ✓</b><span>Full-screen UI in build</span></div>
     </div>
-    <div class="tg-pills"><span>Google AI Studio</span><span>UserZoom A/B</span><span>Business Case</span></div>`;
+    <div class="tg-pills"><span>Google AI Studio</span><span>UserZoom Usability</span><span>Business Case</span></div>`;
   if (key === 'meta-site') return `
     <div class="tg-pills"><span>Google Antigravity</span><span>Three.js 3D Stage</span><span>Multi-Agent Audits</span><span>AI-Assisted Dev</span></div>`;
   if (key === 'parking-alert') return `
@@ -2308,14 +2314,14 @@ function buildGraphic(key){
     <div class="tg-pills"><span>Google Antigravity</span><span>Claude Code</span><span>AI-Assisted Dev</span></div>`;
 }
 const BUILD_ONE_LINE = {
-  scout: 'Deployed 14-step (12-agent) Gemini Enterprise workflow: read-only SharePoint JSON audits, red-team & maths QA, HTML dashboard, and a PO gate outputting AWS Connect dev specs (forecast savings not yet realised).',
-  'l3-nlu': 'Upgraded VM opening triage (~6M chats/yr) from broad categories (L1) to specific issues (L3), validated against O2 as a same-platform baseline.',
-  heatmap: 'Two Gemini agents: 5 customer personas mapped from 100k+ PII-stripped chats + AWS Lex Workbench F1 clash heatmaps.',
-  cloudwatch: 'Custom CloudWatch query agent feeding an automated Excel model and monthly PO dashboards.',
-  prototypes: 'Working webchat prototypes (dynamic bill hero UI) tested side by side in UserZoom, winning a clear majority preference and now in build.',
-  'easyfundraising-feat': 'Launched easyfundraising GenAI agent (80% containment, £100k+/yr realised via natural attrition) plus a separate 5× cause verification redesign.',
+  scout: 'Independently built 14-step, 12-agent Gemini Enterprise workflow deployed across Virgin Media (22 areas, £1M+ forecast) and O2 (17 areas, £850k extrapolated from initial audits), with £1.85M+ combined forecast annual savings (not yet realised). Automated audits take ~30 minutes, followed by human validation.',
+  'l3-nlu': 'Led training, testing and performance evaluation of Virgin Media opening webchat routing (~6M annual conversations), compared alongside unchanged O2 triage. Now leading the equivalent upgrade on O2.',
+  heatmap: 'Two independently operated Gemini agents: a five-persona synthetic utterance generator grounded in tens of thousands of individual customer messages, and an Amazon Lex Test Workbench diagnostic spreadsheet agent with an intent confusion heatmap (+20pp O2 intent recognition and 87% average Priority FAQ F1 in pre-release testing).',
+  cloudwatch: 'Custom AWS CloudWatch query agent covering 12M+ annual Virgin Media and O2 chats alongside Qualtrics surveys, feeding daily Excel dashboards and monthly HTML reviews.',
+  prototypes: 'Working webchat prototypes created in Google AI Studio and evaluated through comparative usability testing (surveys and think-aloud interviews) in UserZoom; a clear majority preferred the full-screen design, now in development.',
+  'easyfundraising-feat': 'Independently launched Zendesk Advanced AI (60% to 80% containment across chat and email) and designed a 5× cause verification redesign (~200 to ~1,000 daily), delivering £100k+ in estimated annual savings and avoided costs while tripling outbound telephone calls.',
   'meta-site': 'Designed, directed, and audited this portfolio end to end with Google Antigravity multi-agent workflows.',
-  'parking-alert': 'Daily GitHub Actions + Python stdlib script merging Aston Villa fixtures and Ticketmaster events with deduplication, idempotent BST/GMT scheduling, and fail-loud ntfy push alerts.'
+  'parking-alert': 'Daily GitHub Actions + Python stdlib script merging Aston Villa fixtures and Ticketmaster events with deduplication, idempotent BST/GMT scheduling, and error alerts via ntfy.'
 };
 
 function buildsCards(units, q){
@@ -2330,7 +2336,7 @@ function buildsCards(units, q){
     const key = el.dataset.build || 'scout';
     const isScout = el.classList.contains('flagship-build');
     const isPlay = el.classList.contains('play-card');
-    const tag = isScout ? 'Flagship · Gemini Enterprise' : T($1('.fp-tag,.b-tag', el));
+    const tag = isScout ? 'Flagship · Gemini Enterprise' : T($1('.fp-co,.fp-tag,.b-tag', el));
     const title = T($1('h2,h3', el));
     const csHref = isScout ? 'case-studies/scout-agent.html' : (key === 'easyfundraising-feat' ? 'case-studies/easyfundraising.html' : (key === 'l3-nlu' ? 'case-studies/opening-triage.html' : (key === 'heatmap' ? 'case-studies/nlu-evaluation.html' : '')));
     return `<div class="bcard">
@@ -2350,13 +2356,13 @@ function buildsCards(units, q){
 function impactCarousel(){
   const kpis = $all('.hero-stats .hstat');
   return `<div class="bcard">
-    <small>Headline Outcomes · Realised First</small>
+    <small>Headline Outcomes · Estimated &amp; Forecast Clearly Labelled</small>
     <b class="rt">Commercial &amp; Operational Impact</b>
     <div class="tg-stats">
       ${kpis.map((k, idx) => `<div class="tg-tile"><b${idx === 0 ? ' class="grn"' : ''}>${esc(T($1('.hstat-num', k)))}</b><span>${esc(T($1('.hstat-label', k)))}</span></div>`).join('')}
-      <div class="tg-tile"><b class="grn">5×</b><span>Cause verification throughput (easyfundraising)</span></div>
+      <div class="tg-tile"><b class="grn">5×</b><span>Verification throughput (easyfundraising)</span></div>
     </div>
-    <p class="rl">Realised £100k+/yr &amp; 80% containment at easyfundraising, 20% fewer questions per chat across ~6M VM chats/yr, and £1M+/yr forecast opportunity (not yet realised) from Scout Agent at VMO2.</p>
+    <p class="rl">£100k+ in estimated annual savings and avoided costs (80% AI containment, 5× verification throughput) at easyfundraising, 20% fewer questions per chat across ~6M Virgin Media conversations, and £1.85M+ in forecast annual savings (not yet realised) from Scout Agent across Virgin Media and O2.</p>
     <div class="acts">
       <a class="act" href="case-studies/easyfundraising.html">easyfundraising Case Study →</a>
       <a class="act ghost" href="#builds" data-close>See projects</a>
@@ -2475,7 +2481,7 @@ const FOLLOW = {
 };
 const LEAD = {
   'AI Builds': "Here's the build straight from the page.",
-  Impact: 'Here are the headline results, realised outcomes first.',
+  Impact: 'Here are the headline outcomes, distinguishing estimated and forecast figures.',
   Experience: "Here's the relevant role summary.",
   Capabilities: "Here's the matching part of Josh's stack.",
   'AI Point of View': "Here's how Josh thinks about AI.",
