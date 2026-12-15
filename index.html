@@ -1772,24 +1772,24 @@ body.twin-open .fab{opacity:0;pointer-events:none}
 document.getElementById('yr').textContent = new Date().getFullYear();
 const REDUCED = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ===== Scroll Reveal + Mobile FAB Scroll State ===== */
+/* ===== Scroll Reveal + FAB Footer Clearance ===== */
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
 }), { threshold: 0.04, rootMargin: '0px 0px -20px 0px' });
 document.querySelectorAll('.rv').forEach(el => io.observe(el));
-const syncScrolled = () => document.body.classList.toggle('scrolled', window.scrollY > 360);
-window.addEventListener('scroll', syncScrolled, { passive: true });
-syncScrolled();
-
-/* ===== Synchronised Accordions in AI-Assisted Systems & Prototyping ===== */
-const playDetails = [...document.querySelectorAll('.play-details')];
-let syncingPlay = false;
-playDetails.forEach(d => d.addEventListener('toggle', () => {
-  if (syncingPlay) return;
-  syncingPlay = true;
-  playDetails.forEach(other => { if (other !== d) other.open = d.open; });
-  syncingPlay = false;
-}));
+const fabEl = document.querySelector('.fab');
+const footerEl = document.querySelector('footer');
+const syncFab = () => {
+  document.body.classList.toggle('scrolled', window.scrollY > 360);
+  if (!fabEl || !footerEl) return;
+  const base = window.innerWidth <= 520 ? 14 : 24;
+  const overlap = Math.max(0, window.innerHeight - footerEl.getBoundingClientRect().top);
+  fabEl.style.bottom = (base + overlap) + 'px';
+};
+window.addEventListener('scroll', syncFab, { passive: true });
+window.addEventListener('resize', syncFab, { passive: true });
+document.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => requestAnimationFrame(syncFab)));
+syncFab();
 
 /* ===== Compact Tools & Skills Category Drawer ===== */
 const toolTabs = [...document.querySelectorAll('.tool-tab')];
